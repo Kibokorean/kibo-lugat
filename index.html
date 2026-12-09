@@ -1915,6 +1915,43 @@ body.night #k1TopicCatalog .kc-topic:disabled .kc-topic-status,body.dark #k1Topi
 
 
 
+
+<style id="kibo-final-exam-premium-design">
+/* KIBO Korean 1 final exam — focused, calm assessment interface */
+#kiboKorean1FinalExamCard.kibo-exam-course-card{position:relative;isolation:isolate;overflow:hidden;min-height:168px;padding:26px 28px;border:1px solid rgba(59,130,246,.35);background:radial-gradient(ellipse at 88% 12%,rgba(59,130,246,.22),transparent 38%),linear-gradient(120deg,#0b1930 0%,#10284a 55%,#0d1d38 100%);box-shadow:0 18px 48px rgba(8,25,55,.2)}
+#kiboKorean1FinalExamCard:before{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:8%;top:-150px;border:1px solid rgba(147,197,253,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(147,197,253,.035),0 0 0 48px rgba(147,197,253,.025)}
+#kiboKorean1FinalExamCard .kibo-exam-cover{width:82px;height:100px;border-radius:16px;background:linear-gradient(145deg,#60a5fa,#2563eb 55%,#173b7a);font-size:38px;color:white;box-shadow:0 12px 28px rgba(37,99,235,.38);border:1px solid rgba(191,219,254,.5)}
+#kiboKorean1FinalExamCard .kc-eyebrow{color:#93c5fd}#kiboKorean1FinalExamCard h2{color:#f8fbff;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.45px}#kiboKorean1FinalExamCard p{color:#bdcde3;font-size:13px}
+#kiboKorean1FinalExamCard .kc-primary{background:linear-gradient(135deg,#60a5fa,#2563eb);border:1px solid rgba(191,219,254,.45);box-shadow:0 9px 24px rgba(37,99,235,.28);white-space:nowrap}
+#kiboKorean1FinalExamIntro{max-width:1000px;margin:0 auto}#kiboKorean1FinalExamIntro .kc-section-head{align-items:center;padding:20px 0 12px}#kiboKorean1FinalExamIntro .kc-section-head h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.8px}#kiboKorean1FinalExamIntro .kc-section-head p{max-width:620px;line-height:1.7}
+#kiboKorean1FinalExamIntro .kibo-exam-panel{max-width:860px!important;margin:20px auto!important;padding:clamp(20px,4vw,34px)!important;border-radius:24px!important;border:1px solid rgba(96,165,250,.24)!important;background:radial-gradient(ellipse at 100% 0,rgba(37,99,235,.13),transparent 40%),var(--panel,#101e31)!important;box-shadow:0 18px 55px rgba(0,0,0,.12)}
+.kibo-exam-panel-heading{padding-bottom:14px;border-bottom:1px solid var(--line,#29415f);margin-bottom:18px}.kibo-exam-panel-heading h3{font-size:22px;margin:5px 0}
+#kiboKorean1FinalExamIntro .kibo-exam-panel>p{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:13px;background:rgba(96,165,250,.07);color:var(--text,#f5f8ff);line-height:1.55}
+#kiboKorean1FinalExamIntro .kibo-exam-panel>p:nth-of-type(1):before{content:"◷"}#kiboKorean1FinalExamIntro .kibo-exam-panel>p:nth-of-type(2):before{content:"▦"}#kiboKorean1FinalExamIntro .kibo-exam-panel>p:nth-of-type(3):before{content:"✓"}
+#kiboFinalExamStatus{display:block;padding:12px 14px;margin:18px 0!important;border-left:3px solid #60a5fa;background:rgba(96,165,250,.08);border-radius:8px;color:var(--muted,#95a7bf);font-size:13px;line-height:1.55}
+#kiboFinalExamStart{width:100%;min-height:54px;font-size:15px;letter-spacing:.1px}
+#kiboFinalExamPlay{max-width:860px;margin:24px auto 0!important;padding:clamp(16px,3vw,28px);border:1px solid var(--line,#29415f);border-radius:22px;background:var(--panel,#101e31);box-shadow:0 18px 50px rgba(0,0,0,.12)}
+#kiboFinalExamPlay>div:first-child{padding:15px 18px!important;border:1px solid rgba(96,165,250,.25)!important;border-radius:16px!important;background:linear-gradient(110deg,rgba(37,99,235,.12),rgba(96,165,250,.035))}
+#kiboFinalExamCounter{font-size:14px;color:var(--text,#f5f8ff)}#kiboFinalExamTimer{font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#60a5fa}
+#kiboFinalExamProgress{height:8px!important;background:rgba(148,163,184,.18)!important;margin:15px 0 22px!important}#kiboFinalExamProgressFill{background:linear-gradient(90deg,#2563eb,#60a5fa)!important;border-radius:10px;transition:width .25s ease}
+#kiboFinalExamType{display:inline-flex;padding:6px 10px;border-radius:20px;background:rgba(59,130,246,.13);color:#60a5fa!important;letter-spacing:1px}
+#kiboFinalExamQuestion{font-size:clamp(19px,2.7vw,25px)!important;line-height:1.7!important;letter-spacing:-.25px;margin:13px 0 20px;overflow-wrap:anywhere}
+#kiboFinalExamOptions{gap:10px!important}
+#kiboFinalExamOptions .kibo-exam-option{display:flex;gap:13px;align-items:center;padding:15px 16px;border:1px solid var(--line,#29415f);border-radius:14px;background:rgba(148,163,184,.035);cursor:pointer;color:var(--text,#f5f8ff);font-size:15px;line-height:1.55;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+#kiboFinalExamOptions .kibo-exam-option:hover{border-color:rgba(96,165,250,.65);background:rgba(59,130,246,.08);transform:translateY(-1px)}
+#kiboFinalExamOptions .kibo-exam-option:has(input:checked){border-color:#3b82f6;background:rgba(37,99,235,.15);box-shadow:inset 0 0 0 1px rgba(59,130,246,.2)}
+#kiboFinalExamOptions .kibo-exam-option input{width:18px;height:18px;flex:none;accent-color:#3b82f6}
+#kiboFinalExamPlay button:disabled{opacity:.42;cursor:not-allowed}
+#kiboFinalExamPlay>div:nth-last-child(1){padding-top:14px;border-top:1px solid var(--line,#29415f)}
+#kiboFinalExamAnswered{font-size:12px;color:var(--muted,#95a7bf)}
+#kiboFinalExamResult{max-width:860px;margin:24px auto!important;padding:clamp(22px,4vw,36px)!important;border-radius:22px!important;background:radial-gradient(ellipse at 90% 0,rgba(37,99,235,.13),transparent 45%),var(--panel,#101e31)!important;border-color:rgba(96,165,250,.3)!important}
+#kiboFinalExamResult h3{font-size:24px;margin:0 0 12px}#kiboFinalExamResult p{line-height:1.65;color:var(--muted,#95a7bf)}#kiboFinalExamResult p:nth-of-type(1){font-size:clamp(34px,6vw,48px)!important;color:#60a5fa;letter-spacing:-1px}
+#kiboFinalExamTeacherResults{max-width:860px;margin:24px auto!important;padding:20px;border:1px solid var(--line,#29415f);border-radius:18px;background:var(--panel,#101e31)}
+#kiboFinalExamPrev,#kiboFinalExamNext,#kiboFinalExamSubmit{min-height:46px}
+@media(max-width:650px){#kiboKorean1FinalExamCard.kibo-exam-course-card{padding:17px;gap:13px;align-items:flex-start}#kiboKorean1FinalExamCard .kibo-exam-cover{width:58px;height:72px;font-size:29px;border-radius:12px}#kiboKorean1FinalExamCard .kc-book-copy{min-width:calc(100% - 75px)}#kiboKorean1FinalExamCard .kc-primary{width:100%;white-space:normal}#kiboKorean1FinalExamIntro .kc-section-head{align-items:stretch;flex-direction:column}#kiboKorean1FinalExamIntro .kc-section-head button{width:100%}#kiboFinalExamPlay{padding:13px;border-radius:17px}#kiboFinalExamOptions .kibo-exam-option{padding:13px;font-size:14px}#kiboFinalExamPlay>div:nth-last-child(2){gap:8px!important}#kiboFinalExamPlay>div:nth-last-child(2) button{flex:1}#kiboFinalExamPlay>div:nth-last-child(1){align-items:stretch!important;flex-direction:column}#kiboFinalExamSubmit{width:100%}}
+@media(prefers-reduced-motion:reduce){#kiboFinalExamProgressFill,#kiboFinalExamOptions .kibo-exam-option{transition:none}}
+</style>
+
 </head>
 <body>
 <aside aria-label="Asosiy menyu" id="kiboSideNav">
@@ -5936,8 +5973,8 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
       <div class="kc-book-icon">K2</div><div class="kc-book-copy"><span class="kc-eyebrow">ELEMENTARY · KIBO</span><h2>KIBO Korean 2</h2><p>18 ta mavzu · Mavzuli lug‘at · So‘z yodlash · Test</p></div>
       <button type="button" class="kc-primary" id="k2OpenBook">Kursni ochish →</button>
     </section>
-    <section class="kc-book" id="kiboKorean1FinalExamCard" data-kibo-course-card="kiboKorean1FinalExam" hidden>
-      <div class="kc-book-icon">EX</div><div class="kc-book-copy"><span class="kc-eyebrow">FINAL EXAM · BEGINNER</span><h2>KIBO Korean 1 — Yakuniy imtihon</h2><p>20 ta dars · 80 ta savol · 60 daqiqa · 100 ball</p></div>
+    <section class="kc-book kibo-exam-course-card" id="kiboKorean1FinalExamCard" data-kibo-course-card="kiboKorean1FinalExam" hidden>
+      <div class="kc-book-icon kibo-exam-cover">✦</div><div class="kc-book-copy"><span class="kc-eyebrow">KIBO CERTIFICATION · LEVEL 1</span><h2>KIBO Korean 1 — Yakuniy imtihon</h2><p>20 ta dars · 80 ta savol · 60 daqiqa · 100 ball</p></div>
       <button type="button" class="kc-primary" id="kiboKorean1FinalExamOpen">Imtihonni ochish →</button>
     </section>
   </div>
@@ -5958,16 +5995,16 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
       <div class="kc-topic-grid" id="k2TopicGrid"></div>
     </section>
 
-    <section id="kiboKorean1FinalExamIntro" hidden>
+    <section id="kiboKorean1FinalExamIntro" class="kibo-exam-intro" hidden>
       <div class="kc-section-head"><div><span class="kc-eyebrow">KIBO KOREAN 1 · FINAL EXAM</span><h2>Yakuniy imtihon</h2><p>Kitobning 1–20-darslaridagi grammatika va lug‘at bo‘yicha bilimlaringiz tekshiriladi.</p></div><button type="button" class="kc-secondary" id="kiboFinalExamBack">← Kurslarga qaytish</button></div>
-      <div class="kc-overall-progress" style="max-width:760px;margin:20px auto">
-        <h3 style="margin-top:0">Imtihon tartibi</h3>
+      <div class="kc-overall-progress kibo-exam-panel" style="max-width:760px;margin:20px auto">
+        <div class="kibo-exam-panel-heading"><span class="kc-eyebrow">FINAL ASSESSMENT</span><h3 style="margin-top:5px">Imtihon tartibi</h3></div>
         <p>80 ta savol · 60 daqiqa · 100 ball</p>
         <p>52 ta grammatika savoli va 28 ta lug‘at savoli. Savollar aralash tartibda beriladi.</p>
         <p>Imtihon yakunida natija avtomatik hisoblanadi.</p>
         <p id="kiboFinalExamStatus" role="status" aria-live="polite">Imtihonni boshlash uchun tugmani bosing. Vaqt 60 daqiqadan boshlanadi.</p>
         <button type="button" class="kc-primary" id="kiboFinalExamStart">Imtihonni boshlash</button>
-        <div id="kiboFinalExamPlay" hidden style="margin-top:22px;text-align:left">
+        <div id="kiboFinalExamPlay" class="kibo-exam-play" hidden style="margin-top:22px;text-align:left">
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--border,#dbe3ef);border-radius:14px">
             <strong id="kiboFinalExamCounter">1 / 60</strong><strong id="kiboFinalExamTimer" aria-live="polite">60:00</strong>
           </div>
@@ -5976,7 +6013,7 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
           <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><button type="button" class="kc-secondary" id="kiboFinalExamPrev">← Oldingi</button><button type="button" class="kc-primary" id="kiboFinalExamNext">Keyingi →</button></div>
           <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px"><span id="kiboFinalExamAnswered" class="kc-eyebrow">Javoblangan: 0 / 60</span><button type="button" class="kc-secondary" id="kiboFinalExamSubmit">Imtihonni yakunlash</button></div>
         </div>
-        <div id="kiboFinalExamResult" hidden style="margin-top:22px;text-align:left;padding:18px;border:1px solid var(--border,#dbe3ef);border-radius:16px"></div>
+        <div id="kiboFinalExamResult" class="kibo-exam-result" hidden style="margin-top:22px;text-align:left;padding:18px;border:1px solid var(--border,#dbe3ef);border-radius:16px"></div>
         <div id="kiboFinalExamTeacherResults" hidden style="margin-top:22px;text-align:left"></div>
       </div>
     </section>
@@ -7165,7 +7202,7 @@ body:not(.night) #k2LessonModal .kc-error{
  const call=name=>firebase.app().functions('us-east1').httpsCallable(name);
  const status=(msg,error=false)=>{const el=$('kiboFinalExamStatus');if(el){el.textContent=msg;el.style.color=error?'#dc3545':'';}};
  function count(){const n=Object.keys(answers).length;$('kiboFinalExamAnswered').textContent='Javoblangan: '+n+' / '+questions.length;}
- function render(){const q=questions[position];if(!q)return;$('kiboFinalExamCounter').textContent=(position+1)+' / '+questions.length;$('kiboFinalExamType').textContent=q.type==='grammar'?'GRAMMATIKA':'LUG‘AT';$('kiboFinalExamQuestion').textContent=q.q;$('kiboFinalExamProgressFill').style.width=((position+1)/questions.length*100)+'%';const host=$('kiboFinalExamOptions');host.innerHTML='';q.o.forEach((option,i)=>{const label=document.createElement('label');label.style.cssText='display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--border,#dbe3ef);border-radius:12px;cursor:pointer';const input=document.createElement('input');input.type='radio';input.name='kiboFinalExamAnswer';input.value=String(i);input.checked=answers[q.id]===i;input.addEventListener('change',()=>{answers[q.id]=i;count();saveQueue=saveQueue.catch(()=>{}).then(()=>call('saveKiboKorean1FinalExamAnswer')({sessionId,questionId:q.id,answer:i})).then(()=>saveErrors.delete(q.id)).catch(err=>{saveErrors.add(q.id);console.error(err);status('Javobni saqlashda muammo yuz berdi. Yakunlashdan oldin qayta uriniladi.',true);});});const text=document.createElement('span');text.textContent=String.fromCharCode(65+i)+'. '+option;label.append(input,text);host.appendChild(label);});$('kiboFinalExamPrev').disabled=position===0;$('kiboFinalExamNext').textContent=position===questions.length-1?'Oxirgi savol':'Keyingi →';count();}
+ function render(){const q=questions[position];if(!q)return;$('kiboFinalExamCounter').textContent=(position+1)+' / '+questions.length;$('kiboFinalExamType').textContent=q.type==='grammar'?'GRAMMATIKA':'LUG‘AT';$('kiboFinalExamQuestion').textContent=q.q;$('kiboFinalExamProgressFill').style.width=((position+1)/questions.length*100)+'%';const host=$('kiboFinalExamOptions');host.innerHTML='';q.o.forEach((option,i)=>{const label=document.createElement('label');label.className='kibo-exam-option';const input=document.createElement('input');input.type='radio';input.name='kiboFinalExamAnswer';input.value=String(i);input.checked=answers[q.id]===i;input.addEventListener('change',()=>{answers[q.id]=i;count();saveQueue=saveQueue.catch(()=>{}).then(()=>call('saveKiboKorean1FinalExamAnswer')({sessionId,questionId:q.id,answer:i})).then(()=>saveErrors.delete(q.id)).catch(err=>{saveErrors.add(q.id);console.error(err);status('Javobni saqlashda muammo yuz berdi. Yakunlashdan oldin qayta uriniladi.',true);});});const text=document.createElement('span');text.textContent=String.fromCharCode(65+i)+'. '+option;label.append(input,text);host.appendChild(label);});$('kiboFinalExamPrev').disabled=position===0;$('kiboFinalExamNext').textContent=position===questions.length-1?'Oxirgi savol':'Keyingi →';count();}
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
  function tick(){const left=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));$('kiboFinalExamTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){stopTimer();finish(true);}}
  function startTimer(){stopTimer();tick();timer=setInterval(tick,1000);}
