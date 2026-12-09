@@ -1,0 +1,28 @@
+KIBO KOREAN 1 FINAL EXAM — MANBA TEKSHIRUVI
+
+Bu audit PDF'dan OCR orqali o'qilgan sahifalarga asoslangan. OCR matnida xatolar bo'lishi mumkin; sahifa raqami PDF ichidagi sahifa tartibiga mos.
+
+Tasdiqlangan grammatik manbalar:
+- 이에요/예요, 은/는 va tanishtirish iboralari: PDF 16-sahifa.
+- 입니다, 입니까?, 이/가 아닙니다: PDF 24-sahifa.
+- 이/가 있다/없다: PDF 36-sahifa.
+- -지요?, (이)지요?: PDF 116-sahifa.
+- -(으)ㄹ 수 있다/없다: PDF 120–123-sahifalar.
+- -아/어 주세요: PDF 131-sahifa.
+- -(으)ㄹ게요: PDF 132-sahifa.
+- -(으)니까: PDF 139-sahifa.
+- -(으)러 가다/오다: PDF 149-sahifa.
+- -고 싶다: PDF 152–159-sahifalar.
+- -(으)려고 하다: PDF 163-sahifa.
+- -아야/어야 하다: PDF 108-sahifa (misollar: 가야 하다, 먹어야 하다, 공부해야 하다).
+
+Tasdiqlangan lug'at manbalari:
+- 가방 va tanishtirishga oid so'zlar: PDF 16-sahifa.
+- 가방/의자/연필 kabi buyumlar va 있다/없다: PDF 36-sahifa.
+- 배추, 얼마, 포기, 원, 무, 개: PDF 72-sahifa.
+- 저울, 소포, 상자, 직원: PDF 160-sahifa.
+
+Eslatma:
+- Savollar bankida 40 grammatika va 20 lug'at savoli mavjud.
+- OCR to'liq mukammal bo'lmagani sababli barcha savol variantlarini o'qituvchi PDF bilan ko'zdan kechirishi kerak.
+- Ushbu audit manbada bevosita ko'ringan mavzu va so'zlarni ko'rsatadi; u har bir savol uchun mustaqil pedagogik ekspertiza o'rnini bosmaydi.

@@ -115,14 +115,17 @@ service cloud.firestore {
           'updatedAt',
           'yonsei3',
           'kiboKorean1',
-          'kiboKorean2'
+          'kiboKorean2',
+          'kiboKorean1FinalExam'
         ])
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)
-          || request.resource.data.kiboKorean2 is bool);
+          || request.resource.data.kiboKorean2 is bool)
+        && (!('kiboKorean1FinalExam' in request.resource.data)
+          || request.resource.data.kiboKorean1FinalExam is bool);
 
       allow update: if activeTeacher()
         && request.resource.data.uid == uid
@@ -133,7 +136,8 @@ service cloud.firestore {
           'updatedAt',
           'yonsei3',
           'kiboKorean1',
-          'kiboKorean2'
+          'kiboKorean2',
+          'kiboKorean1FinalExam'
         ])
         && request.resource.data.keys().hasOnly([
           'uid',
@@ -142,14 +146,17 @@ service cloud.firestore {
           'updatedAt',
           'yonsei3',
           'kiboKorean1',
-          'kiboKorean2'
+          'kiboKorean2',
+          'kiboKorean1FinalExam'
         ])
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)
-          || request.resource.data.kiboKorean2 is bool);
+          || request.resource.data.kiboKorean2 is bool)
+        && (!('kiboKorean1FinalExam' in request.resource.data)
+          || request.resource.data.kiboKorean1FinalExam is bool);
 
       allow delete: if activeTeacher();
     }
@@ -264,6 +271,17 @@ service cloud.firestore {
 
     // Javob kaliti va test sessiyalari faqat callable Functions/Admin SDK uchun.
     match /yonsei3WrittenTestSessions/{sessionId} {
+      allow read, create, update, delete: if false;
+    }
+
+    // ==========================================
+    // KIBO KOREAN 1 — SERVER-OWNED FINAL EXAM
+    // ==========================================
+    // Imtihon sessiyalari va natijalari faqat Admin SDK callable Functions orqali boshqariladi.
+    match /kiboKorean1FinalExamSessions/{sessionId} {
+      allow read, create, update, delete: if false;
+    }
+    match /kiboKorean1FinalExamResults/{resultId} {
       allow read, create, update, delete: if false;
     }
 

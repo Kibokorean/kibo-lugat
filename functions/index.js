@@ -686,3 +686,183 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
   items.sort((a,b) => (a.displayName || "").localeCompare(b.displayName || "", "uz"));
   return { courseKey, courseLabel: config.label, items };
 });
+
+// KIBO Korean 1 final exam. Prompts are sent to the client; correct answers stay server-side.
+const KIBO1_FINAL_QUESTIONS = [
+  // 40 grammar questions (content grounded in the KIBO Korean 1 OCR pages).
+  {id:"g01",type:"grammar",q:"받침이 있는 명사 뒤에 알맞은 표현을 고르세요. 책___",o:["이에요","예요","에요","이예요"],a:0},
+  {id:"g02",type:"grammar",q:"받침이 없는 명사 뒤에 알맞은 표현을 고르세요. 시계___",o:["이에요","예요","이예요","에요요"],a:1},
+  {id:"g03",type:"grammar",q:"빈칸에 알맞은 조사를 고르세요. 저___ 수잔이에요.",o:["은","는","이","을"],a:1},
+  {id:"g04",type:"grammar",q:"빈칸에 알맞은 표현을 고르세요. 저는 필리핀 사람___.",o:["이에요","예요","입니다","있어요"],a:2},
+  {id:"g05",type:"grammar",q:"질문 표현으로 알맞은 것을 고르세요. 학생___?",o:["입니다","입니까","아닙니다","있습니다"],a:1},
+  {id:"g06",type:"grammar",q:"‘Men mo‘g‘ul emasman’ jumlasiga mos ifodani tanlang.",o:["몽골 사람입니다","몽골 사람이 아닙니다","몽골 사람이 있습니다","몽골 사람입니까"],a:1},
+  {id:"g07",type:"grammar",q:"‘있다’ fe’lining rasmiy darak shaklini tanlang.",o:["있습니다","있어요요","있으세요","있습니까?"],a:0},
+  {id:"g08",type:"grammar",q:"‘없다’ fe’lining rasmiy so‘roq shaklini tanlang.",o:["없습니다","없습니까?","없어요","없으세요"],a:1},
+  {id:"g09",type:"grammar",q:"‘먹다’ fe’lining -습니다 shakli qaysi?",o:["먹습니다","먹습니다요","먹으습니다","먹ㅂ니다"],a:0},
+  {id:"g10",type:"grammar",q:"‘보다’ fe’lining -ㅂ니다 shaklini tanlang.",o:["보습니다","봅니다","보ㅂ니다","봐습니다"],a:1},
+  {id:"g11",type:"grammar",q:"‘사다’ fe’lining -아요/어요 shakli qaysi?",o:["사어요","사요","사아요","삽니다"],a:1},
+  {id:"g12",type:"grammar",q:"‘먹다’ fe’lining -아요/어요 shaklini tanlang.",o:["먹아요","먹어요","먹해요","먹여요"],a:1},
+  {id:"g13",type:"grammar",q:"‘공부하다’ fe’lining kundalik nutq shaklini tanlang.",o:["공부하요","공부해요","공부어요","공부아요"],a:1},
+  {id:"g14",type:"grammar",q:"Harakat bajariladigan joyni ko‘rsatuvchi qo‘shimchani tanlang: 시장___ 과일을 사요.",o:["에","에서","에게","까지"],a:1},
+  {id:"g15",type:"grammar",q:"‘-세요’ shaklining mos qo‘llanishini tanlang.",o:["앉다 → 앉으세요","앉다 → 앉세요","앉다 → 앉아요세요","앉다 → 앉습니다세요"],a:0},
+  {id:"g16",type:"grammar",q:"‘오다’ fe’liga -세요 qo‘shilganda qaysi shakl hosil bo‘ladi?",o:["오으세요","오세요","와세요","옵세요"],a:1},
+  {id:"g17",type:"grammar",q:"‘Va’ ma’nosidagi bog‘lovchini tanlang: 의자___ 책상이 있어요.",o:["하고","에서","에게","부터"],a:0},
+  {id:"g18",type:"grammar",q:"‘-지 않아요’ qanday ma’noni bildiradi?",o:["O‘tgan zamon","Inkor","Kelasi zamon","Buyruq"],a:1},
+  {id:"g19",type:"grammar",q:"‘읽다’ fe’lining inkor shaklini tanlang.",o:["읽지 않아요","읽어요 않아요","읽고 않아요","읽습니다 않다"],a:0},
+  {id:"g20",type:"grammar",q:"‘-부터 -까지’ qanday ma’noni bildiradi?",o:["Kimga?","Qayerda?","-dan -gacha","-bilan"],a:2},
+  {id:"g21",type:"grammar",q:"‘월요일부터 수요일까지’ tarjimasini tanlang.",o:["Dushanbadan chorshanbagacha","Dushanba va chorshanba","Chorshanbadan jumagacha","Har dushanba"],a:0},
+  {id:"g22",type:"grammar",q:"‘-지만’ qanday ma’noda ishlatiladi?",o:["Chunki","Lekin","Uchun","Oldin"],a:1},
+  {id:"g23",type:"grammar",q:"‘비싸지만 좋아요’ jumlasining tarjimasini tanlang.",o:["Qimmat, shuning uchun yaxshi","Qimmat bo‘lsa ham yaxshi","Arzon va yaxshi","Qimmat emas"],a:1},
+  {id:"g24",type:"grammar",q:"‘만들다’ fe’lining -아/어서 shaklini tanlang.",o:["만들어서","만들어서요","만들아","만들고서"],a:0},
+  {id:"g25",type:"grammar",q:"‘공부하다’ fe’lining majburiyat shaklini tanlang.",o:["공부하고 싶어요","공부해야 해요","공부할 수 있어요","공부하러 가요"],a:1},
+  {id:"g26",type:"grammar",q:"‘다섯 개 주세요’ jumlasidagi -주세요 qanday vazifada?",o:["Iltimos qilib so‘rash","O‘tgan zamon","Inkor","Taqqoslash"],a:0},
+  {id:"g27",type:"grammar",q:"‘공원에 가서 산책했어요’ jumlasida -아서/어서 qanday vazifada?",o:["Harakatlarni ketma-ket bog‘lash","Kelasi zamon","Inkor","Hurmat shakli"],a:0},
+  {id:"g28",type:"grammar",q:"‘에게/한테’ qo‘shimchalari qanday ma’noni bildiradi?",o:["Kimga","Qayerdan","Qachongacha","Nima bilan"],a:0},
+  {id:"g29",type:"grammar",q:"‘친구한테 전화를 걸었어요’ jumlasidagi -한테 nimani bildiradi?",o:["Do‘stdan","Do‘stga","Do‘st bilan","Do‘st haqida"],a:1},
+  {id:"g30",type:"grammar",q:"‘-지요?’ shakli ko‘pincha qanday ma’noda ishlatiladi?",o:["Tasdiq kutuvchi savol","Buyruq","Inkor","O‘tgan zamon"],a:0},
+  {id:"g31",type:"grammar",q:"‘수영을 할 수 있어요’ jumlasining ma’nosini tanlang.",o:["Suzishni xohlayman","Suzishni bilaman/qila olaman","Suzishim kerak","Suzmadim"],a:1},
+  {id:"g32",type:"grammar",q:"‘-아/어 주세요’ ifodasini tanlang.",o:["Iltimos, qilib bering","Qila olmayman","Qilmoqchiman","Qildim"],a:0},
+  {id:"g33",type:"grammar",q:"‘먹다’ fe’lining -을게요 shaklini tanlang.",o:["먹을게요","먹게요","먹으게요","먹을 거예요요"],a:0},
+  {id:"g34",type:"grammar",q:"‘-(으)니까’ qo‘shimchasi ushbu misolda qanday ma’noni beradi? 비가 오니까 우산을 쓰세요.",o:["Sabab","Maqsad","Kelasi zamon","Taqqoslash"],a:0},
+  {id:"g35",type:"grammar",q:"‘보다’ fe’lining -아/어서 shaklini tanlang.",o:["보아서","봐서","보고서","보어서"],a:1},
+  {id:"g36",type:"grammar",q:"‘-(으)러 가요’ qanday ma’noni bildiradi?",o:["Biror ish qilish uchun bormoq","Biror ishni tugatmoq","Biror ishni qila olmoq","Biror ishni inkor qilmoq"],a:0},
+  {id:"g37",type:"grammar",q:"‘먹으러 가요’ tarjimasini tanlang.",o:["Ovqat yeb bo‘ldim","Ovqat yeyish uchun boraman","Ovqat yey olmayman","Ovqat yegim kelmaydi"],a:1},
+  {id:"g38",type:"grammar",q:"‘-고 싶어요’ qanday ma’noni bildiradi?",o:["Xohlamoq","Majbur bo‘lmoq","Qila olmoq","O‘tgan zamon"],a:0},
+  {id:"g39",type:"grammar",q:"‘-(으)려고 해요’ ifodasining ma’nosini tanlang.",o:["Reja/niyat qilmoq","Inkor qilmoq","O‘tgan zamon","Taqqoslamoq"],a:0},
+  {id:"g40",type:"grammar",q:"‘먹다’ fe’lining -(으)려고 하다 shaklini tanlang.",o:["먹려고 해요","먹으려고 해요","먹어려고 해요","먹고려고 해요"],a:1},
+  // 20 vocabulary questions drawn from OCR vocabulary and lesson dialogues.
+  {id:"v01",type:"vocab",q:"‘가방’ so‘zining tarjimasini toping.",o:["Kitob","Sumka","Stol","Soat"],a:1},
+  {id:"v02",type:"vocab",q:"‘볼펜’ so‘zining ma’nosi nima?",o:["Ruchka","Qalam","Daftar","O‘chirg‘ich"],a:0},
+  {id:"v03",type:"vocab",q:"‘시계’ so‘zini tarjima qiling.",o:["Stul","Soat","Eshik","Deraza"],a:1},
+  {id:"v04",type:"vocab",q:"‘의자’ so‘zining tarjimasini tanlang.",o:["Stul","Stol","To‘shak","Sumka"],a:0},
+  {id:"v05",type:"vocab",q:"‘태국’ qaysi davlat?",o:["Filippin","Tailand","Mongoliya","Koreya"],a:1},
+  {id:"v06",type:"vocab",q:"‘몽골’ so‘zining tarjimasi qaysi?",o:["Mongoliya","Tailand","Vetnam","Xitoy"],a:0},
+  {id:"v07",type:"vocab",q:"‘필리핀’ qaysi davlat nomi?",o:["Filippin","Hindiston","Yaponiya","Koreya"],a:0},
+  {id:"v08",type:"vocab",q:"‘침대’ so‘zining ma’nosi nima?",o:["Divan","To‘shak","Javon","Oshxona"],a:1},
+  {id:"v09",type:"vocab",q:"‘주방’ so‘zini tarjima qiling.",o:["Yotoqxona","Oshxona","Mehmonxona","Hojatxona"],a:1},
+  {id:"v10",type:"vocab",q:"‘남편’ so‘zining tarjimasi qaysi?",o:["O‘g‘il","Er","Aka","Ota"],a:1},
+  {id:"v11",type:"vocab",q:"‘생일’ so‘zining ma’nosi nima?",o:["To‘y","Tug‘ilgan kun","Bayram","Ta’til"],a:1},
+  {id:"v12",type:"vocab",q:"‘케이크’ so‘zini tarjima qiling.",o:["Non","Tort","Meva","Shirin choy"],a:1},
+  {id:"v13",type:"vocab",q:"‘배추’ nima?",o:["Karam","Kartoshka","Sabzi","Piyoz"],a:0},
+  {id:"v14",type:"vocab",q:"‘수박’ so‘zining tarjimasi qaysi?",o:["Qovun","Tarvuz","Olma","Uzum"],a:1},
+  {id:"v15",type:"vocab",q:"‘공원’ so‘zini tarjima qiling.",o:["Maktab","Bog‘","Bozor","Kasalxona"],a:1},
+  {id:"v16",type:"vocab",q:"‘고속버스’ nimani anglatadi?",o:["Tezyurar avtobus","Poyezd","Metro","Taksi"],a:0},
+  {id:"v17",type:"vocab",q:"‘주민 센터’ so‘zining ma’nosi nima?",o:["Savdo markazi","Mahalla/fuqarolar markazi","Temiryo‘l bekati","Kutubxona"],a:1},
+  {id:"v18",type:"vocab",q:"‘우체국’ so‘zining tarjimasi qaysi?",o:["Bank","Pochta","Dorixona","Politsiya"],a:1},
+  {id:"v19",type:"vocab",q:"‘소포’ so‘zining ma’nosi nima?",o:["Posilka","Xat","Hujjat","Chipta"],a:0},
+  {id:"v20",type:"vocab",q:"‘저울’ so‘zining tarjimasini toping.",o:["Quti","Tarozi","Konvert","Manzil"],a:1}
+];
+
+function shuffleKiboExam(items) {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function gradeKibo1FinalExamSession(sessionData) {
+  const ids = Array.isArray(sessionData.questionIds) ? sessionData.questionIds : [];
+  let correct = 0, grammarCorrect = 0, vocabCorrect = 0, grammarTotal = 0, vocabTotal = 0;
+  ids.forEach(id => {
+    const q = KIBO1_FINAL_QUESTIONS.find(x => x.id === id);
+    if (!q) return;
+    if (q.type === "grammar") grammarTotal++; else vocabTotal++;
+    const answer = Number((sessionData.answers || {})[id]);
+    if (Number.isInteger(answer) && answer === q.a) {
+      correct++;
+      if (q.type === "grammar") grammarCorrect++; else vocabCorrect++;
+    }
+  });
+  const total = ids.length;
+  const answered = Object.keys(sessionData.answers || {}).filter(k => ids.includes(k)).length;
+  return { total, answered, correct, wrong: total - correct, score: total ? Math.round(correct / total * 100) : 0, passed: total > 0 && Math.round(correct / total * 100) >= 70, grammarCorrect, grammarTotal, vocabCorrect, vocabTotal };
+}
+async function requireKibo1FinalExamAccess(uid) {
+  const snap = await getFirestore().collection("kiboCourseAccess").doc(uid).get();
+  if (snap.data()?.kiboKorean1FinalExam !== true) throw new HttpsError("permission-denied", "KIBO Korean 1 yakuniy imtihoniga o'qituvchi ruxsati kerak.");
+}
+exports.startKiboKorean1FinalExam = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
+  const uid = request.auth.uid;
+  const teacher = await getFirestore().collection("teacherProfiles").doc(uid).get();
+  if (teacher.data()?.active !== true) await requireKibo1FinalExamAccess(uid);
+  const db = getFirestore();
+  const existing = await db.collection("kiboKorean1FinalExamSessions").where("uid", "==", uid).limit(10).get();
+  let sessionRef, sessionData;
+  const resumable = existing.docs.find(doc => doc.data()?.completed !== true);
+  if (resumable) {
+    sessionRef = resumable.ref; sessionData = resumable.data();
+    if (Number(sessionData.expiresAt) > Date.now()) {
+      const ids = sessionData.questionIds || [];
+      const qs = ids.map(id => KIBO1_FINAL_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      return { sessionId: sessionRef.id, startedAt: sessionData.startedAt, expiresAt: sessionData.expiresAt, answers: sessionData.answers || {}, questions: qs.map(({id,type,q,o})=>({id,type,q,o})) };
+    }
+    // If the learner closed the page at the deadline, finalize the expired attempt
+    // here as well so the teacher still receives a result record.
+    const expiredResult = gradeKibo1FinalExamSession(sessionData);
+    await db.runTransaction(async tx => {
+      const fresh = await tx.get(sessionRef);
+      if (!fresh.exists || fresh.data()?.completed === true) return;
+      tx.update(sessionRef, { completed: true, expired: true, finishedAt: FieldValue.serverTimestamp(), result: expiredResult });
+      tx.set(db.collection("kiboKorean1FinalExamResults").doc(`${uid}_${sessionRef.id}`), { uid, sessionId: sessionRef.id, ...expiredResult, expired: true, createdAt: FieldValue.serverTimestamp() });
+    });
+  }
+  const questions = shuffleKiboExam(KIBO1_FINAL_QUESTIONS);
+  const now = Date.now();
+  sessionRef = db.collection("kiboKorean1FinalExamSessions").doc(randomUUID());
+  await sessionRef.set({ uid, questionIds: questions.map(q=>q.id), startedAt: now, expiresAt: now + 60*60*1000, completed: false, createdAt: FieldValue.serverTimestamp() });
+  return { sessionId: sessionRef.id, startedAt: now, expiresAt: now + 60*60*1000, questions: questions.map(({id,type,q,o})=>({id,type,q,o})) };
+});
+exports.saveKiboKorean1FinalExamAnswer = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
+  const sessionId = String(request.data?.sessionId || ""), questionId = String(request.data?.questionId || ""), answer = Number(request.data?.answer);
+  if (!/^[a-f0-9-]{36}$/i.test(sessionId) || !/^[gv]\d{2}$/.test(questionId) || !Number.isInteger(answer) || answer < 0 || answer > 3) throw new HttpsError("invalid-argument", "Javob formati noto'g'ri.");
+  const ref = getFirestore().collection("kiboKorean1FinalExamSessions").doc(sessionId);
+  await getFirestore().runTransaction(async tx => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) throw new HttpsError("not-found", "Imtihon sessiyasi topilmadi.");
+    const d = snap.data();
+    if (d.uid !== request.auth.uid) throw new HttpsError("permission-denied", "Bu imtihon sizga tegishli emas.");
+    if (d.completed) throw new HttpsError("failed-precondition", "Imtihon yakunlangan.");
+    if (Date.now() > Number(d.expiresAt)) throw new HttpsError("deadline-exceeded", "Imtihon vaqti tugadi.");
+    if (!Array.isArray(d.questionIds) || !d.questionIds.includes(questionId)) throw new HttpsError("invalid-argument", "Savol ushbu imtihonga tegishli emas.");
+    const q = KIBO1_FINAL_QUESTIONS.find(x=>x.id===questionId);
+    if (!q || answer >= q.o.length) throw new HttpsError("invalid-argument", "Javob varianti noto'g'ri.");
+    tx.set(ref, { answers: { ...(d.answers || {}), [questionId]: answer }, lastAnswerAt: FieldValue.serverTimestamp() }, { merge: true });
+  });
+  return { ok: true };
+});
+
+exports.finishKiboKorean1FinalExam = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
+  const sessionId = String(request.data?.sessionId || "");
+  if (!/^[a-f0-9-]{36}$/i.test(sessionId)) throw new HttpsError("invalid-argument", "Imtihon sessiyasi noto'g'ri.");
+  const db = getFirestore();
+  const ref = db.collection("kiboKorean1FinalExamSessions").doc(sessionId);
+  let result;
+  await db.runTransaction(async tx => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) throw new HttpsError("not-found", "Imtihon sessiyasi topilmadi.");
+    const d = snap.data();
+    if (d.uid !== request.auth.uid) throw new HttpsError("permission-denied", "Bu imtihon sizga tegishli emas.");
+    if (d.completed) {
+      // Idempotent response: a retry after a network timeout returns the saved result.
+      result = d.result || null;
+      if (!result) throw new HttpsError("failed-precondition", "Imtihon allaqachon yakunlangan.");
+      return;
+    }
+    // Expired sessions may still be finalized; answer writes are blocked after expiry.
+    result = gradeKibo1FinalExamSession(d);
+    tx.update(ref, { completed: true, finishedAt: FieldValue.serverTimestamp(), result });
+    tx.set(db.collection("kiboKorean1FinalExamResults").doc(`${request.auth.uid}_${sessionId}`), { uid: request.auth.uid, sessionId, ...result, expired: Date.now() > Number(d.expiresAt), createdAt: FieldValue.serverTimestamp() });
+  });
+  return result;
+});
+exports.getTeacherKiboKorean1FinalExamResults = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
+  await requireActiveTeacher(request.auth.uid);
+  const db = getFirestore();
+  const access = await db.collection("kiboCourseAccess").get();
+  const permitted = new Map(access.docs.filter(d=>d.data()?.kiboKorean1FinalExam===true).map(d=>[d.id, String(d.data()?.email || "")]));
+  const snap = await db.collection("kiboKorean1FinalExamResults").orderBy("createdAt", "desc").limit(200).get();
+  const items = snap.docs.filter(d=>permitted.has(d.data().uid)).map(d=>({ uid:d.data().uid, email:permitted.get(d.data().uid), sessionId:d.data().sessionId, score:d.data().score, passed:d.data().passed, correct:d.data().correct, total:d.data().total, grammarCorrect:d.data().grammarCorrect, grammarTotal:d.data().grammarTotal, vocabCorrect:d.data().vocabCorrect, vocabTotal:d.data().vocabTotal, createdAt:d.data().createdAt?.toMillis?.() || null }));
+  return { items };
+});
