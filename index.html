@@ -1949,7 +1949,63 @@ body.night #k1TopicCatalog .kc-topic:disabled .kc-topic-status,body.dark #k1Topi
 #kiboFinalExamTeacherResults{max-width:860px;margin:24px auto!important;padding:20px;border:1px solid var(--line,#29415f);border-radius:18px;background:var(--panel,#101e31)}
 #kiboFinalExamPrev,#kiboFinalExamNext,#kiboFinalExamSubmit{min-height:46px}
 @media(max-width:650px){#kiboKorean1FinalExamCard.kibo-exam-course-card{padding:17px;gap:13px;align-items:flex-start}#kiboKorean1FinalExamCard .kibo-exam-cover{width:58px;height:72px;font-size:29px;border-radius:12px}#kiboKorean1FinalExamCard .kc-book-copy{min-width:calc(100% - 75px)}#kiboKorean1FinalExamCard .kc-primary{width:100%;white-space:normal}#kiboKorean1FinalExamIntro .kc-section-head{align-items:stretch;flex-direction:column}#kiboKorean1FinalExamIntro .kc-section-head button{width:100%}#kiboFinalExamPlay{padding:13px;border-radius:17px}#kiboFinalExamOptions .kibo-exam-option{padding:13px;font-size:14px}#kiboFinalExamPlay>div:nth-last-child(2){gap:8px!important}#kiboFinalExamPlay>div:nth-last-child(2) button{flex:1}#kiboFinalExamPlay>div:nth-last-child(1){align-items:stretch!important;flex-direction:column}#kiboFinalExamSubmit{width:100%}}
+
+/* Responsive UX pass: desktop clarity, tablet balance, mobile-first touch targets */
+#kiboKorean1FinalExamIntro,#kiboFinalExamPlay,#kiboFinalExamResult,#kiboFinalExamTeacherResults{box-sizing:border-box}
+#kiboKorean1FinalExamIntro * ,#kiboFinalExamPlay *{box-sizing:border-box}
+#kiboKorean1FinalExamIntro .kc-section-head{gap:18px}
+#kiboKorean1FinalExamIntro .kc-section-head>div{min-width:0}
+#kiboKorean1FinalExamIntro .kc-section-head button{flex:0 0 auto;min-height:44px}
+#kiboKorean1FinalExamIntro .kibo-exam-panel{width:min(100% - 32px,860px)}
+#kiboFinalExamPlay{width:100%;}
+#kiboFinalExamPlay>div:first-child{position:sticky;top:10px;z-index:3;backdrop-filter:blur(12px)}
+#kiboFinalExamTimer{display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:7px 12px;border-radius:10px;background:rgba(37,99,235,.12)}
+#kiboFinalExamOptions .kibo-exam-option{min-height:58px;user-select:none;-webkit-tap-highlight-color:transparent}
+#kiboFinalExamOptions .kibo-exam-option input{width:20px;height:20px;margin:0 2px 0 0;cursor:pointer}
+#kiboFinalExamOptions .kibo-exam-option span{min-width:0;overflow-wrap:anywhere}
+#kiboFinalExamPrev:focus-visible,#kiboFinalExamNext:focus-visible,#kiboFinalExamSubmit:focus-visible,#kiboFinalExamStart:focus-visible,#kiboFinalExamBack:focus-visible,#kiboFinalExamOptions .kibo-exam-option:focus-within{outline:3px solid rgba(96,165,250,.8);outline-offset:3px}
+#kiboFinalExamPrev,#kiboFinalExamNext,#kiboFinalExamSubmit,#kiboFinalExamStart{min-height:48px;padding:11px 18px;border-radius:12px}
+#kiboFinalExamSubmit{border-color:rgba(248,113,113,.35)}
+#kiboFinalExamResult{width:min(100% - 32px,860px)}
+#kiboFinalExamTeacherResults{width:min(100% - 32px,860px);overflow-wrap:anywhere}
+@media(min-width:900px){
+ #kiboFinalExamPlay{padding:30px 34px}
+ #kiboFinalExamPlay>div:nth-child(3){padding:28px 4px 30px!important}
+ #kiboFinalExamQuestion{max-width:760px}
+ #kiboFinalExamOptions{grid-template-columns:1fr 1fr;align-items:stretch}
+ #kiboFinalExamOptions .kibo-exam-option{height:100%;min-height:70px;padding:17px 18px}
+}
+@media(max-width:768px){
+ #kiboKorean1FinalExamIntro{padding-left:0;padding-right:0}
+ #kiboKorean1FinalExamIntro .kc-section-head{padding:16px 16px 8px}
+ #kiboKorean1FinalExamIntro .kc-section-head h2{font-size:clamp(24px,6vw,32px)}
+ #kiboKorean1FinalExamIntro .kibo-exam-panel{margin:14px auto!important}
+ #kiboFinalExamPlay>div:first-child{top:6px}
+ #kiboFinalExamQuestion{font-size:clamp(18px,4.7vw,22px)!important;line-height:1.6!important}
+ #kiboFinalExamOptions .kibo-exam-option{min-height:56px;padding:14px 13px}
+}
+@media(max-width:480px){
+ #kiboKorean1FinalExamIntro .kibo-exam-panel{width:calc(100% - 20px);padding:17px!important;border-radius:17px!important}
+ #kiboKorean1FinalExamIntro .kibo-exam-panel-heading h3{font-size:19px}
+ #kiboKorean1FinalExamIntro .kibo-exam-panel>p{align-items:flex-start;padding:11px 10px;font-size:13px}
+ #kiboFinalExamStatus{font-size:12px;padding:11px}
+ #kiboFinalExamPlay{width:calc(100% - 20px);padding:12px;margin-top:14px!important;border-radius:16px}
+ #kiboFinalExamPlay>div:first-child{padding:10px 11px!important;border-radius:12px!important}
+ #kiboFinalExamCounter{font-size:12px}
+ #kiboFinalExamTimer{font-size:18px;min-width:78px;padding:6px 9px}
+ #kiboFinalExamPlay>div:nth-child(3){padding:16px 0!important}
+ #kiboFinalExamOptions .kibo-exam-option{gap:10px;font-size:14px;line-height:1.5;padding:13px 11px;border-radius:12px}
+ #kiboFinalExamOptions .kibo-exam-option input{width:19px;height:19px}
+ #kiboFinalExamPlay>div:nth-last-child(2){display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ #kiboFinalExamPlay>div:nth-last-child(2) button{width:100%;min-width:0;padding:10px 8px;font-size:13px}
+ #kiboFinalExamPlay>div:nth-last-child(1){gap:12px!important;margin-top:14px!important}
+ #kiboFinalExamSubmit{width:100%;min-height:48px}
+ #kiboFinalExamAnswered{font-size:12px}
+ #kiboFinalExamResult,#kiboFinalExamTeacherResults{width:calc(100% - 20px);padding:17px!important;border-radius:16px!important}
+}
+@media(hover:none){#kiboFinalExamOptions .kibo-exam-option:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){#kiboFinalExamProgressFill,#kiboFinalExamOptions .kibo-exam-option{transition:none}}
+
 </style>
 
 </head>
@@ -6006,12 +6062,12 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
         <button type="button" class="kc-primary" id="kiboFinalExamStart">Imtihonni boshlash</button>
         <div id="kiboFinalExamPlay" class="kibo-exam-play" hidden style="margin-top:22px;text-align:left">
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--border,#dbe3ef);border-radius:14px">
-            <strong id="kiboFinalExamCounter">1 / 60</strong><strong id="kiboFinalExamTimer" aria-live="polite">60:00</strong>
+            <strong id="kiboFinalExamCounter">1 / 80</strong><strong id="kiboFinalExamTimer" aria-live="polite">60:00</strong>
           </div>
           <div id="kiboFinalExamProgress" style="height:7px;background:var(--border,#dbe3ef);border-radius:9px;overflow:hidden;margin:12px 0"><div id="kiboFinalExamProgressFill" style="height:100%;width:0;background:#2563eb"></div></div>
           <div style="padding:20px 0"><span id="kiboFinalExamType" class="kc-eyebrow">GRAMMATIKA</span><h3 id="kiboFinalExamQuestion" style="font-size:20px;line-height:1.55"></h3><div id="kiboFinalExamOptions" style="display:grid;gap:10px;margin-top:18px"></div></div>
           <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><button type="button" class="kc-secondary" id="kiboFinalExamPrev">← Oldingi</button><button type="button" class="kc-primary" id="kiboFinalExamNext">Keyingi →</button></div>
-          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px"><span id="kiboFinalExamAnswered" class="kc-eyebrow">Javoblangan: 0 / 60</span><button type="button" class="kc-secondary" id="kiboFinalExamSubmit">Imtihonni yakunlash</button></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px"><span id="kiboFinalExamAnswered" class="kc-eyebrow">Javoblangan: 0 / 80</span><button type="button" class="kc-secondary" id="kiboFinalExamSubmit">Imtihonni yakunlash</button></div>
         </div>
         <div id="kiboFinalExamResult" class="kibo-exam-result" hidden style="margin-top:22px;text-align:left;padding:18px;border:1px solid var(--border,#dbe3ef);border-radius:16px"></div>
         <div id="kiboFinalExamTeacherResults" hidden style="margin-top:22px;text-align:left"></div>
