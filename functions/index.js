@@ -689,7 +689,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
 
 // KIBO Korean 1 final exam. Prompts are sent to the client; correct answers stay server-side.
 const KIBO1_FINAL_QUESTIONS = [
-  // 40 grammar questions (content grounded in the KIBO Korean 1 OCR pages).
+  // 52 grammar questions (content grounded in KIBO Korean 1 source pages).
   {id:"g01",type:"grammar",q:"받침이 있는 명사 뒤에 알맞은 표현을 고르세요. 책___",o:["이에요","예요","에요","이예요"],a:0},
   {id:"g02",type:"grammar",q:"받침이 없는 명사 뒤에 알맞은 표현을 고르세요. 시계___",o:["이에요","예요","이예요","에요요"],a:1},
   {id:"g03",type:"grammar",q:"빈칸에 알맞은 조사를 고르세요. 저___ 수잔이에요.",o:["은","는","이","을"],a:1},
@@ -730,7 +730,7 @@ const KIBO1_FINAL_QUESTIONS = [
   {id:"g38",type:"grammar",q:"‘-고 싶어요’ qanday ma’noni bildiradi?",o:["Xohlamoq","Majbur bo‘lmoq","Qila olmoq","O‘tgan zamon"],a:0},
   {id:"g39",type:"grammar",q:"‘-(으)려고 해요’ ifodasining ma’nosini tanlang.",o:["Reja/niyat qilmoq","Inkor qilmoq","O‘tgan zamon","Taqqoslamoq"],a:0},
   {id:"g40",type:"grammar",q:"‘먹다’ fe’lining -(으)려고 하다 shaklini tanlang.",o:["먹려고 해요","먹으려고 해요","먹어려고 해요","먹고려고 해요"],a:1},
-  // 20 vocabulary questions drawn from OCR vocabulary and lesson dialogues.
+  // 28 vocabulary questions drawn from OCR vocabulary and lesson dialogues.
   {id:"v01",type:"vocab",q:"‘가방’ so‘zining tarjimasini toping.",o:["Kitob","Sumka","Stol","Soat"],a:1},
   {id:"v02",type:"vocab",q:"‘볼펜’ so‘zining ma’nosi nima?",o:["Ruchka","Qalam","Daftar","O‘chirg‘ich"],a:0},
   {id:"v03",type:"vocab",q:"‘시계’ so‘zini tarjima qiling.",o:["Stul","Soat","Eshik","Deraza"],a:1},
@@ -750,7 +750,28 @@ const KIBO1_FINAL_QUESTIONS = [
   {id:"v17",type:"vocab",q:"‘주민 센터’ so‘zining ma’nosi nima?",o:["Savdo markazi","Mahalla/fuqarolar markazi","Temiryo‘l bekati","Kutubxona"],a:1},
   {id:"v18",type:"vocab",q:"‘우체국’ so‘zining tarjimasi qaysi?",o:["Bank","Pochta","Dorixona","Politsiya"],a:1},
   {id:"v19",type:"vocab",q:"‘소포’ so‘zining ma’nosi nima?",o:["Posilka","Xat","Hujjat","Chipta"],a:0},
-  {id:"v20",type:"vocab",q:"‘저울’ so‘zining tarjimasini toping.",o:["Quti","Tarozi","Konvert","Manzil"],a:1}
+  {id:"v20",type:"vocab",q:"‘저울’ so‘zining tarjimasini toping.",o:["Quti","Tarozi","Konvert","Manzil"],a:1},
+  // Additional source-checked questions from later units (18–20) and unit review pages.
+  {id:"g41",type:"grammar",q:"‘먹으면서’ shakli qaysi ma’noni bildiradi?",o:["Yeb bo‘lgandan keyin","Yeyayotib / yeyish bilan bir vaqtda","Yeyish uchun","Yeyishi kerak"],a:1},
+  {id:"g42",type:"grammar",q:"‘학생이면서 주부예요’ jumlasida ‘이면서’ qanday vazifada?",o:["Ikki rolni birlashtiradi: ham..., ham...","O‘tgan zamonni bildiradi","Inkor qiladi","Maqsadni bildiradi"],a:0},
+  {id:"g43",type:"grammar",q:"‘신문이나 뉴스를 봐요’ jumlasidagi ‘이나’ qanday ma’no beradi?",o:["Faqat","Yoki / masalan ... yoki ...","Chunki","Gacha"],a:1},
+  {id:"g44",type:"grammar",q:"‘서울에서 부산까지’ birikmasidagi ‘에서 ~ 까지’ nimani bildiradi?",o:["Boshlanish joyidan manzilgacha","Faqat manzilni","Kimga tegishliligini","Harakat sababini"],a:0},
+  {id:"g45",type:"grammar",q:"‘우체국에 가려고 해요’ tarjimasini tanlang.",o:["Pochtaga bordim","Pochtaga bormoqchiman / borishni rejalayapman","Pochtaga bora olmayman","Pochtadan keldim"],a:1},
+  {id:"g46",type:"grammar",q:"‘어떤 계절을 좋아해요?’ savolidagi ‘어떤’ so‘zi qanday ma’no beradi?",o:["Qachon?","Qanday / qanaqa?","Qayerda?","Nechta?"],a:1},
+  {id:"g47",type:"grammar",q:"‘예쁜 치마를 사고 싶어요’ jumlasida ‘-고 싶어요’ nimani bildiradi?",o:["Sotib olishim shart","Sotib olishni xohlayman","Sotib oldim","Sotib ola olmayman"],a:1},
+  {id:"g48",type:"grammar",q:"‘비가 오면서 바람도 불어요’ jumlasidagi ‘-(으)면서’ qaysi ma’noda?",o:["Bir vaqtda sodir bo‘ladigan holat","Kelasi zamon","Sabab","Buyruq"],a:0},
+  {id:"g49",type:"grammar",q:"‘먹다’ fe’liga ‘-(으)면서’ qo‘shilganda to‘g‘ri shaklni tanlang.",o:["먹면서","먹으면서","먹면서요","먹어서면서"],a:1},
+  {id:"g50",type:"grammar",q:"‘학생’ otiga ‘(이)면서’ qo‘shilganda to‘g‘ri shakl qaysi?",o:["학생면서","학생이면서","학생으면서","학생하면서요"],a:1},
+  {id:"g51",type:"grammar",q:"‘사과나 배를 사요’ jumlasining to‘g‘ri tarjimasini toping.",o:["Olma va nok sotib olaman","Olma yoki nok sotib olaman","Olmani nok bilan yeyman","Olma sotib olmasam ham bo‘ladi"],a:1},
+  {id:"g52",type:"grammar",q:"‘한국에서 필리핀까지 비행기로 4시간쯤 걸려요’ jumlasida ‘쯤’ nimani anglatadi?",o:["Taxminan","Aniq","Darhol","Hech qachon"],a:0},
+  {id:"v21",type:"vocab",q:"‘저고리’ so‘zining ma’nosini toping.",o:["Hanbokning ustki kiyimi","Etik","Sharf","Shim"],a:0},
+  {id:"v22",type:"vocab",q:"‘설날’ qaysi bayram?",o:["Koreys yangi yili","Tug‘ilgan kun","Mustaqillik kuni","Hosil bayrami"],a:0},
+  {id:"v23",type:"vocab",q:"‘소포’ so‘zining ma’nosi qaysi?",o:["Posilka","Konvert","Pochta indeksi","Pochta markasi"],a:0},
+  {id:"v24",type:"vocab",q:"‘주소’ so‘zining tarjimasini tanlang.",o:["Telefon raqami","Manzil","Ism","Sana"],a:1},
+  {id:"v25",type:"vocab",q:"‘치마’ nima?",o:["Ko‘ylak yubka","Yubka","Kurtka","Paypoq"],a:1},
+  {id:"v26",type:"vocab",q:"‘청바지’ so‘zining ma’nosi nima?",o:["Kal shorti","Jinsi shim","Ko‘ylak","Poyabzal"],a:1},
+  {id:"v27",type:"vocab",q:"‘미역국’ qaysi taom?",o:["Dengiz o‘ti sho‘rvasi","Kimchi salati","Guruchli non","Qovurilgan go‘sht"],a:0},
+  {id:"v28",type:"vocab",q:"‘딸기’ so‘zining tarjimasi qaysi?",o:["Uzum","Qulupnay","Tarvuz","Olcha"],a:1}
 ];
 
 function shuffleKiboExam(items) {

@@ -1,28 +1,34 @@
-KIBO KOREAN 1 FINAL EXAM — MANBA TEKSHIRUVI
+KIBO KOREAN 1 FINAL EXAM — QUESTION SOURCE AUDIT
 
-Bu audit PDF'dan OCR orqali o'qilgan sahifalarga asoslangan. OCR matnida xatolar bo'lishi mumkin; sahifa raqami PDF ichidagi sahifa tartibiga mos.
+Source inspected: Kibo_Korean 1(1).pdf (214 PDF pages; textbook printed pages 1–159).
 
-Tasdiqlangan grammatik manbalar:
-- 이에요/예요, 은/는 va tanishtirish iboralari: PDF 16-sahifa.
-- 입니다, 입니까?, 이/가 아닙니다: PDF 24-sahifa.
-- 이/가 있다/없다: PDF 36-sahifa.
-- -지요?, (이)지요?: PDF 116-sahifa.
-- -(으)ㄹ 수 있다/없다: PDF 120–123-sahifalar.
-- -아/어 주세요: PDF 131-sahifa.
-- -(으)ㄹ게요: PDF 132-sahifa.
-- -(으)니까: PDF 139-sahifa.
-- -(으)러 가다/오다: PDF 149-sahifa.
-- -고 싶다: PDF 152–159-sahifalar.
-- -(으)려고 하다: PDF 163-sahifa.
-- -아야/어야 하다: PDF 108-sahifa (misollar: 가야 하다, 먹어야 하다, 공부해야 하다).
+Question bank in this package: 80 total (52 grammar + 28 vocabulary). All IDs are unique.
 
-Tasdiqlangan lug'at manbalari:
-- 가방 va tanishtirishga oid so'zlar: PDF 16-sahifa.
-- 가방/의자/연필 kabi buyumlar va 있다/없다: PDF 36-sahifa.
-- 배추, 얼마, 포기, 원, 무, 개: PDF 72-sahifa.
-- 저울, 소포, 상자, 직원: PDF 160-sahifa.
+Source-grounded examples verified from rendered textbook pages / OCR:
+- Location words: PDF p.33 (printed p.18): 위, 아래/밑, 앞, 뒤, 옆, 안, 밖, 오른쪽, 왼쪽.
+- House/room vocabulary: PDF p.34.
+- Formal present -습니다/-ㅂ니다 and question -습니까?/-ㅂ니까?: PDF p.35.
+- 있다/없다 with room/object placement: PDF pp.36–39.
+- Present polite -아요/어요, action location -에서: PDF pp.43–47.
+- Family and family-related dialogue: PDF pp.48–55.
+- Date vocabulary and adjective/negation practice: PDF pp.57–63.
+- Time vocabulary and -부터 ~ 까지, -지만, -아서/어서: PDF pp.65–71.
+- -(으)세요 and imperative/dialogue practice: PDF pp.76–79.
+- Past tense -았/었어요 and past narrative: PDF pp.83–87.
+- -고, -(으)ㄹ까요?, adjective practice: PDF pp.91–95.
+- Future plan -을/ㄹ 거예요 and unit review: PDF pp.99–103.
+- -아야/어야 하다: PDF p.108.
+- -지요?/(이)지요?: PDF p.116.
+- -(으)ㄹ 수 있다/없다: PDF pp.123–127.
+- Food vocabulary and -아/어 주세요: PDF pp.129–131.
+- -(으)ㄹ게요: PDF p.132.
+- Weather/season vocabulary: PDF pp.136–137.
+- -(으)니까: PDF p.139.
+- -(으)러 가다/오다 and related travel/dialogue tasks: PDF p.149.
+- Clothing vocabulary: PDF pp.153–154.
+- Postal vocabulary (소포, 상자, 저울, 직원, 주소) and postal dialogue: PDF pp.160–162.
+- -(으)려고 하다 and 에서~까지 distance/time: PDF pp.163–164.
+- Unit 20 food/feeling vocabulary, -(으)면서/(이)면서, -(이)나: PDF pp.169–174.
 
-Eslatma:
-- Savollar bankida 40 grammatika va 20 lug'at savoli mavjud.
-- OCR to'liq mukammal bo'lmagani sababli barcha savol variantlarini o'qituvchi PDF bilan ko'zdan kechirishi kerak.
-- Ushbu audit manbada bevosita ko'ringan mavzu va so'zlarni ko'rsatadi; u har bir savol uchun mustaqil pedagogik ekspertiza o'rnini bosmaydi.
+Important scope note:
+The OCR of this scanned PDF is imperfect, so Korean examples were checked against rendered page images where necessary. The added items explicitly include later-unit material from printed units 18–20. The pre-existing 60-item bank is retained and expanded; this is not a claim that every vocabulary entry on every page is individually tested. The exam has 80 questions, 60 minutes, 100-point normalized score, and a 70-point pass threshold.
