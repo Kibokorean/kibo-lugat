@@ -3,11 +3,14 @@
 Bu zip oldingi `kibo-diktant.zip` va `yonsei-3-4.zip` ning o'rniga. Oldingi hamma o'zgarish shu yerda ham bor.
 
 ## Oxirgi yangilanish: 90% sharti
-- "Javobni ko'rish" tugmasi yo'q. To'g'ri matn va tarjima faqat qism o'tilgandan keyin chiqadi.
-- Qism 90% dan past bo'lsa, keyingisi ochilmaydi. O'quvchi o'z yozganidagi xato va tushib qolgan joylarni ko'radi va tuzatadi.
+- "Javobni ko'rish" tugmasi yo'q. Tekshirishdan oldin javobni ko'rib bo'lmaydi, bo'sh yoki juda qisqa javob ham uni ochmaydi.
+- Tekshirgandan keyin xatolar, to'g'ri matn va tarjima birga chiqadi.
+- Qism 90% dan past bo'lsa, keyingisi ochilmaydi. "Qayta yozish" bosilganda matn yashirinadi va o'quvchi uni yana eshitib yozadi.
 - Foizga faqat birinchi urinish kiradi. O'qituvchi har bir qiyin qismda necha marta urinilganini va o'quvchi qaysi qismda to'xtab qolganini ko'radi.
 
 Serverni 25-dekabrda chiqargan bo'lsangiz ham, 2, 3 va 5-qadamlarni yana bir marta bajaring: `index.html` va `functions/diktant.js` o'zgargan. Boshqa fayllar o'sha-o'sha.
+
+Serverni 90% sharti qo'shilgan zip bilan ham chiqarib bo'lgan bo'lsangiz, faqat `index.html` ni almashtirib, Vercel'ga chiqaring.
 
 ## Oldingi yangilanishda nima o'zgardi
 - Diktant rasmini yuborish bosqichi yo'q. Tartib: Matn, Yodlash, Test, Yakun. Test xatosiz topshirilsa, mavzu tugaydi va keyingisi ochiladi.

@@ -8521,33 +8521,28 @@ function ask(auto){
 }
 const uzHTML=i=>'<p class="kd-uz" lang="uz">'+esc(cur.data.u[i])+'</p>';
 function check(){
- const input=$('kdInput'),text=input.value.trim(),i=cur.i,right=cur.data.s[i],box=$('kdResult');
+ const input=$('kdInput'),text=input.value.trim(),i=cur.i,right=cur.data.s[i],box=$('kdResult'),length=tokens(text).length;
  if($('kdAsk').hidden)return;
- box.hidden=false;
- if(!tokens(text).length){box.innerHTML='<p class="kd-verdict bad">Avval eshitganingizni yozing.</p>';input.focus();return;}
- if(text===input.dataset.failed){input.focus();return;} // o'zgarmagan javob yangi urinish emas
- stop();
  const r=compare(right,text),pass=r.score>=PASS;
+ box.hidden=false;
+ // Bo'sh yoki juda qisqa javob urinish emas: aks holda u "javobni ko'rish" tugmasi bo'lib qoladi.
+ if(!length||(!pass&&length<r.A.length/3)){box.innerHTML='<p class="kd-verdict bad">'+(length?'Juda kam yozdingiz. Qismni qayta eshitib, oxirigacha yozing.':'Avval eshitganingizni yozing.')+'</p>';input.focus();return;}
+ stop();
  if(!(i in cur.scores)||(cur.retry&&!cur.seen.includes(i)))cur.scores[i]=r.score; // foizga faqat birinchi urinish kiradi
  if(!cur.seen.includes(i))cur.seen.push(i);
  cur.tries[i]=(cur.tries[i]||0)+1;
- const given='<div class="kd-row"><small>Siz yozdingiz</small><p class="kd-ko" lang="ko">'+givenHTML(text,r)+'</p></div>';
- if(!pass){
-  // To'g'ri matn va tarjima ko'rsatilmaydi: o'quvchi ko'chirib yozmasin.
-  input.dataset.failed=text;saveTopic(true);
-  box.innerHTML='<p class="kd-verdict bad">'+r.score+'% to‘g‘ri. Keyingi qismga o‘tish uchun kamida '+PASS+'% kerak.</p>'+given
-  +'<p class="kd-note">Qizil: xato yozilgan. ＿: tushib qolgan. Qayta eshitib, yuqorida tuzating.'+(cur.tries[i]>=5?' Qiyin bo‘lsa, “Sekin” ni bosib eshiting. Baribir chiqmasa, o‘qituvchingizga ayting.':'')+'</p>';
-  input.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});return;
- }
- cur.passed.push(i);saveTopic(true);
+ if(pass)cur.passed.push(i);
+ saveTopic(true);
  input.readOnly=true;$('kdAsk').hidden=true;
- box.innerHTML='<p class="kd-verdict good">✓ '+(r.wrong?r.score+'% to‘g‘ri, qism o‘tildi':'To‘g‘ri yozdingiz!')+'</p>'+(r.wrong?given:'')
+ box.innerHTML='<p class="kd-verdict '+(pass?'good':'bad')+'">'+(!r.wrong?'✓ To‘g‘ri yozdingiz!':pass?'✓ '+r.score+'% to‘g‘ri, qism o‘tildi':r.score+'% to‘g‘ri. Keyingi qismga o‘tish uchun kamida '+PASS+'% kerak.')+'</p>'
+ +(r.wrong?'<div class="kd-row"><small>Siz yozdingiz</small><p class="kd-ko" lang="ko">'+givenHTML(text,r)+'</p></div>':'')
  +'<div class="kd-row"><small>'+(r.wrong?'To‘g‘risi':'Matnda')+'</small><p class="kd-ko" lang="ko">'+answerHTML(right,r)+'</p></div>'
  +'<div class="kd-row"><small>Tarjimasi</small>'+uzHTML(i)+'</div>'
  +(r.spacing?'<p class="kd-note">Bo‘sh joy '+r.spacing+' ta joyda boshqacha: ␣ ajratib, ⌒ qo‘shib yoziladi. Bu xato hisoblanmaydi.</p>':'')
- +'<div class="kd-actions"><button type="button" class="kd-main" id="kdNext">'+(cur.passed.length>=cur.data.s.length?'Natijani ko‘rish':'Keyingi qism →')+'</button></div>';
- $('kdNext').addEventListener('click',()=>next(true));
- $('kdNext').focus({preventScroll:true});$('kdNext').scrollIntoView({block:'nearest'});
+ +'<div class="kd-actions"><button type="button" class="kd-main" id="'+(pass?'kdNext':'kdAgain')+'">'+(!pass?'Qayta yozish':cur.passed.length>=cur.data.s.length?'Natijani ko‘rish':'Keyingi qism →')+'</button></div>';
+ const go=$(pass?'kdNext':'kdAgain');
+ go.addEventListener('click',()=>pass?next(true):ask(true)); // qayta yozishda maydon bo'shaydi, to'g'ri matn yashirinadi
+ go.focus({preventScroll:true});go.scrollIntoView({block:'nearest'});
 }
 function finish(){
  stop();const total=cur.data.s.length,score=average(cur.scores),wrong=cur.data.s.map((_,i)=>i).filter(i=>(cur.scores[i]||0)<PASS);
