@@ -32,7 +32,7 @@
    },
    {
     "front": "포함되다",
-    "back": "o‘z ichiga olmoq"
+    "back": "tarkibiga kirmoq"
    },
    {
     "front": "혜택",
@@ -562,7 +562,7 @@
     "back": "tez-tez"
    },
    {
-    "front": "전통혼례",
+    "front": "전통 혼례",
     "back": "an’anaviy to‘y"
    },
    {
@@ -1158,7 +1158,7 @@
     "back": "ijtimoiy burch"
    },
    {
-    "front": "철강 왕",
+    "front": "철강왕",
     "back": "po‘lat qiroli"
    },
    {
@@ -1407,7 +1407,7 @@
     "back": "katta boylik, asosiy ustunlik"
    },
    {
-    "front": "째째하다",
+    "front": "쩨쩨하다",
     "back": "xasis, tor fikrli bo‘lmoq"
    },
    {
@@ -1694,7 +1694,7 @@
    },
    {
     "front": "한 병씩",
-    "back": "bittadan shisha"
+    "back": "bir shishadan"
    },
    {
     "front": "최소 단위",
@@ -2079,7 +2079,7 @@
     "back": "farzandlikka olish"
    },
    {
-    "front": "조기유학",
+    "front": "조기 유학",
     "back": "erta chet elga o‘qishga yuborish"
    },
    {
@@ -2096,10 +2096,10 @@
    },
    {
     "front": "고통을 겪다",
-    "back": "azob chekish"
+    "back": "azob chekmoq"
    },
    {
-    "front": "입양기관",
+    "front": "입양 기관",
     "back": "farzandlikka olish muassasasi"
    },
    {
@@ -2127,7 +2127,7 @@
     "back": "tanlov"
    },
    {
-    "front": "직장생활",
+    "front": "직장 생활",
     "back": "ish faoliyati"
    },
    {
@@ -2167,7 +2167,7 @@
     "back": "qon-qarindoshlik"
    },
    {
-    "front": "혈연중심주의",
+    "front": "혈연 중심주의",
     "back": "qon-qarindoshlikka asoslangan qarash"
    },
    {
@@ -2554,7 +2554,7 @@
   "title": "나라마다 다른 골뱅이 이름",
   "words": [
    {
-    "front": "전자메일",
+    "front": "전자 메일",
     "back": "elektron pochta"
    },
    {
@@ -2626,7 +2626,7 @@
     "back": "pochtachi"
    },
    {
-    "front": "배달가방",
+    "front": "배달 가방",
     "back": "yetkazib berish sumkasi"
    },
    {
@@ -2752,7 +2752,7 @@
    },
    {
     "front": "휴일",
-    "back": "bayram kuni"
+    "back": "dam olish kuni"
    },
    {
     "front": "여가 시간",
@@ -2884,7 +2884,7 @@
    },
    {
     "front": "진학하다",
-    "back": "o‘qishga kirish"
+    "back": "o‘qishga kirmoq"
    },
    {
     "front": "출범하다",
@@ -2968,7 +2968,7 @@
     "back": "yo‘l ko‘rsatuvchi mezon"
    },
    {
-    "front": "해나가다",
+    "front": "해 나가다",
     "back": "davom ettirib bormoq"
    },
    {
@@ -2985,7 +2985,7 @@
    },
    {
     "front": "회화",
-    "back": "xarita, rasm"
+    "back": "rasm, tasviriy san’at asari"
    },
    {
     "front": "자료",
@@ -3028,11 +3028,11 @@
     "back": "muassasa"
    },
    {
-    "front": "지식사회",
+    "front": "지식 사회",
     "back": "bilim jamiyati"
    },
    {
-    "front": "지식정보사회",
+    "front": "지식 정보 사회",
     "back": "bilim va axborot jamiyati"
    },
    {
@@ -3076,11 +3076,11 @@
     "back": "yetakchilik qilmoq"
    },
    {
-    "front": "지식강국",
+    "front": "지식 강국",
     "back": "bilim sohasida kuchli davlat"
    },
    {
-    "front": "정보강국",
+    "front": "정보 강국",
     "back": "axborot sohasida kuchli davlat"
    },
    {
@@ -3144,7 +3144,7 @@
     "back": "barpo etilmoq"
    },
    {
-    "front": "공공도서관",
+    "front": "공공 도서관",
     "back": "jamoat kutubxonasi"
    },
    {
@@ -3418,7 +3418,7 @@
     "back": "muntazam"
    },
    {
-    "front": "조선시대",
+    "front": "조선 시대",
     "back": "Joseon davri"
    },
    {
@@ -3551,7 +3551,7 @@
    },
    {
     "front": "활기를 잃다",
-    "back": "jonlanishini yo‘qotmoq"
+    "back": "jonliligini yo‘qotmoq"
    },
    {
     "front": "칠일장",
@@ -3804,7 +3804,7 @@
     "back": "bozor hajmi"
    },
    {
-    "front": "유통과정",
+    "front": "유통 과정",
     "back": "tarqatish jarayoni"
    },
    {
@@ -3848,7 +3848,7 @@
     "back": "ma’lum miqdordagi pul"
    },
    {
-    "front": "거래방식",
+    "front": "거래 방식",
     "back": "savdo usuli"
    },
    {
@@ -3896,7 +3896,7 @@
     "back": "iste’mol madaniyati"
    },
    {
-    "front": "소비방식",
+    "front": "소비 방식",
     "back": "iste’mol usuli"
    },
    {
@@ -4431,7 +4431,7 @@
     "back": "jiddiy bo‘lmoq"
    },
    {
-    "front": "고대사회",
+    "front": "고대 사회",
     "back": "qadimgi jamiyat"
    },
    {
@@ -4455,7 +4455,7 @@
     "back": "nishonlamoq"
    },
    {
-    "front": "연례의식",
+    "front": "연례 의식",
     "back": "yillik marosim"
    },
    {
@@ -4503,7 +4503,7 @@
     "back": "xususiyat"
    },
    {
-    "front": "현대사회",
+    "front": "현대 사회",
     "back": "zamonaviy jamiyat"
    },
    {
@@ -4628,7 +4628,7 @@
     "back": "va’da bermoq"
    },
    {
-    "front": "과거시험",
+    "front": "과거 시험",
     "back": "davlat imtihoni"
    },
    {
@@ -4664,7 +4664,7 @@
     "back": "koreys milliy kurashi"
    },
    {
-    "front": "선발대회",
+    "front": "선발 대회",
     "back": "tanlov"
    },
    {
@@ -4696,7 +4696,7 @@
     "back": "milliy o‘yin"
    },
    {
-    "front": "다문화가족",
+    "front": "다문화 가족",
     "back": "ko‘p madaniyatli oila"
    },
    {
@@ -4894,7 +4894,7 @@
    },
    {
     "front": "빼놓을 수 없다",
-    "back": "ajratib bo‘lmaydi"
+    "back": "chetda qoldirib bo‘lmaydi"
    },
    {
     "front": "미끄럽다",
@@ -5187,7 +5187,7 @@
     "back": "ekran"
    },
    {
-    "front": "칼라",
+    "front": "컬러",
     "back": "rangli"
    },
    {

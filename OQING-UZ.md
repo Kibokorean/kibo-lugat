@@ -1,5 +1,15 @@
 # Yonsei 3 tuzatishi va Yonsei 4: saytga chiqarish
 
+## Oxirgi yangilanish: faqat 3 ta fayl
+Quyidagi to'liq tartibni avval bajargan bo'lsangiz, endi faqat shu uchtasi kerak:
+`functions/yonsei3-answer-key.json`, `functions/yonsei4-answer-key.json`, `index.html`.
+
+1. Zip ichidagi fayllarni `kibo-lugat` papkasiga ko'chiring.
+2. Avval server: `firebase deploy --only functions --project kibo-lug-at` (o'chirishni so'rasa "No").
+3. Keyin yangi `index.html` ni Vercel'ga chiqaring.
+
+Tuzatilgan so'zlar ro'yxati: `TUZATILGAN-SOZLAR.md`.
+
 ## Fayllar
 Bu yerda faqat o'zgargan yoki yangi fayllar bor. Avval kompyuteringizdagi `kibo-lugat` papkasidan zaxira nusxa oling. Keyin zip ichidagi hamma narsani `kibo-lugat` papkasiga ko'chiring va "almashtirish" ga rozi bo'ling. `functions` papkasi ustiga qo'shiladi, undagi boshqa fayllarni o'chirmang.
 
