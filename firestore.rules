@@ -114,12 +114,15 @@ service cloud.firestore {
           'grantedBy',
           'updatedAt',
           'yonsei3',
+          'yonsei4',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
         ])
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
+        && (!('yonsei4' in request.resource.data)
+          || request.resource.data.yonsei4 is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)
@@ -135,6 +138,7 @@ service cloud.firestore {
           'grantedBy',
           'updatedAt',
           'yonsei3',
+          'yonsei4',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
@@ -145,12 +149,15 @@ service cloud.firestore {
           'grantedBy',
           'updatedAt',
           'yonsei3',
+          'yonsei4',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
         ])
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
+        && (!('yonsei4' in request.resource.data)
+          || request.resource.data.yonsei4 is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)
@@ -271,6 +278,32 @@ service cloud.firestore {
 
     // Javob kaliti va test sessiyalari faqat callable Functions/Admin SDK uchun.
     match /yonsei3WrittenTestSessions/{sessionId} {
+      allow read, create, update, delete: if false;
+    }
+
+    // ==========================================
+    // YONSEI 4 — SERVER-MANAGED DICTATION SUBMISSIONS
+    // ==========================================
+
+    // Client to'g'ridan-to'g'ri topshiriqni o'qimaydi/yozmaydi.
+    // O'quvchi progress va o'qituvchi review ma'lumotlarini callable
+    // Functions orqali oladi. Admin SDK Firestore Rules'ni chetlab o'tadi.
+    match /yonsei4DictationSubmissions/{submissionId} {
+      allow read, create, update, delete: if false;
+
+      // Har bir qayta topshirish alohida urinish sifatida saqlanadi.
+      // Urinishlar tarixi ham faqat Admin SDK orqali boshqariladi.
+      match /attempts/{attemptId} {
+        allow read, create, update, delete: if false;
+      }
+    }
+
+    // ==========================================
+    // YONSEI 4 — SERVER-OWNED WRITTEN TEST SESSIONS
+    // ==========================================
+
+    // Javob kaliti va test sessiyalari faqat callable Functions/Admin SDK uchun.
+    match /yonsei4WrittenTestSessions/{sessionId} {
       allow read, create, update, delete: if false;
     }
 

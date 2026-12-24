@@ -9,6 +9,9 @@ const YONSEI3_ANSWER_KEY = require("./yonsei3-answer-key.json");
 initializeApp();
 setGlobalOptions({ region: "us-east1", maxInstances: 10 });
 
+const { YONSEI4_TOPIC_TITLES, ...yonsei4Functions } = require("./yonsei4");
+Object.assign(exports, yonsei4Functions);
+
 const TOPIC_TITLES = {
   "1": "노벨 이야기",
   "2": "세계인의 취미",
@@ -81,9 +84,21 @@ function hasCanonicalSubmissionIdentity(submissionId, data) {
     && submissionId === `${uid}_yonsei3_${topicNumber}`;
 }
 
+// Bo'sh joylar hisobga olinmaydi ("화를내다" = "화를 내다"); qavs ichidagi izohni yozish shart emas.
 function normalizeWrittenAnswer(value) {
   return String(value || "").normalize("NFC").toLowerCase()
-    .replace(/[\u200b\u200c\u200d]/g, "").replace(/\s+/g, " ").trim();
+    .replace(/[\u200b\u200c\u200d]/g, "").replace(/\s+/g, "");
+}
+
+// Bitta mavzuda bir xil tarjimali so'zlar bo'lsa, savoldan qaysi biri so'ralganini
+// bilib bo'lmaydi, shuning uchun ularning har biri to'g'ri javob hisoblanadi.
+function isWrittenAnswerCorrect(answer, correct, topicWords) {
+  const given = normalizeWrittenAnswer(answer);
+  if (!given) return false;
+  const meaning = String(correct.back || "").trim();
+  return topicWords.filter((w) => w === correct || String(w.back || "").trim() === meaning)
+    .some((w) => given === normalizeWrittenAnswer(w.front)
+      || given === normalizeWrittenAnswer(String(w.front).replace(/\([^)]*\)/g, "")));
 }
 
 // Server-owned written-test sessions. The browser receives prompts, never the answer key.
@@ -174,7 +189,7 @@ exports.submitYonsei3WrittenTestAnswer = onCall(async (request) => {
     const originalIndex = Number(d.indices[d.position]);
     const correct = YONSEI3_ANSWER_KEY[String(d.topicNumber)]?.[originalIndex];
     if (!correct) throw new HttpsError("internal", "Javob kaliti topilmadi.");
-    const isCorrect = normalizeWrittenAnswer(answer) === normalizeWrittenAnswer(correct.front);
+    const isCorrect = isWrittenAnswerCorrect(answer, correct, YONSEI3_ANSWER_KEY[String(d.topicNumber)]);
     const wrongIndices = Array.isArray(d.wrongIndices) ? d.wrongIndices.slice() : [];
     if (!isCorrect && !wrongIndices.includes(originalIndex)) wrongIndices.push(originalIndex);
     const nextPosition = d.position + 1;
@@ -572,7 +587,8 @@ exports.getTeacherStudentStats = onCall(async (request) => {
 const COURSE_PROGRESS_CONFIG = {
   kiboKorean1: { label: "KIBO Korean 1", topicCount: 20 },
   kiboKorean2: { label: "KIBO Korean 2", topicCount: 18 },
-  yonsei3: { label: "Yonsei 3", topicCount: 30 }
+  yonsei3: { label: "Yonsei 3", topicCount: 30 },
+  yonsei4: { label: "Yonsei 4", topicCount: 30 }
 };
 function cleanProgressPayload(value, config) {
   const p = value && typeof value === "object" ? value : {};
@@ -654,22 +670,25 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
   const db = getFirestore();
   const accessSnap = await db.collection("kiboCourseAccess").get();
   const permitted = accessSnap.docs.filter(doc => doc.data()?.[courseKey] === true);
+  // Yonsei kurslarida mavzu diktant topshirilgandagina tugallangan hisoblanadi.
+  const dictationCourse = { yonsei3: { collection: "yonsei3DictationSubmissions", titles: TOPIC_TITLES },
+    yonsei4: { collection: "yonsei4DictationSubmissions", titles: YONSEI4_TOPIC_TITLES } }[courseKey];
   const items = await Promise.all(permitted.map(async doc => {
     const uid = doc.id, access = doc.data();
     const [progressSnap, userSnap, yonseiSnap] = await Promise.all([
       db.collection("kiboStudentCourseProgress").doc(uid).get(),
       db.collection("users").doc(uid).get(),
-      courseKey === "yonsei3" ? db.collection("yonsei3DictationSubmissions").where("uid", "==", uid).where("course", "==", "yonsei3").get() : Promise.resolve(null)
+      dictationCourse ? db.collection(dictationCourse.collection).where("uid", "==", uid).where("course", "==", courseKey).get() : Promise.resolve(null)
     ]);
     const raw = progressSnap.exists ? (progressSnap.data()?.courses?.[courseKey] || {}) : {};
     const profile = userSnap.exists ? userSnap.data() : {};
-    if (courseKey === "yonsei3" && yonseiSnap) {
+    if (dictationCourse && yonseiSnap) {
       const statusByTopic = new Map();
       yonseiSnap.docs.forEach(d => { const n = Number(d.data().topicNumber); if (Number.isInteger(n) && n >= 1 && n <= 30) statusByTopic.set(n, d.data().status); });
       const serverCompleted = [];
       for (let n = 1; n <= 30; n++) { if (!["submitted", "approved"].includes(statusByTopic.get(n))) break; serverCompleted.push(n); }
       raw.completedTopics = serverCompleted;
-      raw.topicCatalog = Object.entries(TOPIC_TITLES).map(([number,title]) => ({ number: Number(number), title }));
+      raw.topicCatalog = Object.entries(dictationCourse.titles).map(([number,title]) => ({ number: Number(number), title }));
     }
     let authUser = null;
     try { authUser = await require("firebase-admin/auth").getAuth().getUser(uid); } catch (_) {}

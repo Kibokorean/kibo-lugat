@@ -187,6 +187,10 @@
     {
       "front": "상상하다",
       "back": "tasavvur qilmoq"
+    },
+    {
+      "front": "순간",
+      "back": "lahza"
     }
   ],
   "2": [
@@ -244,7 +248,7 @@
     },
     {
       "front": "즐거운 시간",
-      "back": "maroqli vaqt poyezddan foydalanmoq"
+      "back": "maroqli vaqt"
     },
     {
       "front": "모형",
@@ -433,6 +437,10 @@
     {
       "front": "만약",
       "back": "agar"
+    },
+    {
+      "front": "기차를 이용하다",
+      "back": "poyezddan foydalanmoq"
     }
   ],
   "3": [
@@ -1511,6 +1519,18 @@
     {
       "front": "이겨내다",
       "back": "yengib o'tmoq"
+    },
+    {
+      "front": "흔하다",
+      "back": "keng tarqalgan"
+    },
+    {
+      "front": "감기",
+      "back": "shamollash"
+    },
+    {
+      "front": "바이러스",
+      "back": "virus"
     }
   ],
   "8": [
@@ -2683,6 +2703,14 @@
     {
       "front": "묘지",
       "back": "qabriston"
+    },
+    {
+      "front": "지도자",
+      "back": "yetakchi"
+    },
+    {
+      "front": "후손",
+      "back": "avlod"
     }
   ],
   "14": [
@@ -3260,7 +3288,7 @@
     },
     {
       "front": "국제단체",
-      "back": "xalqaro tashkilot yordamga muhtoj bo'lmoq"
+      "back": "xalqaro tashkilot"
     },
     {
       "front": "종교",
@@ -3280,7 +3308,7 @@
     },
     {
       "front": "현실",
-      "back": "haqiqat, real holat afsuslanmoq"
+      "back": "haqiqat, real holat"
     },
     {
       "front": "중심이 되다",
@@ -3388,7 +3416,7 @@
     },
     {
       "front": "추위",
-      "back": "sovuq v"
+      "back": "sovuq"
     },
     {
       "front": "고생하다",
@@ -3445,6 +3473,22 @@
     {
       "front": "사랑을 나누다",
       "back": "mehr ulashmoq"
+    },
+    {
+      "front": "자연 재해",
+      "back": "tabiiy ofat"
+    },
+    {
+      "front": "도움을 필요로 하다",
+      "back": "yordamga muhtoj bo‘lmoq"
+    },
+    {
+      "front": "안타깝게 생각하다",
+      "back": "afsuslanmoq"
+    },
+    {
+      "front": "뜻",
+      "back": "maqsad, niyat"
     }
   ],
   "19": [
@@ -3978,7 +4022,7 @@
   "23": [
     {
       "front": "장애",
-      "back": "nogironlik nogironlikni yengib o'tmoq"
+      "back": "nogironlik"
     },
     {
       "front": "강연",
@@ -4131,6 +4175,10 @@
     {
       "front": "실패",
       "back": "muvaffaqiyatsizlik"
+    },
+    {
+      "front": "장애를 이겨내다",
+      "back": "nogironlikni yengib o‘tmoq"
     }
   ],
   "24": [
@@ -4762,7 +4810,7 @@
     },
     {
       "front": "넓히다",
-      "back": "kengaytirmoq televideniye/radiostansiya"
+      "back": "kengaytirmoq"
     },
     {
       "front": "신문사",
@@ -4783,6 +4831,10 @@
     {
       "front": "유래",
       "back": "kelib chiqish"
+    },
+    {
+      "front": "방송국",
+      "back": "televideniye/radiostansiya"
     }
   ],
   "30": [

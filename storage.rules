@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function activeTeacher() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/teacherProfiles/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/teacherProfiles/$(request.auth.uid)).data.active == true;
+    }
+
+    // Hajm chegarasi functions/index.js dagi MAX_BYTES (2 MB) bilan bir xil bo'lishi kerak.
+    function validImage() {
+      // resource == null: mavjud faylni ustidan yozib bo'lmaydi.
+      return resource == null
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    function validOwnerAndTopic(uid) {
+      return request.resource.metadata.ownerUid == uid
+        && request.resource.metadata.course.matches('yonsei[34]')
+        && request.resource.metadata.topic.matches('([1-9]|[12][0-9]|30)');
+    }
+
+    // Eski yo'l: bitta topshiriq = bitta rasm (faqat Yonsei 3).
+    match /dictations/{uid}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == uid || activeTeacher());
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && validImage()
+        && validOwnerAndTopic(uid)
+        && request.resource.metadata.course == 'yonsei3'
+        && fileName.matches('yonsei3-lesson-' + request.resource.metadata.topic + '-[0-9]+\\.(jpg|png|webp)');
+      allow update, delete: if false;
+    }
+
+    // Yangi yo'l: bitta topshiriq = bitta papka, ichida bir nechta rasm.
+    // Papka nomi: <kurs>-lesson-<mavzu>-<batchId>
+    match /dictations/{uid}/{batchFolder}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == uid || activeTeacher());
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && validImage()
+        && validOwnerAndTopic(uid)
+        && request.resource.metadata.batchId.matches('[0-9a-f-]{36}')
+        && batchFolder == request.resource.metadata.course + '-lesson-'
+          + request.resource.metadata.topic + '-' + request.resource.metadata.batchId
+        && fileName.matches('[0-9a-f-]{36}\\.(jpg|png|webp)');
+      allow update, delete: if false;
+    }
+
+    // Boshqa barcha yo'llar yopiq.
+  }
+}

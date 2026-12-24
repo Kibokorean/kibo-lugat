@@ -1,0 +1,5704 @@
+{
+ "1": {
+  "title": "살기 좋은 도시",
+  "words": [
+   {
+    "front": "월간지",
+    "back": "oylik jurnal"
+   },
+   {
+    "front": "소득 수준",
+    "back": "daromad darajasi"
+   },
+   {
+    "front": "환경오염",
+    "back": "atrof-muhit ifloslanishi"
+   },
+   {
+    "front": "조사하다",
+    "back": "tadqiq qilmoq"
+   },
+   {
+    "front": "순위",
+    "back": "o‘rin, reyting"
+   },
+   {
+    "front": "차지하다",
+    "back": "egallamoq"
+   },
+   {
+    "front": "평가",
+    "back": "baholash"
+   },
+   {
+    "front": "포함되다",
+    "back": "o‘z ichiga olmoq"
+   },
+   {
+    "front": "혜택",
+    "back": "foyda"
+   },
+   {
+    "front": "조건",
+    "back": "shart"
+   },
+   {
+    "front": "건축가",
+    "back": "me’mor"
+   },
+   {
+    "front": "출신",
+    "back": "kelib chiqqan"
+   },
+   {
+    "front": "파괴하다",
+    "back": "buzmoq"
+   },
+   {
+    "front": "재활용",
+    "back": "qayta ishlash"
+   },
+   {
+    "front": "돌려주다",
+    "back": "qaytarib bermoq"
+   },
+   {
+    "front": "저소득층",
+    "back": "kam daromadli qatlam"
+   },
+   {
+    "front": "교외",
+    "back": "shahar chekkasi"
+   },
+   {
+    "front": "식료품",
+    "back": "oziq-ovqat mahsulotlari"
+   },
+   {
+    "front": "불필요하다",
+    "back": "keraksiz"
+   },
+   {
+    "front": "버스 노선",
+    "back": "avtobus yo‘nalishi"
+   },
+   {
+    "front": "대중교통",
+    "back": "jamoat transporti"
+   },
+   {
+    "front": "버스 전용 차로",
+    "back": "avtobus uchun maxsus yo‘l"
+   },
+   {
+    "front": "환승",
+    "back": "transport almashtirish"
+   },
+   {
+    "front": "교통량",
+    "back": "transport oqimi"
+   },
+   {
+    "front": "최소한",
+    "back": "eng kam"
+   },
+   {
+    "front": "모범적",
+    "back": "namunali"
+   },
+   {
+    "front": "국제 행사",
+    "back": "xalqaro tadbir"
+   },
+   {
+    "front": "개최하다",
+    "back": "o‘tkazmoq"
+   },
+   {
+    "front": "선정하다",
+    "back": "tanlamoq"
+   },
+   {
+    "front": "명소",
+    "back": "mashhur joy"
+   },
+   {
+    "front": "웅장하다",
+    "back": "ulug‘vor"
+   },
+   {
+    "front": "고궁",
+    "back": "qadimiy saroy"
+   },
+   {
+    "front": "쾌적하다",
+    "back": "qulay, shinam"
+   },
+   {
+    "front": "갖추다",
+    "back": "ega bo‘lmoq, jihozlamoq"
+   },
+   {
+    "front": "고층 건물",
+    "back": "baland bino"
+   },
+   {
+    "front": "건설",
+    "back": "qurilish"
+   },
+   {
+    "front": "활발하다",
+    "back": "faol"
+   },
+   {
+    "front": "주택 문제",
+    "back": "uy-joy muammosi"
+   },
+   {
+    "front": "원칙",
+    "back": "tamoyil"
+   },
+   {
+    "front": "반영하다",
+    "back": "inobatga olmoq"
+   }
+  ]
+ },
+ "2": {
+  "title": "향기 나는 여자, 느낌이 좋은 남자",
+  "words": [
+   {
+    "front": "게스트",
+    "back": "mehmon"
+   },
+   {
+    "front": "출연하다",
+    "back": "chiqish qilmoq"
+   },
+   {
+    "front": "배치하다",
+    "back": "joylashtirmoq"
+   },
+   {
+    "front": "진행자",
+    "back": "boshlovchi"
+   },
+   {
+    "front": "주부",
+    "back": "uy bekasi"
+   },
+   {
+    "front": "온전히",
+    "back": "to‘liq"
+   },
+   {
+    "front": "가치관",
+    "back": "qadriyatlar"
+   },
+   {
+    "front": "적성",
+    "back": "qobiliyat, moyillik"
+   },
+   {
+    "front": "흥미",
+    "back": "qiziqish"
+   },
+   {
+    "front": "구체적",
+    "back": "aniq"
+   },
+   {
+    "front": "현실적",
+    "back": "amaliy, real"
+   },
+   {
+    "front": "의무",
+    "back": "burch"
+   },
+   {
+    "front": "연마하다",
+    "back": "sayqallamoq, rivojlantirmoq"
+   },
+   {
+    "front": "지성적",
+    "back": "ziyoli, intellektual"
+   },
+   {
+    "front": "영혼",
+    "back": "ruh"
+   },
+   {
+    "front": "감성",
+    "back": "hissiyot"
+   },
+   {
+    "front": "소박하다",
+    "back": "kamtar"
+   },
+   {
+    "front": "겸손하다",
+    "back": "kamtar bo‘lmoq"
+   },
+   {
+    "front": "욕구",
+    "back": "ehtiyoj"
+   },
+   {
+    "front": "투자하다",
+    "back": "sarmoya kiritmoq"
+   },
+   {
+    "front": "신체",
+    "back": "tana"
+   },
+   {
+    "front": "정신",
+    "back": "ruhiyat"
+   },
+   {
+    "front": "쇄신",
+    "back": "yangilanish"
+   },
+   {
+    "front": "단련하다",
+    "back": "chiniqtirmoq"
+   },
+   {
+    "front": "의식적",
+    "back": "ongli"
+   },
+   {
+    "front": "생리적 수명",
+    "back": "biologik umr"
+   },
+   {
+    "front": "연장되다",
+    "back": "uzaymoq"
+   },
+   {
+    "front": "지속적",
+    "back": "muntazam"
+   },
+   {
+    "front": "성숙",
+    "back": "yetuklik"
+   },
+   {
+    "front": "능력",
+    "back": "qobiliyat"
+   },
+   {
+    "front": "명상하다",
+    "back": "tafakkur qilmoq"
+   },
+   {
+    "front": "자기반성",
+    "back": "o‘zini tahlil qilish"
+   },
+   {
+    "front": "인격",
+    "back": "shaxsiy fazilat"
+   },
+   {
+    "front": "비껴가다",
+    "back": "chetlab o‘tmoq"
+   },
+   {
+    "front": "연말",
+    "back": "yil oxiri"
+   },
+   {
+    "front": "준비물",
+    "back": "kerakli buyumlar"
+   },
+   {
+    "front": "세면도구",
+    "back": "yuvinish anjomlari"
+   },
+   {
+    "front": "일기장",
+    "back": "kundalik daftar"
+   },
+   {
+    "front": "반성하다",
+    "back": "xulosa chiqarib o‘zini tanqid qilmoq"
+   },
+   {
+    "front": "미루다",
+    "back": "kechiktirmoq"
+   },
+   {
+    "front": "조언하다",
+    "back": "maslahat bermoq"
+   },
+   {
+    "front": "자연과 벗하다",
+    "back": "tabiat bilan vaqt o‘tkazmoq"
+   }
+  ]
+ },
+ "3": {
+  "title": "내 고향 서울",
+  "words": [
+   {
+    "front": "비로소",
+    "back": "shundan keyingina"
+   },
+   {
+    "front": "정이 들다",
+    "back": "mehr paydo bo‘lmoq"
+   },
+   {
+    "front": "손때",
+    "back": "uzoq ishlatish izi"
+   },
+   {
+    "front": "간직하다",
+    "back": "asrab saqlamoq"
+   },
+   {
+    "front": "어쩌다",
+    "back": "tasodifan"
+   },
+   {
+    "front": "가슴이 아프다",
+    "back": "yuragi og‘rimoq"
+   },
+   {
+    "front": "발휘하다",
+    "back": "namoyon qilmoq"
+   },
+   {
+    "front": "세월",
+    "back": "yillar, umr"
+   },
+   {
+    "front": "끼다",
+    "back": "qoplanmoq"
+   },
+   {
+    "front": "말엽",
+    "back": "oxiri"
+   },
+   {
+    "front": "부근",
+    "back": "atrof"
+   },
+   {
+    "front": "초가집",
+    "back": "somon tomli uy"
+   },
+   {
+    "front": "우뚝 솟다",
+    "back": "baland qad ko‘tarmoq"
+   },
+   {
+    "front": "한가롭다",
+    "back": "xotirjam"
+   },
+   {
+    "front": "오가다",
+    "back": "borib-kelmoq"
+   },
+   {
+    "front": "작품성",
+    "back": "badiiylik"
+   },
+   {
+    "front": "예술적 가치",
+    "back": "badiiy qiymat"
+   },
+   {
+    "front": "정겹다",
+    "back": "mehribon, iliq tuyg‘u uyg‘otuvchi"
+   },
+   {
+    "front": "향수",
+    "back": "sog‘inch"
+   },
+   {
+    "front": "그리움",
+    "back": "sog‘inch"
+   },
+   {
+    "front": "켜켜이",
+    "back": "qatlam-qatlam"
+   },
+   {
+    "front": "벗겨지다",
+    "back": "yechilmoq"
+   },
+   {
+    "front": "토박이",
+    "back": "tub joylik"
+   },
+   {
+    "front": "민속 박물관",
+    "back": "etnografiya muzeyi"
+   },
+   {
+    "front": "전시용",
+    "back": "ko‘rgazma uchun"
+   },
+   {
+    "front": "천만의 말씀",
+    "back": "aslo unday emas"
+   },
+   {
+    "front": "풍기다",
+    "back": "anqimoq"
+   },
+   {
+    "front": "마음이 놓이다",
+    "back": "ko‘ngli tinchimoq"
+   },
+   {
+    "front": "서서히",
+    "back": "asta-sekin"
+   },
+   {
+    "front": "긴장이 풀리다",
+    "back": "tarangligi yozilmoq"
+   },
+   {
+    "front": "공연히",
+    "back": "bekordan-bekorga"
+   },
+   {
+    "front": "입가에 미소가 돌다",
+    "back": "labida tabassum paydo bo‘lmoq"
+   },
+   {
+    "front": "복작이다",
+    "back": "gavjum bo‘lmoq"
+   },
+   {
+    "front": "북새통",
+    "back": "juda gavjum holat"
+   },
+   {
+    "front": "화장하다",
+    "back": "bo‘yanmoq"
+   },
+   {
+    "front": "한 줄기",
+    "back": "bir oqim, bir shamol"
+   },
+   {
+    "front": "날아다니다",
+    "back": "uchib yurmoq"
+   },
+   {
+    "front": "노닐다",
+    "back": "sayr qilmoq"
+   }
+  ]
+ },
+ "4": {
+  "title": "우물에 가서 숭늉 찾는다",
+  "words": [
+   {
+    "front": "우물",
+    "back": "quduq"
+   },
+   {
+    "front": "숭늉",
+    "back": "kuygan guruchdan tayyorlanadigan ichimlik"
+   },
+   {
+    "front": "밥솥",
+    "back": "guruch pishirgich"
+   },
+   {
+    "front": "눌어붙다",
+    "back": "tagiga yopishib qolmoq"
+   },
+   {
+    "front": "누룽지",
+    "back": "qozon tagida kuygan guruch"
+   },
+   {
+    "front": "구수하다",
+    "back": "yoqimli, xushbo‘y ta’mga ega"
+   },
+   {
+    "front": "일부러",
+    "back": "ataylab"
+   },
+   {
+    "front": "그리워하다",
+    "back": "sog‘inmoq"
+   },
+   {
+    "front": "관찰하다",
+    "back": "kuzatmoq"
+   },
+   {
+    "front": "재치",
+    "back": "topqirlik"
+   },
+   {
+    "front": "급하다",
+    "back": "shoshqaloq bo‘lmoq"
+   },
+   {
+    "front": "통하다",
+    "back": "bir ma’noni anglatmoq"
+   },
+   {
+    "front": "번갯불",
+    "back": "chaqmoq nuri"
+   },
+   {
+    "front": "볶다",
+    "back": "qovurmoq"
+   },
+   {
+    "front": "민첩하다",
+    "back": "chaqqon"
+   },
+   {
+    "front": "종종",
+    "back": "tez-tez"
+   },
+   {
+    "front": "전통혼례",
+    "back": "an’anaviy to‘y"
+   },
+   {
+    "front": "예식장",
+    "back": "to‘y zali"
+   },
+   {
+    "front": "부정적",
+    "back": "salbiy"
+   },
+   {
+    "front": "입시 정책",
+    "back": "kirish imtihoni siyosati"
+   },
+   {
+    "front": "시각",
+    "back": "nuqtai nazar"
+   },
+   {
+    "front": "엿보다",
+    "back": "sezmoq, ilg‘amoq"
+   },
+   {
+    "front": "부지런하다",
+    "back": "mehnatsevar"
+   },
+   {
+    "front": "의욕",
+    "back": "ishtiyoq"
+   },
+   {
+    "front": "해치우다",
+    "back": "tez tugatmoq"
+   }
+  ]
+ },
+ "5": {
+  "title": "마음에는 형태가 있다",
+  "words": [
+   {
+    "front": "예사로",
+    "back": "odatdagidek"
+   },
+   {
+    "front": "소심하다",
+    "back": "jur’atsiz bo‘lmoq"
+   },
+   {
+    "front": "느긋하다",
+    "back": "xotirjam bo‘lmoq"
+   },
+   {
+    "front": "딱딱하다",
+    "back": "qattiqqo‘l, sovuqqon"
+   },
+   {
+    "front": "공간적",
+    "back": "fazoviy"
+   },
+   {
+    "front": "넓이",
+    "back": "kenglik"
+   },
+   {
+    "front": "곱다",
+    "back": "go‘zal, yaxshi"
+   },
+   {
+    "front": "거칠다",
+    "back": "qo‘pol"
+   },
+   {
+    "front": "활짝",
+    "back": "keng"
+   },
+   {
+    "front": "냉랭하다",
+    "back": "sovuqqon"
+   },
+   {
+    "front": "빛깔",
+    "back": "rang"
+   },
+   {
+    "front": "곧다",
+    "back": "to‘g‘ri"
+   },
+   {
+    "front": "뒤틀리다",
+    "back": "buzilmoq, qiyshaymoq"
+   },
+   {
+    "front": "날카롭다",
+    "back": "o‘tkir"
+   },
+   {
+    "front": "둔하다",
+    "back": "sust, o‘tmas"
+   },
+   {
+    "front": "가시",
+    "back": "tikan"
+   },
+   {
+    "front": "추악하다",
+    "back": "jirkanch"
+   },
+   {
+    "front": "상냥하다",
+    "back": "muloyim"
+   },
+   {
+    "front": "무뚝뚝하다",
+    "back": "qo‘pol, sovuqqon"
+   },
+   {
+    "front": "솔직하다",
+    "back": "samimiy"
+   },
+   {
+    "front": "흐릿하다",
+    "back": "noaniq"
+   },
+   {
+    "front": "침착하다",
+    "back": "xotirjam"
+   },
+   {
+    "front": "들뜨다",
+    "back": "hayajonlanmoq"
+   },
+   {
+    "front": "짜임새",
+    "back": "tartiblilik"
+   },
+   {
+    "front": "헝클어지다",
+    "back": "chalkashib ketmoq"
+   },
+   {
+    "front": "오감",
+    "back": "besh sezgi"
+   },
+   {
+    "front": "존재하다",
+    "back": "mavjud bo‘lmoq"
+   },
+   {
+    "front": "냄새를 맡다",
+    "back": "hid bilmoq"
+   },
+   {
+    "front": "더구나",
+    "back": "buning ustiga"
+   },
+   {
+    "front": "일정하다",
+    "back": "muayyan"
+   },
+   {
+    "front": "무한하다",
+    "back": "cheksiz"
+   },
+   {
+    "front": "모나다",
+    "back": "burchakli bo‘lmoq"
+   },
+   {
+    "front": "그릇",
+    "back": "idish"
+   },
+   {
+    "front": "담다",
+    "back": "solmoq"
+   },
+   {
+    "front": "정해지다",
+    "back": "belgilanmoq"
+   },
+   {
+    "front": "스스로",
+    "back": "o‘zi"
+   },
+   {
+    "front": "본래",
+    "back": "aslida"
+   },
+   {
+    "front": "타고나다",
+    "back": "tug‘ma bo‘lmoq"
+   },
+   {
+    "front": "한평생",
+    "back": "butun umr"
+   },
+   {
+    "front": "고쳐지다",
+    "back": "tuzatilmoq"
+   },
+   {
+    "front": "고정되다",
+    "back": "o‘zgarmas bo‘lmoq"
+   },
+   {
+    "front": "틀",
+    "back": "qolip"
+   },
+   {
+    "front": "집어넣다",
+    "back": "ichiga solmoq"
+   }
+  ]
+ },
+ "6": {
+  "title": "문제도 해결책도 내부에 있습니다",
+  "words": [
+   {
+    "front": "상처를 주고받다",
+    "back": "bir-biriga ozor bermoq"
+   },
+   {
+    "front": "세상 이치",
+    "back": "hayot qonuniyati"
+   },
+   {
+    "front": "갈등",
+    "back": "ziddiyat"
+   },
+   {
+    "front": "닥치다",
+    "back": "duch kelmoq"
+   },
+   {
+    "front": "마음이 상하다",
+    "back": "ko‘ngli og‘rimoq, ranjimoq"
+   },
+   {
+    "front": "시집살이",
+    "back": "kelinlik hayoti (qaynona tomonda yashash)"
+   },
+   {
+    "front": "여유가 없다",
+    "back": "vaqti yoki imkoni bo‘lmaslik"
+   },
+   {
+    "front": "거부",
+    "back": "rad etish"
+   },
+   {
+    "front": "대수롭지 않다",
+    "back": "unchalik muhim bo‘lmaslik"
+   },
+   {
+    "front": "몸에 배다",
+    "back": "odat bo‘lib ketmoq"
+   },
+   {
+    "front": "본의",
+    "back": "asl niyat"
+   },
+   {
+    "front": "방해하다",
+    "back": "xalaqit bermoq"
+   },
+   {
+    "front": "개선하다",
+    "back": "yaxshilamoq"
+   },
+   {
+    "front": "의지",
+    "back": "iroda"
+   },
+   {
+    "front": "낙담하다",
+    "back": "tushkunlikka tushmoq"
+   },
+   {
+    "front": "유년기",
+    "back": "bolalik davri"
+   },
+   {
+    "front": "보살핌",
+    "back": "g‘amxo‘rlik"
+   },
+   {
+    "front": "엿보이다",
+    "back": "sezilmoq"
+   },
+   {
+    "front": "점검하다",
+    "back": "tekshirmoq"
+   },
+   {
+    "front": "안부를 묻다",
+    "back": "hol-ahvol so‘ramoq"
+   },
+   {
+    "front": "커녕",
+    "back": "u yoqda tursin"
+   },
+   {
+    "front": "해결책",
+    "back": "yechim"
+   },
+   {
+    "front": "주도권",
+    "back": "tashabbus, nazorat"
+   },
+   {
+    "front": "피해의식",
+    "back": "o‘zini jabrlanuvchi deb his qilish"
+   },
+   {
+    "front": "사로잡히다",
+    "back": "qamrab olinmoq"
+   },
+   {
+    "front": "무력하다",
+    "back": "ojiz bo‘lmoq"
+   },
+   {
+    "front": "물러나다",
+    "back": "chekinmoq"
+   },
+   {
+    "front": "주도적",
+    "back": "tashabbuskor"
+   },
+   {
+    "front": "이끌어 나가다",
+    "back": "olib bormoq"
+   },
+   {
+    "front": "인식하다",
+    "back": "anglamoq"
+   },
+   {
+    "front": "대비하다",
+    "back": "tayyorlanmoq"
+   },
+   {
+    "front": "밝히다",
+    "back": "aniqlamoq"
+   },
+   {
+    "front": "첫걸음",
+    "back": "ilk qadam"
+   },
+   {
+    "front": "상응하다",
+    "back": "mos kelmoq"
+   },
+   {
+    "front": "인정",
+    "back": "e’tirof"
+   },
+   {
+    "front": "지지",
+    "back": "qo‘llab-quvvatlash"
+   },
+   {
+    "front": "알아차리다",
+    "back": "sezib qolmoq"
+   },
+   {
+    "front": "냉정하다",
+    "back": "sovuqqon"
+   },
+   {
+    "front": "과도하다",
+    "back": "haddan tashqari"
+   },
+   {
+    "front": "내면",
+    "back": "ichki dunyo"
+   },
+   {
+    "front": "베풀다",
+    "back": "ulashmoq, ko‘rsatmoq"
+   },
+   {
+    "front": "행복감",
+    "back": "baxt hissi"
+   },
+   {
+    "front": "활기",
+    "back": "tetiklik, jo‘shqinlik"
+   }
+  ]
+ },
+ "7": {
+  "title": "경고문에 담긴 세상",
+  "words": [
+   {
+    "front": "경고문",
+    "back": "ogohlantiruvchi yozuv"
+   },
+   {
+    "front": "골목",
+    "back": "tor ko‘cha"
+   },
+   {
+    "front": "발견",
+    "back": "aniqlash, topish"
+   },
+   {
+    "front": "즉시",
+    "back": "darhol"
+   },
+   {
+    "front": "신고하다",
+    "back": "xabar bermoq"
+   },
+   {
+    "front": "강력하다",
+    "back": "kuchli"
+   },
+   {
+    "front": "요일",
+    "back": "hafta kuni"
+   },
+   {
+    "front": "지키다",
+    "back": "rioya qilmoq"
+   },
+   {
+    "front": "주택가",
+    "back": "turar joy hududi"
+   },
+   {
+    "front": "지저분하다",
+    "back": "iflos bo‘lmoq"
+   },
+   {
+    "front": "경고",
+    "back": "ogohlantirish"
+   },
+   {
+    "front": "주차",
+    "back": "mashina qo‘yish"
+   },
+   {
+    "front": "주차 금지",
+    "back": "mashina qo‘yish taqiqlanadi"
+   },
+   {
+    "front": "전화번호",
+    "back": "telefon raqami"
+   },
+   {
+    "front": "싸움",
+    "back": "janjal"
+   },
+   {
+    "front": "바뀌다",
+    "back": "o‘zgarmoq"
+   },
+   {
+    "front": "주차 공간",
+    "back": "avtoturargoh joyi"
+   },
+   {
+    "front": "낙서",
+    "back": "devorga yozuv chizish"
+   },
+   {
+    "front": "취사",
+    "back": "ovqat pishirish"
+   },
+   {
+    "front": "촬영",
+    "back": "suratga yoki videoga olish"
+   },
+   {
+    "front": "꼽다",
+    "back": "sanamoq"
+   },
+   {
+    "front": "위협적이다",
+    "back": "tahdidli bo‘lmoq"
+   },
+   {
+    "front": "색다르다",
+    "back": "o‘zgacha"
+   },
+   {
+    "front": "호소",
+    "back": "murojaat"
+   },
+   {
+    "front": "잡아당기다",
+    "back": "tortmoq"
+   },
+   {
+    "front": "건드리다",
+    "back": "tegmoq"
+   },
+   {
+    "front": "팻말",
+    "back": "belgi, yozuvli taxta"
+   },
+   {
+    "front": "자존심",
+    "back": "g‘urur"
+   },
+   {
+    "front": "잔디밭",
+    "back": "maysazor"
+   },
+   {
+    "front": "세련되다",
+    "back": "nafis, zamonaviy"
+   },
+   {
+    "front": "문답식",
+    "back": "savol-javob usuli"
+   },
+   {
+    "front": "열람실",
+    "back": "o‘qish zali"
+   },
+   {
+    "front": "설명하다",
+    "back": "tushuntirmoq"
+   },
+   {
+    "front": "이익",
+    "back": "foyda"
+   },
+   {
+    "front": "안전",
+    "back": "xavfsizlik"
+   },
+   {
+    "front": "가치 있다",
+    "back": "qadrli bo‘lmoq"
+   },
+   {
+    "front": "전달하다",
+    "back": "yetkazmoq"
+   },
+   {
+    "front": "메시지",
+    "back": "xabar"
+   },
+   {
+    "front": "설득력",
+    "back": "ishontirish kuchi"
+   },
+   {
+    "front": "엄격하다",
+    "back": "qat’iy"
+   },
+   {
+    "front": "인정에 사정하다",
+    "back": "rahm-shafqatga murojaat qilmoq"
+   },
+   {
+    "front": "부닥치다",
+    "back": "duch kelmoq"
+   },
+   {
+    "front": "점차",
+    "back": "asta-sekin"
+   }
+  ]
+ },
+ "8": {
+  "title": "동전 한 개의 오블리주",
+  "words": [
+   {
+    "front": "최근",
+    "back": "so‘nggi paytlarda"
+   },
+   {
+    "front": "사회 일각",
+    "back": "jamiyatning bir qismi"
+   },
+   {
+    "front": "펼쳐지다",
+    "back": "amalga oshirilmoq, yoyilmoq"
+   },
+   {
+    "front": "가진 자",
+    "back": "boy, imkoniyatli inson"
+   },
+   {
+    "front": "환원하다",
+    "back": "jamiyatga qaytarmoq, ehson qilmoq"
+   },
+   {
+    "front": "사회적 의무",
+    "back": "ijtimoiy burch"
+   },
+   {
+    "front": "철강 왕",
+    "back": "po‘lat qiroli"
+   },
+   {
+    "front": "석유 재벌",
+    "back": "neft magnati"
+   },
+   {
+    "front": "현존하다",
+    "back": "hozir mavjud bo‘lmoq"
+   },
+   {
+    "front": "갑부",
+    "back": "juda boy inson"
+   },
+   {
+    "front": "자선",
+    "back": "xayriya"
+   },
+   {
+    "front": "거창하다",
+    "back": "ulkan, dabdabali"
+   },
+   {
+    "front": "베풀다",
+    "back": "yaxshilik qilmoq, ulashmoq"
+   },
+   {
+    "front": "불씨",
+    "back": "uchqun"
+   },
+   {
+    "front": "범위",
+    "back": "doira"
+   },
+   {
+    "front": "정성",
+    "back": "samimiy mehr, sidqidildan qilgan mehnat"
+   },
+   {
+    "front": "문학기행",
+    "back": "adabiy sayohat"
+   },
+   {
+    "front": "답사",
+    "back": "o‘rganish maqsadidagi sayohat"
+   },
+   {
+    "front": "빠듯하다",
+    "back": "tig‘iz bo‘lmoq"
+   },
+   {
+    "front": "휴게실",
+    "back": "kutish xonasi"
+   },
+   {
+    "front": "옹기종기",
+    "back": "jips bo‘lib"
+   },
+   {
+    "front": "주변머리",
+    "back": "muomala qilish qobiliyati"
+   },
+   {
+    "front": "챙겨 입다",
+    "back": "yaxshilab kiyib olmoq"
+   },
+   {
+    "front": "한기",
+    "back": "sovuq havo"
+   },
+   {
+    "front": "방어선",
+    "back": "himoya"
+   },
+   {
+    "front": "맥없이",
+    "back": "ojizona, kuchsiz"
+   },
+   {
+    "front": "무너지다",
+    "back": "qulamoq"
+   },
+   {
+    "front": "반원",
+    "back": "guruh a’zosi"
+   },
+   {
+    "front": "자판기",
+    "back": "avtomat (vending machine)"
+   },
+   {
+    "front": "초면",
+    "back": "ilk uchrashuv"
+   },
+   {
+    "front": "받쳐 들다",
+    "back": "ko‘tarib ushlab turmoq"
+   },
+   {
+    "front": "싱긋 웃다",
+    "back": "mayin tabassum qilmoq"
+   },
+   {
+    "front": "일행",
+    "back": "hamrohlar"
+   },
+   {
+    "front": "달랑",
+    "back": "faqat"
+   },
+   {
+    "front": "멍하니",
+    "back": "karaxt holda"
+   },
+   {
+    "front": "뒤지다",
+    "back": "kavlamoq, qidirmoq"
+   },
+   {
+    "front": "횡재",
+    "back": "kutilmagan omad"
+   },
+   {
+    "front": "빼앗다",
+    "back": "tortib olmoq"
+   },
+   {
+    "front": "값을 매기다",
+    "back": "qiymatini belgilamoq"
+   },
+   {
+    "front": "가슴에 심어지다",
+    "back": "qalbiga muhrlanmoq"
+   },
+   {
+    "front": "나눔",
+    "back": "ulashish"
+   }
+  ]
+ },
+ "9": {
+  "title": "노래와 일상",
+  "words": [
+   {
+    "front": "잊혀지다",
+    "back": "unutilmoq"
+   },
+   {
+    "front": "가사",
+    "back": "qo‘shiq matni"
+   },
+   {
+    "front": "머릿속에 남다",
+    "back": "yodda qolmoq"
+   },
+   {
+    "front": "비슷하다",
+    "back": "o‘xshash bo‘lmoq"
+   },
+   {
+    "front": "노랫말",
+    "back": "qo‘shiq so‘zi"
+   },
+   {
+    "front": "공감하다",
+    "back": "hamdard bo‘lmoq"
+   },
+   {
+    "front": "들여다보다",
+    "back": "nazar tashlamoq"
+   },
+   {
+    "front": "시험을 망치다",
+    "back": "imtihonni yomon topshirmoq"
+   },
+   {
+    "front": "열 받다",
+    "back": "jahli chiqmoq"
+   },
+   {
+    "front": "오락실",
+    "back": "o‘yin zali"
+   },
+   {
+    "front": "대머리",
+    "back": "kal"
+   },
+   {
+    "front": "최고 기록",
+    "back": "eng yaxshi natija"
+   },
+   {
+    "front": "잔소리",
+    "back": "tanbeh, ming‘irlash"
+   },
+   {
+    "front": "돈타령",
+    "back": "pul haqida nolish"
+   },
+   {
+    "front": "숨이 막히다",
+    "back": "nafasi qisilgandek bo‘lmoq"
+   },
+   {
+    "front": "눈치를 살피다",
+    "back": "vaziyatni kuzatib ehtiyot bo‘lmoq"
+   },
+   {
+    "front": "왼손잡이",
+    "back": "chapaqay"
+   },
+   {
+    "front": "특징",
+    "back": "xususiyat"
+   },
+   {
+    "front": "차별",
+    "back": "kamsitish"
+   },
+   {
+    "front": "한물",
+    "back": "bir toifa, bir guruh"
+   },
+   {
+    "front": "욕하다",
+    "back": "haqorat qilmoq"
+   },
+   {
+    "front": "망치다",
+    "back": "buzmoq"
+   },
+   {
+    "front": "사노라면",
+    "back": "yashab yursang"
+   },
+   {
+    "front": "밝은 날",
+    "back": "yorug‘ kun, yaxshi kun"
+   },
+   {
+    "front": "날이 새다",
+    "back": "tong otmoq"
+   },
+   {
+    "front": "한 밑천",
+    "back": "katta boylik, asosiy ustunlik"
+   },
+   {
+    "front": "째째하다",
+    "back": "xasis, tor fikrli bo‘lmoq"
+   },
+   {
+    "front": "굴다",
+    "back": "o‘zini tutmoq"
+   },
+   {
+    "front": "가슴을 펴다",
+    "back": "ko‘ksini kerib yurmoq"
+   },
+   {
+    "front": "힘이 나다",
+    "back": "kuchga to‘lmoq"
+   },
+   {
+    "front": "위로를 받다",
+    "back": "taskin topmoq"
+   },
+   {
+    "front": "가슴 아파하다",
+    "back": "yuragi og‘rimoq"
+   },
+   {
+    "front": "꿈꾸다",
+    "back": "orzu qilmoq"
+   },
+   {
+    "front": "멜로디",
+    "back": "ohang"
+   }
+  ]
+ },
+ "10": {
+  "title": "인터넷 사랑방",
+  "words": [
+   {
+    "front": "접속하다",
+    "back": "ulanmoq"
+   },
+   {
+    "front": "이메일",
+    "back": "elektron pochta"
+   },
+   {
+    "front": "실시간",
+    "back": "real vaqt"
+   },
+   {
+    "front": "검색하다",
+    "back": "qidirmoq"
+   },
+   {
+    "front": "통화",
+    "back": "telefon suhbati"
+   },
+   {
+    "front": "메신저",
+    "back": "messenjer"
+   },
+   {
+    "front": "잡담",
+    "back": "bekorchi suhbat"
+   },
+   {
+    "front": "나누다",
+    "back": "bo‘lishmoq"
+   },
+   {
+    "front": "유학 가다",
+    "back": "chet elga o‘qishga ketmoq"
+   },
+   {
+    "front": "인터넷 전화",
+    "back": "internet orqali qo‘ng‘iroq"
+   },
+   {
+    "front": "안부를 묻다",
+    "back": "hol-ahvol so‘ramoq"
+   },
+   {
+    "front": "외투",
+    "back": "palto"
+   },
+   {
+    "front": "쇼핑몰",
+    "back": "internet do‘koni"
+   },
+   {
+    "front": "업무",
+    "back": "ish, vazifa"
+   },
+   {
+    "front": "관련되다",
+    "back": "bog‘liq bo‘lmoq"
+   },
+   {
+    "front": "검색 사이트",
+    "back": "qidiruv sayti"
+   },
+   {
+    "front": "생중계",
+    "back": "jonli efir"
+   },
+   {
+    "front": "축구 경기",
+    "back": "futbol o‘yini"
+   },
+   {
+    "front": "휴대전화",
+    "back": "mobil telefon"
+   },
+   {
+    "front": "무궁무진하다",
+    "back": "cheksiz bo‘lmoq"
+   },
+   {
+    "front": "용도",
+    "back": "foydalanish maqsadi"
+   },
+   {
+    "front": "보급률",
+    "back": "tarqalish darajasi"
+   },
+   {
+    "front": "꼽히다",
+    "back": "deb hisoblanmoq"
+   },
+   {
+    "front": "초고속",
+    "back": "juda yuqori tezlikdagi"
+   },
+   {
+    "front": "시설",
+    "back": "infratuzilma"
+   },
+   {
+    "front": "갖추다",
+    "back": "jihozlamoq, yaratmoq"
+   },
+   {
+    "front": "인구 밀도",
+    "back": "aholi zichligi"
+   },
+   {
+    "front": "게다가",
+    "back": "bundan tashqari"
+   },
+   {
+    "front": "대규모",
+    "back": "yirik"
+   },
+   {
+    "front": "거주 단지",
+    "back": "turar joy majmuasi"
+   },
+   {
+    "front": "밀집하다",
+    "back": "zich joylashmoq"
+   },
+   {
+    "front": "단독주택",
+    "back": "hovli uy"
+   },
+   {
+    "front": "용이하다",
+    "back": "oson bo‘lmoq"
+   },
+   {
+    "front": "장점",
+    "back": "afzallik"
+   },
+   {
+    "front": "조급하다",
+    "back": "shoshqaloq bo‘lmoq"
+   },
+   {
+    "front": "국민성",
+    "back": "milliy xarakter"
+   },
+   {
+    "front": "번개 모임",
+    "back": "to‘satdan tashkil etilgan uchrashuv"
+   },
+   {
+    "front": "비난을 받다",
+    "back": "tanqidga uchramoq"
+   },
+   {
+    "front": "결정짓다",
+    "back": "belgilab bermoq"
+   },
+   {
+    "front": "기여하다",
+    "back": "hissa qo‘shmoq"
+   },
+   {
+    "front": "적응하다",
+    "back": "moslashmoq"
+   },
+   {
+    "front": "끊임없이",
+    "back": "tinimsiz"
+   },
+   {
+    "front": "두드러지다",
+    "back": "yaqqol ko‘rinmoq"
+   },
+   {
+    "front": "관계를 맺다",
+    "back": "munosabat o‘rnatmoq"
+   },
+   {
+    "front": "공통점",
+    "back": "umumiy jihat"
+   },
+   {
+    "front": "공동",
+    "back": "umumiy"
+   },
+   {
+    "front": "공통의 관심사",
+    "back": "umumiy qiziqish"
+   },
+   {
+    "front": "실현하다",
+    "back": "amalga oshirmoq"
+   },
+   {
+    "front": "힘을 모으다",
+    "back": "kuchni birlashtirmoq"
+   },
+   {
+    "front": "사랑방",
+    "back": "mehmonxona (an’anaviy)"
+   },
+   {
+    "front": "정모",
+    "back": "doimiy rejalashtirilgan uchrashuv"
+   },
+   {
+    "front": "발달",
+    "back": "rivojlanish"
+   },
+   {
+    "front": "가상공간",
+    "back": "virtual makon"
+   },
+   {
+    "front": "정을 나누다",
+    "back": "mehr-oqibat ulashmoq"
+   }
+  ]
+ },
+ "11": {
+  "title": "'우리' 중심의 동양인",
+  "words": [
+   {
+    "front": "맥주병",
+    "back": "pivo shishasi"
+   },
+   {
+    "front": "크기",
+    "back": "o‘lcham"
+   },
+   {
+    "front": "일반적으로",
+    "back": "odatda"
+   },
+   {
+    "front": "즐겨 마시다",
+    "back": "tez-tez ichmoq"
+   },
+   {
+    "front": "표준",
+    "back": "standart"
+   },
+   {
+    "front": "여럿",
+    "back": "bir necha kishi"
+   },
+   {
+    "front": "나눠 마시다",
+    "back": "bo‘lishib ichmoq"
+   },
+   {
+    "front": "한 병씩",
+    "back": "bittadan shisha"
+   },
+   {
+    "front": "최소 단위",
+    "back": "eng kichik birlik"
+   },
+   {
+    "front": "곳곳",
+    "back": "har yer"
+   },
+   {
+    "front": "심지어",
+    "back": "hatto"
+   },
+   {
+    "front": "직역하다",
+    "back": "so‘zma-so‘z tarjima qilmoq"
+   },
+   {
+    "front": "소유",
+    "back": "egalik"
+   },
+   {
+    "front": "자아",
+    "back": "o‘zlik"
+   },
+   {
+    "front": "대체로",
+    "back": "umuman olganda"
+   },
+   {
+    "front": "한정되다",
+    "back": "cheklanmoq"
+   },
+   {
+    "front": "확장되다",
+    "back": "kengaymoq"
+   },
+   {
+    "front": "동일시하다",
+    "back": "bir deb hisoblamoq"
+   },
+   {
+    "front": "경향",
+    "back": "moyillik"
+   },
+   {
+    "front": "인간관계",
+    "back": "insoniy munosabat"
+   },
+   {
+    "front": "방식",
+    "back": "usul"
+   },
+   {
+    "front": "친밀하다",
+    "back": "yaqin bo‘lmoq"
+   },
+   {
+    "front": "추구하다",
+    "back": "intilmoq"
+   },
+   {
+    "front": "형성하다",
+    "back": "shakllantirmoq"
+   },
+   {
+    "front": "배타적",
+    "back": "yopiq, boshqalarni chetlashtiruvchi"
+   },
+   {
+    "front": "태도",
+    "back": "munosabat"
+   },
+   {
+    "front": "경계",
+    "back": "chegara"
+   },
+   {
+    "front": "능숙하다",
+    "back": "mohir bo‘lmoq"
+   },
+   {
+    "front": "속마음",
+    "back": "ichki his-tuyg‘u"
+   },
+   {
+    "front": "털어놓다",
+    "back": "ichidagini aytmoq"
+   },
+   {
+    "front": "상대적으로",
+    "back": "nisbatan"
+   },
+   {
+    "front": "취약하다",
+    "back": "zaif"
+   },
+   {
+    "front": "공유하다",
+    "back": "baham ko‘rmoq"
+   },
+   {
+    "front": "사생활 보호",
+    "back": "shaxsiy hayotni himoya qilish"
+   },
+   {
+    "front": "공동 작업",
+    "back": "jamoaviy ish"
+   },
+   {
+    "front": "어려움을 겪다",
+    "back": "qiyinchilikka duch kelmoq"
+   },
+   {
+    "front": "독립적",
+    "back": "mustaqil"
+   },
+   {
+    "front": "성향",
+    "back": "moyillik"
+   },
+   {
+    "front": "스스럼없이",
+    "back": "tortinmasdan"
+   },
+   {
+    "front": "도움을 청하다",
+    "back": "yordam so‘ramoq"
+   },
+   {
+    "front": "열등함",
+    "back": "ojizlik, pastlik"
+   },
+   {
+    "front": "비춰지다",
+    "back": "ko‘rinmoq"
+   },
+   {
+    "front": "부정행위",
+    "back": "qoidabuzarlik"
+   },
+   {
+    "front": "이민 오다",
+    "back": "ko‘chib kelmoq"
+   },
+   {
+    "front": "제지하다",
+    "back": "to‘xtatmoq"
+   },
+   {
+    "front": "오해",
+    "back": "noto‘g‘ri tushunish"
+   }
+  ]
+ },
+ "12": {
+  "title": "말 안 해도 알지?",
+  "words": [
+   {
+    "front": "꽤나",
+    "back": "ancha"
+   },
+   {
+    "front": "절대로",
+    "back": "aslo"
+   },
+   {
+    "front": "시끌벅적하다",
+    "back": "shovqin-suron bo‘lmoq"
+   },
+   {
+    "front": "제맛",
+    "back": "asl zavq, haqiqiy maza"
+   },
+   {
+    "front": "정취",
+    "back": "o‘ziga xos kayfiyat"
+   },
+   {
+    "front": "천 냥 빚도 갚다",
+    "back": "yaxshi so‘z katta foyda keltirmoq"
+   },
+   {
+    "front": "상반되다",
+    "back": "qarama-qarshi bo‘lmoq"
+   },
+   {
+    "front": "정서",
+    "back": "hissiy madaniyat, kayfiyat"
+   },
+   {
+    "front": "커뮤니케이션",
+    "back": "muloqot"
+   },
+   {
+    "front": "침묵",
+    "back": "sukut"
+   },
+   {
+    "front": "지니다",
+    "back": "ega bo‘lmoq"
+   },
+   {
+    "front": "문화적 배경",
+    "back": "madaniy asos"
+   },
+   {
+    "front": "의사 표시",
+    "back": "fikrni ifodalash"
+   },
+   {
+    "front": "잠자코",
+    "back": "indamay"
+   },
+   {
+    "front": "무관심",
+    "back": "befarqlik"
+   },
+   {
+    "front": "무시하다",
+    "back": "mensimaslik"
+   },
+   {
+    "front": "꾸지람",
+    "back": "tanbeh"
+   },
+   {
+    "front": "넘기다",
+    "back": "yengib o‘tmoq"
+   },
+   {
+    "front": "과묵하다",
+    "back": "kamgap"
+   },
+   {
+    "front": "존경하다",
+    "back": "hurmat qilmoq"
+   },
+   {
+    "front": "압도하다",
+    "back": "bosim o‘tkazmoq"
+   },
+   {
+    "front": "의지",
+    "back": "iroda"
+   },
+   {
+    "front": "헤아리다",
+    "back": "fahmlamoq, anglamoq"
+   },
+   {
+    "front": "이심전심",
+    "back": "qalbdan qalbga tushunish"
+   },
+   {
+    "front": "충돌",
+    "back": "to‘qnashuv"
+   },
+   {
+    "front": "토양",
+    "back": "zamin, asos"
+   },
+   {
+    "front": "분명하게",
+    "back": "aniq ravishda"
+   },
+   {
+    "front": "부임하다",
+    "back": "xizmatga kelmoq"
+   },
+   {
+    "front": "곤란해하다",
+    "back": "qiynalmoq"
+   },
+   {
+    "front": "충고",
+    "back": "maslahat"
+   },
+   {
+    "front": "감상",
+    "back": "taassurot"
+   },
+   {
+    "front": "등장인물",
+    "back": "qahramon"
+   },
+   {
+    "front": "대사",
+    "back": "dialog"
+   },
+   {
+    "front": "눈빛",
+    "back": "nigoh"
+   },
+   {
+    "front": "짜증이 나다",
+    "back": "jahli chiqmoq"
+   },
+   {
+    "front": "언어화하다",
+    "back": "so‘z bilan ifodalamoq"
+   },
+   {
+    "front": "유교",
+    "back": "konfutsiychilik"
+   },
+   {
+    "front": "장벽",
+    "back": "to‘siq"
+   },
+   {
+    "front": "윗사람",
+    "back": "katta, yoshi yoki mavqei yuqori odam"
+   },
+   {
+    "front": "요청하다",
+    "back": "iltimos qilmoq"
+   },
+   {
+    "front": "경청하다",
+    "back": "diqqat bilan tinglamoq"
+   },
+   {
+    "front": "말대꾸하다",
+    "back": "gap qaytarmoq"
+   },
+   {
+    "front": "규범",
+    "back": "qoida, me’yor"
+   },
+   {
+    "front": "명백하다",
+    "back": "aniq"
+   }
+  ]
+ },
+ "13": {
+  "title": "변화하는 가족",
+  "words": [
+   {
+    "front": "사회 변화",
+    "back": "jamiyatdagi o‘zgarish"
+   },
+   {
+    "front": "가족 형태",
+    "back": "oila shakli"
+   },
+   {
+    "front": "비혼모",
+    "back": "turmush qurmagan ona"
+   },
+   {
+    "front": "공동체 가족",
+    "back": "hamjamiyat oilasi"
+   },
+   {
+    "front": "등장하다",
+    "back": "paydo bo‘lmoq"
+   },
+   {
+    "front": "자녀",
+    "back": "farzand"
+   },
+   {
+    "front": "부양하다",
+    "back": "boqmoq, ta’minlamoq"
+   },
+   {
+    "front": "혈연",
+    "back": "qon-qarindoshlik"
+   },
+   {
+    "front": "집단",
+    "back": "guruh"
+   },
+   {
+    "front": "맞벌이",
+    "back": "er-xotinning ikkalasi ham ishlashi"
+   },
+   {
+    "front": "입양",
+    "back": "farzandlikka olish"
+   },
+   {
+    "front": "조기유학",
+    "back": "erta chet elga o‘qishga yuborish"
+   },
+   {
+    "front": "한부모 가족",
+    "back": "yolg‘iz ota yoki onali oila"
+   },
+   {
+    "front": "무자녀 부부",
+    "back": "farzandsiz er-xotin"
+   },
+   {
+    "front": "독신 가족",
+    "back": "yolg‘iz yashovchi oila"
+   },
+   {
+    "front": "고통을 겪다",
+    "back": "azob chekish"
+   },
+   {
+    "front": "입양기관",
+    "back": "farzandlikka olish muassasasi"
+   },
+   {
+    "front": "설득하다",
+    "back": "ishontirmoq"
+   },
+   {
+    "front": "끝에",
+    "back": "oxirida, natijada"
+   },
+   {
+    "front": "건강하게 자라다",
+    "back": "sog‘lom ulg‘aymoq"
+   },
+   {
+    "front": "유치원생",
+    "back": "bog‘cha bolasi"
+   },
+   {
+    "front": "합의하다",
+    "back": "kelishib olmoq"
+   },
+   {
+    "front": "선택",
+    "back": "tanlov"
+   },
+   {
+    "front": "직장생활",
+    "back": "ish faoliyati"
+   },
+   {
+    "front": "육아",
+    "back": "bola tarbiyasi"
+   },
+   {
+    "front": "병행하다",
+    "back": "birga olib bormoq"
+   },
+   {
+    "front": "편견",
+    "back": "noto‘g‘ri qarash"
+   },
+   {
+    "front": "주장하다",
+    "back": "ta’kidlamoq"
+   },
+   {
+    "front": "가출 청소년",
+    "back": "uydan qochgan o‘smir"
+   },
+   {
+    "front": "구성원",
+    "back": "a’zo"
+   },
+   {
+    "front": "유대감",
+    "back": "o‘zaro bog‘liqlik"
+   },
+   {
+    "front": "필요성",
+    "back": "zarurat"
+   },
+   {
+    "front": "핏줄",
+    "back": "qon-qarindoshlik"
+   },
+   {
+    "front": "혈연중심주의",
+    "back": "qon-qarindoshlikka asoslangan qarash"
+   },
+   {
+    "front": "제도",
+    "back": "tizim"
+   },
+   {
+    "front": "권리",
+    "back": "huquq"
+   },
+   {
+    "front": "보장하다",
+    "back": "kafolatlamoq"
+   },
+   {
+    "front": "지원",
+    "back": "qo‘llab-quvvatlash"
+   },
+   {
+    "front": "마련되다",
+    "back": "yaratilmoq, tashkil etilmoq"
+   }
+  ]
+ },
+ "14": {
+  "title": "일한다는 것",
+  "words": [
+   {
+    "front": "이어가다",
+    "back": "davom ettirmoq"
+   },
+   {
+    "front": "보람",
+    "back": "qoniqish, mazmun"
+   },
+   {
+    "front": "부담",
+    "back": "yuk, bosim"
+   },
+   {
+    "front": "통계청",
+    "back": "statistika qo‘mitasi"
+   },
+   {
+    "front": "직업",
+    "back": "kasb"
+   },
+   {
+    "front": "제한적",
+    "back": "cheklangan bo‘lmoq"
+   },
+   {
+    "front": "목적",
+    "back": "maqsad"
+   },
+   {
+    "front": "평일",
+    "back": "ish kuni"
+   },
+   {
+    "front": "평범하다",
+    "back": "oddiy bo‘lmoq"
+   },
+   {
+    "front": "사회생활",
+    "back": "ijtimoiy hayot"
+   },
+   {
+    "front": "정장",
+    "back": "kostyum"
+   },
+   {
+    "front": "성인",
+    "back": "voyaga yetgan odam"
+   },
+   {
+    "front": "의심스럽다",
+    "back": "shubhali bo‘lmoq"
+   },
+   {
+    "front": "취직",
+    "back": "ishga kirish"
+   },
+   {
+    "front": "양복",
+    "back": "kostyum"
+   },
+   {
+    "front": "구두",
+    "back": "tufli"
+   },
+   {
+    "front": "뿌듯하다",
+    "back": "faxrlanmoq"
+   },
+   {
+    "front": "인정받다",
+    "back": "tan olinmoq"
+   },
+   {
+    "front": "당당하다",
+    "back": "ishonchli, dadil bo‘lmoq"
+   },
+   {
+    "front": "능력을 발휘하다",
+    "back": "qobiliyatini namoyon qilmoq"
+   },
+   {
+    "front": "일원",
+    "back": "a’zo"
+   },
+   {
+    "front": "사회적 평판",
+    "back": "ijtimoiy obro‘"
+   },
+   {
+    "front": "리듬",
+    "back": "ritm"
+   },
+   {
+    "front": "증거",
+    "back": "dalil"
+   },
+   {
+    "front": "의식",
+    "back": "ong"
+   },
+   {
+    "front": "평생직장",
+    "back": "umrboqiy ish joyi"
+   },
+   {
+    "front": "붙박이",
+    "back": "doimiy ishlovchi"
+   },
+   {
+    "front": "중요시하다",
+    "back": "muhim deb bilmoq"
+   },
+   {
+    "front": "약화되다",
+    "back": "zaiflashmoq"
+   },
+   {
+    "front": "추세",
+    "back": "tendensiya"
+   },
+   {
+    "front": "선택하다",
+    "back": "tanlamoq"
+   },
+   {
+    "front": "선택 기준",
+    "back": "tanlash mezoni"
+   },
+   {
+    "front": "사회적인 평판",
+    "back": "ijtimoiy obro‘"
+   },
+   {
+    "front": "무관하다",
+    "back": "aloqasi bo‘lmaslik"
+   },
+   {
+    "front": "시대의 흐름",
+    "back": "zamon oqimi"
+   },
+   {
+    "front": "고용 형태",
+    "back": "bandlik shakli"
+   },
+   {
+    "front": "과거 세대",
+    "back": "oldingi avlod"
+   },
+   {
+    "front": "조직",
+    "back": "tashkilot"
+   },
+   {
+    "front": "매이다",
+    "back": "bog‘lanib qolmoq"
+   },
+   {
+    "front": "자리 잡다",
+    "back": "o‘rnashmoq"
+   },
+   {
+    "front": "여가",
+    "back": "bo‘sh vaqt"
+   },
+   {
+    "front": "선호하다",
+    "back": "afzal ko‘rmoq"
+   },
+   {
+    "front": "삶의 형태",
+    "back": "hayot tarzi"
+   }
+  ]
+ },
+ "15": {
+  "title": "말에 담긴 세상",
+  "words": [
+   {
+    "front": "거울",
+    "back": "ko‘zgu"
+   },
+   {
+    "front": "비추다",
+    "back": "aks ettirmoq"
+   },
+   {
+    "front": "온갖",
+    "back": "har xil"
+   },
+   {
+    "front": "세상살이",
+    "back": "hayot, turmush"
+   },
+   {
+    "front": "살림살이",
+    "back": "ro‘zg‘or"
+   },
+   {
+    "front": "갖가지",
+    "back": "turli-tuman"
+   },
+   {
+    "front": "속살",
+    "back": "ichki mohiyat"
+   },
+   {
+    "front": "표어",
+    "back": "shior"
+   },
+   {
+    "front": "비록",
+    "back": "garchi"
+   },
+   {
+    "front": "드러나다",
+    "back": "namoyon bo‘lmoq"
+   },
+   {
+    "front": "운전하다",
+    "back": "haydamoq"
+   },
+   {
+    "front": "아끼다",
+    "back": "qadrlamoq"
+   },
+   {
+    "front": "양보하다",
+    "back": "yo‘l bermoq"
+   },
+   {
+    "front": "넉넉히",
+    "back": "yetarlicha"
+   },
+   {
+    "front": "안타까워하다",
+    "back": "afsuslanmoq"
+   },
+   {
+    "front": "하필",
+    "back": "aynan"
+   },
+   {
+    "front": "교통질서",
+    "back": "yo‘l harakati tartibi"
+   },
+   {
+    "front": "어지럽다",
+    "back": "tartibsiz bo‘lmoq"
+   },
+   {
+    "front": "짐작하다",
+    "back": "taxmin qilmoq"
+   },
+   {
+    "front": "알아듣다",
+    "back": "tushunmoq"
+   },
+   {
+    "front": "대화를 나누다",
+    "back": "suhbatlashmoq"
+   },
+   {
+    "front": "통신",
+    "back": "aloqa"
+   },
+   {
+    "front": "통신 공간",
+    "back": "virtual muloqot maydoni"
+   },
+   {
+    "front": "누리 그물",
+    "back": "internet"
+   },
+   {
+    "front": "널리",
+    "back": "keng"
+   },
+   {
+    "front": "생겨나다",
+    "back": "paydo bo‘lmoq"
+   },
+   {
+    "front": "지난날",
+    "back": "o‘tgan davr"
+   },
+   {
+    "front": "마음에 들다",
+    "back": "yoqmoq"
+   },
+   {
+    "front": "밥맛이 없다",
+    "back": "yoqimsiz bo‘lmoq"
+   },
+   {
+    "front": "밥맛이 떨어지다",
+    "back": "kayfiyatni buzmoq"
+   },
+   {
+    "front": "쓰임",
+    "back": "qo‘llanilishi"
+   },
+   {
+    "front": "귀하다",
+    "back": "qadrli bo‘lmoq"
+   },
+   {
+    "front": "먹거리",
+    "back": "oziq-ovqat"
+   },
+   {
+    "front": "그만이다",
+    "back": "kifoya qilmoq"
+   },
+   {
+    "front": "어우러지다",
+    "back": "uyg‘unlashmoq"
+   },
+   {
+    "front": "편부모",
+    "back": "yolg‘iz ota yoki ona (eski atama)"
+   },
+   {
+    "front": "한부모",
+    "back": "yolg‘iz ota yoki ona"
+   },
+   {
+    "front": "편견",
+    "back": "noto‘g‘ri qarash"
+   },
+   {
+    "front": "깔리다",
+    "back": "yashirin bo‘lmoq"
+   },
+   {
+    "front": "평등하다",
+    "back": "teng bo‘lmoq"
+   },
+   {
+    "front": "다가가다",
+    "back": "yaqinlashmoq"
+   },
+   {
+    "front": "구실",
+    "back": "vazifa, rol"
+   },
+   {
+    "front": "돌아보다",
+    "back": "qayta nazar tashlamoq"
+   },
+   {
+    "front": "터이다",
+    "back": "bo‘lishi aniq"
+   }
+  ]
+ },
+ "16": {
+  "title": "나라마다 다른 골뱅이 이름",
+  "words": [
+   {
+    "front": "전자메일",
+    "back": "elektron pochta"
+   },
+   {
+    "front": "주소",
+    "back": "manzil"
+   },
+   {
+    "front": "동서양",
+    "back": "Sharq va G‘arb"
+   },
+   {
+    "front": "의미를 잃다",
+    "back": "ahamiyatini yo‘qotmoq"
+   },
+   {
+    "front": "골뱅이(@)",
+    "back": "@ belgisi"
+   },
+   {
+    "front": "달다",
+    "back": "qo‘shmoq"
+   },
+   {
+    "front": "나라",
+    "back": "mamlakat"
+   },
+   {
+    "front": "도시",
+    "back": "shahar"
+   },
+   {
+    "front": "번지",
+    "back": "uy manzili"
+   },
+   {
+    "front": "ID",
+    "back": "foydalanuvchi identifikatori"
+   },
+   {
+    "front": "메일 서버",
+    "back": "pochta serveri"
+   },
+   {
+    "front": "지구 시민",
+    "back": "dunyo fuqarosi"
+   },
+   {
+    "front": "소속 집단",
+    "back": "mansub guruh"
+   },
+   {
+    "front": "짜릿하다",
+    "back": "hayajonli bo‘lmoq"
+   },
+   {
+    "front": "쾌감",
+    "back": "zavq"
+   },
+   {
+    "front": "봉투",
+    "back": "konvert"
+   },
+   {
+    "front": "무게",
+    "back": "og‘irlik"
+   },
+   {
+    "front": "우체부",
+    "back": "pochtachi"
+   },
+   {
+    "front": "배달가방",
+    "back": "yetkazib berish sumkasi"
+   },
+   {
+    "front": "대체",
+    "back": "umuman, o‘zi"
+   },
+   {
+    "front": "기호",
+    "back": "belgi"
+   },
+   {
+    "front": "흥미롭다",
+    "back": "qiziqarli"
+   },
+   {
+    "front": "달팽이",
+    "back": "shilliqqurt"
+   },
+   {
+    "front": "라틴계",
+    "back": "lotin xalqlariga oid"
+   },
+   {
+    "front": "디자인 강국",
+    "back": "dizayn bo‘yicha rivojlangan davlat"
+   },
+   {
+    "front": "답다",
+    "back": "o‘ziga xos bo‘lmoq"
+   },
+   {
+    "front": "원숭이 꼬리",
+    "back": "maymun dumi"
+   },
+   {
+    "front": "동유럽",
+    "back": "Sharqiy Yevropa"
+   },
+   {
+    "front": "귀",
+    "back": "quloq"
+   },
+   {
+    "front": "북유럽",
+    "back": "Shimoliy Yevropa"
+   },
+   {
+    "front": "고양이 꼬리",
+    "back": "mushuk dumi"
+   },
+   {
+    "front": "앙숙",
+    "back": "ashaddiy dushman"
+   },
+   {
+    "front": "점잖다",
+    "back": "bosiq, vazmin"
+   },
+   {
+    "front": "쥐",
+    "back": "sichqon"
+   },
+   {
+    "front": "소용돌이",
+    "back": "girdob"
+   },
+   {
+    "front": "코끼리",
+    "back": "fil"
+   },
+   {
+    "front": "몸통",
+    "back": "tana"
+   },
+   {
+    "front": "놀랍다",
+    "back": "hayratlanarli bo‘lmoq"
+   },
+   {
+    "front": "단면",
+    "back": "kesim"
+   },
+   {
+    "front": "무릎을 치다",
+    "back": "qoyil qolmoq"
+   }
+  ]
+ },
+ "17": {
+  "title": "텔레비전 끄기 운동",
+  "words": [
+   {
+    "front": "텔레비전",
+    "back": "televizor"
+   },
+   {
+    "front": "끄기",
+    "back": "o‘chirish"
+   },
+   {
+    "front": "보유하다",
+    "back": "egalik qilmoq"
+   },
+   {
+    "front": "필수품",
+    "back": "zarur buyum"
+   },
+   {
+    "front": "유해성",
+    "back": "zararli jihat"
+   },
+   {
+    "front": "중독",
+    "back": "qaramlik"
+   },
+   {
+    "front": "심각성",
+    "back": "jiddiylik"
+   },
+   {
+    "front": "시청 시간",
+    "back": "tomosha qilish vaqti"
+   },
+   {
+    "front": "휴일",
+    "back": "bayram kuni"
+   },
+   {
+    "front": "여가 시간",
+    "back": "bo‘sh vaqt"
+   },
+   {
+    "front": "응답",
+    "back": "javob"
+   },
+   {
+    "front": "압도적",
+    "back": "mutlaq ustun bo‘lmoq"
+   },
+   {
+    "front": "비영리 단체",
+    "back": "notijorat tashkilot"
+   },
+   {
+    "front": "구호",
+    "back": "shior"
+   },
+   {
+    "front": "캠페인",
+    "back": "kampaniya"
+   },
+   {
+    "front": "벌이다",
+    "back": "amalga oshirmoq"
+   },
+   {
+    "front": "전역",
+    "back": "butun hudud"
+   },
+   {
+    "front": "동참하다",
+    "back": "qo‘shilmoq"
+   },
+   {
+    "front": "집계되다",
+    "back": "hisoblab chiqilmoq"
+   },
+   {
+    "front": "후원",
+    "back": "homiylik"
+   },
+   {
+    "front": "비만",
+    "back": "semizlik"
+   },
+   {
+    "front": "주된 원인",
+    "back": "asosiy sabab"
+   },
+   {
+    "front": "정신적",
+    "back": "ruhiy"
+   },
+   {
+    "front": "육체적",
+    "back": "jismoniy"
+   },
+   {
+    "front": "해롭다",
+    "back": "zararli bo‘lmoq"
+   },
+   {
+    "front": "강조하다",
+    "back": "ta’kidlamoq"
+   },
+   {
+    "front": "무의식적",
+    "back": "ongsiz ravishda"
+   },
+   {
+    "front": "위험성",
+    "back": "xavf"
+   },
+   {
+    "front": "염려하다",
+    "back": "xavotir olmoq"
+   },
+   {
+    "front": "음주",
+    "back": "spirtli ichimlik ichish"
+   },
+   {
+    "front": "흡연",
+    "back": "chekish"
+   },
+   {
+    "front": "사건 사고",
+    "back": "hodisalar"
+   },
+   {
+    "front": "재난",
+    "back": "falokat"
+   },
+   {
+    "front": "보도",
+    "back": "xabar, reportaj"
+   },
+   {
+    "front": "불안감",
+    "back": "xavotir hissi"
+   },
+   {
+    "front": "가중되다",
+    "back": "kuchaymoq"
+   },
+   {
+    "front": "폭력물",
+    "back": "zo‘ravonlik sahnalari"
+   },
+   {
+    "front": "쏟아지다",
+    "back": "yog‘ilmoq, oqib kelmoq"
+   },
+   {
+    "front": "주민",
+    "back": "aholi"
+   },
+   {
+    "front": "거주하다",
+    "back": "yashamoq"
+   },
+   {
+    "front": "독서",
+    "back": "kitob o‘qish"
+   },
+   {
+    "front": "진학하다",
+    "back": "o‘qishga kirish"
+   },
+   {
+    "front": "출범하다",
+    "back": "tashkil topmoq"
+   },
+   {
+    "front": "지정하다",
+    "back": "belgilamoq"
+   },
+   {
+    "front": "내용 개선",
+    "back": "mazmunni yaxshilash"
+   },
+   {
+    "front": "요구하다",
+    "back": "talab qilmoq"
+   },
+   {
+    "front": "산책",
+    "back": "sayr"
+   },
+   {
+    "front": "의사소통",
+    "back": "muloqot"
+   },
+   {
+    "front": "집중하다",
+    "back": "diqqatni jamlamoq"
+   },
+   {
+    "front": "확산되다",
+    "back": "keng tarqalmoq"
+   },
+   {
+    "front": "정보화 사회",
+    "back": "axborotlashgan jamiyat"
+   },
+   {
+    "front": "시대적 흐름",
+    "back": "zamon oqimi"
+   },
+   {
+    "front": "거부하다",
+    "back": "rad etmoq"
+   },
+   {
+    "front": "뒤떨어지다",
+    "back": "ortda qolmoq"
+   },
+   {
+    "front": "비판을 받다",
+    "back": "tanqidga uchramoq"
+   }
+  ]
+ },
+ "18": {
+  "title": "삶의 등대, 도서관",
+  "words": [
+   {
+    "front": "등대",
+    "back": "mayoq"
+   },
+   {
+    "front": "항해하다",
+    "back": "suzib bormoq"
+   },
+   {
+    "front": "안전하다",
+    "back": "xavfsiz bo‘lmoq"
+   },
+   {
+    "front": "망망대해",
+    "back": "cheksiz dengiz"
+   },
+   {
+    "front": "이끌다",
+    "back": "yetaklamoq"
+   },
+   {
+    "front": "지표",
+    "back": "yo‘l ko‘rsatuvchi mezon"
+   },
+   {
+    "front": "해나가다",
+    "back": "davom ettirib bormoq"
+   },
+   {
+    "front": "공통적",
+    "back": "umumiy"
+   },
+   {
+    "front": "의문",
+    "back": "savol, shubha"
+   },
+   {
+    "front": "도서관",
+    "back": "kutubxona"
+   },
+   {
+    "front": "회화",
+    "back": "xarita, rasm"
+   },
+   {
+    "front": "자료",
+    "back": "material"
+   },
+   {
+    "front": "수집하다",
+    "back": "to‘plamoq"
+   },
+   {
+    "front": "정리하다",
+    "back": "tartibga solmoq"
+   },
+   {
+    "front": "보관하다",
+    "back": "saqlamoq"
+   },
+   {
+    "front": "이용자",
+    "back": "foydalanuvchi"
+   },
+   {
+    "front": "요구",
+    "back": "talab"
+   },
+   {
+    "front": "신속하다",
+    "back": "tezkor bo‘lmoq"
+   },
+   {
+    "front": "창조적",
+    "back": "ijodiy"
+   },
+   {
+    "front": "활용하다",
+    "back": "foydalanmoq"
+   },
+   {
+    "front": "기관",
+    "back": "muassasa"
+   },
+   {
+    "front": "지식사회",
+    "back": "bilim jamiyati"
+   },
+   {
+    "front": "지식정보사회",
+    "back": "bilim va axborot jamiyati"
+   },
+   {
+    "front": "토지",
+    "back": "yer"
+   },
+   {
+    "front": "자본",
+    "back": "kapital"
+   },
+   {
+    "front": "대신하다",
+    "back": "o‘rnini bosmoq"
+   },
+   {
+    "front": "독창적",
+    "back": "ijodiy, original"
+   },
+   {
+    "front": "지름길",
+    "back": "eng qisqa yo‘l"
+   },
+   {
+    "front": "급격하다",
+    "back": "keskin bo‘lmoq"
+   },
+   {
+    "front": "정보 인프라",
+    "back": "axborot infratuzilmasi"
+   },
+   {
+    "front": "숙성되다",
+    "back": "yetilmoq"
+   },
+   {
+    "front": "습관",
+    "back": "odat"
+   },
+   {
+    "front": "선도하다",
+    "back": "yetakchilik qilmoq"
+   },
+   {
+    "front": "지식강국",
+    "back": "bilim sohasida kuchli davlat"
+   },
+   {
+    "front": "정보강국",
+    "back": "axborot sohasida kuchli davlat"
+   },
+   {
+    "front": "과제",
+    "back": "vazifa"
+   },
+   {
+    "front": "습득하다",
+    "back": "o‘zlashtirmoq"
+   },
+   {
+    "front": "만만하다",
+    "back": "oson bo‘lmoq"
+   },
+   {
+    "front": "고급 자료",
+    "back": "yuqori sifatli material"
+   },
+   {
+    "front": "정보 격차",
+    "back": "axborot tafovuti"
+   },
+   {
+    "front": "공교육",
+    "back": "davlat ta’limi"
+   },
+   {
+    "front": "양극화",
+    "back": "tabaqalanish"
+   },
+   {
+    "front": "빈곤",
+    "back": "qashshoqlik"
+   },
+   {
+    "front": "시달리다",
+    "back": "azob chekmoq"
+   },
+   {
+    "front": "아이러니",
+    "back": "paradoks"
+   },
+   {
+    "front": "대안",
+    "back": "yechim"
+   },
+   {
+    "front": "소외되다",
+    "back": "chetda qolmoq"
+   },
+   {
+    "front": "뒷받침하다",
+    "back": "qo‘llab-quvvatlamoq"
+   },
+   {
+    "front": "착실하다",
+    "back": "puxta"
+   },
+   {
+    "front": "구축되다",
+    "back": "barpo etilmoq"
+   },
+   {
+    "front": "공공도서관",
+    "back": "jamoat kutubxonasi"
+   },
+   {
+    "front": "축",
+    "back": "tayanch"
+   },
+   {
+    "front": "민주적 역량",
+    "back": "demokratik salohiyat"
+   },
+   {
+    "front": "접근하다",
+    "back": "foydalana olmoq"
+   },
+   {
+    "front": "시장",
+    "back": "bozor"
+   },
+   {
+    "front": "좌석 점유",
+    "back": "o‘rinni egallash"
+   },
+   {
+    "front": "사서",
+    "back": "kutubxonachi"
+   },
+   {
+    "front": "주체적",
+    "back": "mustaqil"
+   },
+   {
+    "front": "풍요롭다",
+    "back": "farovon bo‘lmoq"
+   },
+   {
+    "front": "몫",
+    "back": "ulush, mas’uliyat"
+   },
+   {
+    "front": "건져내다",
+    "back": "ajratib olmoq"
+   }
+  ]
+ },
+ "19": {
+  "title": "솟대와 장승",
+  "words": [
+   {
+    "front": "솟대",
+    "back": "sotdae (muqaddas ustun)"
+   },
+   {
+    "front": "장승",
+    "back": "jangseung (qishloq qo‘riqchi haykali)"
+   },
+   {
+    "front": "입구",
+    "back": "kirish joyi"
+   },
+   {
+    "front": "장대",
+    "back": "uzun ustun"
+   },
+   {
+    "front": "오리",
+    "back": "o‘rdak"
+   },
+   {
+    "front": "나무새",
+    "back": "yog‘och qush"
+   },
+   {
+    "front": "돌새",
+    "back": "tosh qush"
+   },
+   {
+    "front": "기원",
+    "back": "kelib chiqish"
+   },
+   {
+    "front": "통로",
+    "back": "yo‘l"
+   },
+   {
+    "front": "꼭대기",
+    "back": "tepa qism"
+   },
+   {
+    "front": "연결하다",
+    "back": "bog‘lamoq"
+   },
+   {
+    "front": "존재",
+    "back": "mavjudot"
+   },
+   {
+    "front": "철새",
+    "back": "ko‘chib yuruvchi qush"
+   },
+   {
+    "front": "이승",
+    "back": "bu dunyo"
+   },
+   {
+    "front": "저승",
+    "back": "narigi dunyo"
+   },
+   {
+    "front": "날아 올라가다",
+    "back": "uchib ko‘tarilmoq"
+   },
+   {
+    "front": "재앙",
+    "back": "falokat"
+   },
+   {
+    "front": "보호하다",
+    "back": "himoya qilmoq"
+   },
+   {
+    "front": "풍요",
+    "back": "farovonlik"
+   },
+   {
+    "front": "기원하다",
+    "back": "tilamoq"
+   },
+   {
+    "front": "소망",
+    "back": "orzu"
+   },
+   {
+    "front": "제사를 드리다",
+    "back": "ajdodlarga marosim o‘tkazmoq"
+   },
+   {
+    "front": "일정 기간",
+    "back": "ma’lum muddat"
+   },
+   {
+    "front": "수호신",
+    "back": "qo‘riqchi ruh"
+   },
+   {
+    "front": "조각하다",
+    "back": "o‘ymoq"
+   },
+   {
+    "front": "사찰",
+    "back": "budda ibodatxonasi"
+   },
+   {
+    "front": "몸체",
+    "back": "tana qismi"
+   },
+   {
+    "front": "귀신",
+    "back": "arvoh"
+   },
+   {
+    "front": "부처",
+    "back": "Budda"
+   },
+   {
+    "front": "기괴하다",
+    "back": "g‘alati"
+   },
+   {
+    "front": "길목",
+    "back": "yo‘l bo‘yi"
+   },
+   {
+    "front": "문화유산",
+    "back": "madaniy meros"
+   },
+   {
+    "front": "순박하다",
+    "back": "sodda"
+   },
+   {
+    "front": "썩다",
+    "back": "chirimoq"
+   },
+   {
+    "front": "전해 오다",
+    "back": "avloddan-avlodga yetib kelmoq"
+   },
+   {
+    "front": "기능",
+    "back": "vazifa"
+   },
+   {
+    "front": "외부",
+    "back": "tashqi tomon"
+   },
+   {
+    "front": "악한 것",
+    "back": "yovuz narsa"
+   },
+   {
+    "front": "쫓다",
+    "back": "quvib yubormoq"
+   },
+   {
+    "front": "이정표",
+    "back": "yo‘l ko‘rsatkich"
+   },
+   {
+    "front": "구분하다",
+    "back": "ajratmoq"
+   },
+   {
+    "front": "원주민",
+    "back": "mahalliy xalq"
+   },
+   {
+    "front": "조각물",
+    "back": "haykal"
+   },
+   {
+    "front": "복을 빌다",
+    "back": "baxt tilamoq"
+   },
+   {
+    "front": "풍습",
+    "back": "urf-odat"
+   },
+   {
+    "front": "인류",
+    "back": "insoniyat"
+   }
+  ]
+ },
+ "20": {
+  "title": "오일장",
+  "words": [
+   {
+    "front": "오일장",
+    "back": "besh kunlik bozor"
+   },
+   {
+    "front": "겹치다",
+    "back": "ustma-ust kelmoq"
+   },
+   {
+    "front": "볼일",
+    "back": "ish"
+   },
+   {
+    "front": "장날",
+    "back": "bozor kuni"
+   },
+   {
+    "front": "비롯되다",
+    "back": "kelib chiqmoq"
+   },
+   {
+    "front": "가축",
+    "back": "chorva mollari"
+   },
+   {
+    "front": "고려 시대",
+    "back": "Goryeo davri"
+   },
+   {
+    "front": "갖추어지다",
+    "back": "shakllanmoq"
+   },
+   {
+    "front": "정기적",
+    "back": "muntazam"
+   },
+   {
+    "front": "조선시대",
+    "back": "Joseon davri"
+   },
+   {
+    "front": "본격적",
+    "back": "jiddiy, keng ko‘lamli"
+   },
+   {
+    "front": "물자",
+    "back": "mahsulot, tovar"
+   },
+   {
+    "front": "자급자족",
+    "back": "o‘zini o‘zi ta’minlash"
+   },
+   {
+    "front": "교환하다",
+    "back": "almashmoq"
+   },
+   {
+    "front": "경제",
+    "back": "iqtisodiyot"
+   },
+   {
+    "front": "정착하다",
+    "back": "o‘rnashmoq"
+   },
+   {
+    "front": "끝자리",
+    "back": "oxirgi raqam"
+   },
+   {
+    "front": "장꾼",
+    "back": "savdogar"
+   },
+   {
+    "front": "경제 활동",
+    "back": "iqtisodiy faoliyat"
+   },
+   {
+    "front": "이루어지다",
+    "back": "amalga oshirilmoq"
+   },
+   {
+    "front": "정보를 교환하다",
+    "back": "ma’lumot almashmoq"
+   },
+   {
+    "front": "활용되다",
+    "back": "foydalanilmoq"
+   },
+   {
+    "front": "장터",
+    "back": "bozor maydoni"
+   },
+   {
+    "front": "자연스럽게",
+    "back": "tabiiy ravishda"
+   },
+   {
+    "front": "연결시키다",
+    "back": "bog‘lamoq"
+   },
+   {
+    "front": "교통",
+    "back": "transport"
+   },
+   {
+    "front": "교류하다",
+    "back": "almashuv qilmoq"
+   },
+   {
+    "front": "공연 예술",
+    "back": "sahna san’ati"
+   },
+   {
+    "front": "꽃피다",
+    "back": "ravnaq topmoq"
+   },
+   {
+    "front": "떠돌다",
+    "back": "kezib yurmoq"
+   },
+   {
+    "front": "남사당패",
+    "back": "ko‘chma xalq san’ati guruhi"
+   },
+   {
+    "front": "민란",
+    "back": "xalq qo‘zg‘oloni"
+   },
+   {
+    "front": "발생지",
+    "back": "yuz bergan joy"
+   },
+   {
+    "front": "열사",
+    "back": "shahid"
+   },
+   {
+    "front": "태극기",
+    "back": "Koreya bayrog‘i"
+   },
+   {
+    "front": "만세를 부르다",
+    "back": "\"Yashasin!\" deb hayqirmoq"
+   },
+   {
+    "front": "선조",
+    "back": "ajdod"
+   },
+   {
+    "front": "상설장",
+    "back": "doimiy bozor"
+   },
+   {
+    "front": "확대되다",
+    "back": "kengaymoq"
+   },
+   {
+    "front": "명맥",
+    "back": "davomiylik"
+   },
+   {
+    "front": "끊어지다",
+    "back": "uzilmoq"
+   },
+   {
+    "front": "재래시장",
+    "back": "an’anaviy bozor"
+   },
+   {
+    "front": "활기를 잃다",
+    "back": "jonlanishini yo‘qotmoq"
+   },
+   {
+    "front": "칠일장",
+    "back": "haftalik bozor"
+   },
+   {
+    "front": "생활 주기",
+    "back": "hayot ritmi"
+   },
+   {
+    "front": "되살리다",
+    "back": "qayta tiklamoq"
+   },
+   {
+    "front": "대표적",
+    "back": "mashhur, vakil"
+   },
+   {
+    "front": "향수",
+    "back": "sog‘inch"
+   },
+   {
+    "front": "불러일으키다",
+    "back": "uyg‘otmoq"
+   },
+   {
+    "front": "인심",
+    "back": "odamlarning mehribonligi"
+   }
+  ]
+ },
+ "21": {
+  "title": "음식 속에 담긴 의미",
+  "words": [
+   {
+    "front": "특별하다",
+    "back": "alohida"
+   },
+   {
+    "front": "태양",
+    "back": "quyosh"
+   },
+   {
+    "front": "숭배하다",
+    "back": "sig‘inmoq"
+   },
+   {
+    "front": "세상 만물",
+    "back": "dunyodagi barcha mavjudot"
+   },
+   {
+    "front": "조화롭다",
+    "back": "uyg‘un bo‘lmoq"
+   },
+   {
+    "front": "동짓날",
+    "back": "qishki quyosh turishi kuni"
+   },
+   {
+    "front": "물리치다",
+    "back": "daf qilmoq"
+   },
+   {
+    "front": "가정의 평안",
+    "back": "oila tinchligi"
+   },
+   {
+    "front": "전염병",
+    "back": "yuqumli kasallik"
+   },
+   {
+    "front": "막다",
+    "back": "oldini olmoq"
+   },
+   {
+    "front": "사당",
+    "back": "ajdodlar ibodatxonasi"
+   },
+   {
+    "front": "부엌",
+    "back": "oshxona"
+   },
+   {
+    "front": "마당",
+    "back": "hovli"
+   },
+   {
+    "front": "대문",
+    "back": "darvoza"
+   },
+   {
+    "front": "상징",
+    "back": "ramz"
+   },
+   {
+    "front": "명절",
+    "back": "bayram"
+   },
+   {
+    "front": "생일",
+    "back": "tug‘ilgan kun"
+   },
+   {
+    "front": "결혼식",
+    "back": "to‘y"
+   },
+   {
+    "front": "준비하다",
+    "back": "tayyorlamoq"
+   },
+   {
+    "front": "백일",
+    "back": "100 kun"
+   },
+   {
+    "front": "완전하다",
+    "back": "mukammal bo‘lmoq"
+   },
+   {
+    "front": "충만하다",
+    "back": "to‘la bo‘lmoq"
+   },
+   {
+    "front": "대보름날",
+    "back": "birinchi to‘lin oy bayrami"
+   },
+   {
+    "front": "나물",
+    "back": "sabzavotli taom"
+   },
+   {
+    "front": "걱정",
+    "back": "tashvish"
+   },
+   {
+    "front": "풍년",
+    "back": "mo‘l hosil"
+   },
+   {
+    "front": "굶다",
+    "back": "och qolmoq"
+   },
+   {
+    "front": "배부르다",
+    "back": "to‘q bo‘lmoq"
+   },
+   {
+    "front": "혼례",
+    "back": "nikoh marosimi"
+   },
+   {
+    "front": "폐백",
+    "back": "to‘ydan keyingi an’anaviy marosim"
+   },
+   {
+    "front": "육류",
+    "back": "go‘sht mahsulotlari"
+   },
+   {
+    "front": "해조류",
+    "back": "dengiz o‘tlari"
+   },
+   {
+    "front": "견과류",
+    "back": "yong‘oqlar"
+   },
+   {
+    "front": "특성",
+    "back": "xususiyat"
+   },
+   {
+    "front": "골고루",
+    "back": "bir tekis"
+   },
+   {
+    "front": "밀전병",
+    "back": "bug‘doy quymog‘i"
+   },
+   {
+    "front": "싸 먹다",
+    "back": "o‘rab yemoq"
+   },
+   {
+    "front": "화합하다",
+    "back": "ahil bo‘lmoq"
+   },
+   {
+    "front": "정치가",
+    "back": "siyosatchi"
+   },
+   {
+    "front": "풍부하다",
+    "back": "boy bo‘lmoq"
+   },
+   {
+    "front": "근원",
+    "back": "manba"
+   },
+   {
+    "front": "치료하다",
+    "back": "davolamoq"
+   },
+   {
+    "front": "섭취하다",
+    "back": "iste’mol qilmoq"
+   },
+   {
+    "front": "균형",
+    "back": "muvozanat"
+   },
+   {
+    "front": "비빔밥",
+    "back": "bibimbap"
+   }
+  ]
+ },
+ "22": {
+  "title": "공정무역이란 무엇일까?",
+  "words": [
+   {
+    "front": "공정무역",
+    "back": "adolatli savdo"
+   },
+   {
+    "front": "커피 전문점",
+    "back": "qahvaxona"
+   },
+   {
+    "front": "생산하다",
+    "back": "ishlab chiqarmoq"
+   },
+   {
+    "front": "현지 농가",
+    "back": "mahalliy fermer xo‘jaligi"
+   },
+   {
+    "front": "돌아가다",
+    "back": "qaytib bormoq"
+   },
+   {
+    "front": "생산지",
+    "back": "ishlab chiqarilgan hudud"
+   },
+   {
+    "front": "수익",
+    "back": "daromad"
+   },
+   {
+    "front": "시장 규모",
+    "back": "bozor hajmi"
+   },
+   {
+    "front": "유통과정",
+    "back": "tarqatish jarayoni"
+   },
+   {
+    "front": "거치다",
+    "back": "bosqichdan o‘tmoq"
+   },
+   {
+    "front": "재배하다",
+    "back": "yetishtirmoq"
+   },
+   {
+    "front": "공정한 가격",
+    "back": "adolatli narx"
+   },
+   {
+    "front": "수입하다",
+    "back": "import qilmoq"
+   },
+   {
+    "front": "의류",
+    "back": "kiyim-kechak"
+   },
+   {
+    "front": "축구공",
+    "back": "futbol to‘pi"
+   },
+   {
+    "front": "초콜릿",
+    "back": "shokolad"
+   },
+   {
+    "front": "설탕",
+    "back": "shakar"
+   },
+   {
+    "front": "올리브유",
+    "back": "zaytun moyi"
+   },
+   {
+    "front": "일정한 금액",
+    "back": "ma’lum miqdordagi pul"
+   },
+   {
+    "front": "거래방식",
+    "back": "savdo usuli"
+   },
+   {
+    "front": "노동자",
+    "back": "ishchi"
+   },
+   {
+    "front": "자립",
+    "back": "mustaqillik"
+   },
+   {
+    "front": "만족시키다",
+    "back": "qoniqtirmoq"
+   },
+   {
+    "front": "신뢰도",
+    "back": "ishonchlilik darajasi"
+   },
+   {
+    "front": "설문조사",
+    "back": "so‘rovnoma"
+   },
+   {
+    "front": "응답하다",
+    "back": "javob bermoq"
+   },
+   {
+    "front": "구매하다",
+    "back": "xarid qilmoq"
+   },
+   {
+    "front": "기대되다",
+    "back": "kutilmoq"
+   },
+   {
+    "front": "적극적",
+    "back": "faol"
+   },
+   {
+    "front": "참여",
+    "back": "ishtirok"
+   },
+   {
+    "front": "소비문화",
+    "back": "iste’mol madaniyati"
+   },
+   {
+    "front": "소비방식",
+    "back": "iste’mol usuli"
+   },
+   {
+    "front": "시작 단계",
+    "back": "boshlang‘ich bosqich"
+   },
+   {
+    "front": "주의",
+    "back": "ehtiyotkorlik"
+   },
+   {
+    "front": "친환경 상품",
+    "back": "ekologik mahsulot"
+   },
+   {
+    "front": "과대 포장",
+    "back": "ortiqcha reklama, bo‘rttirish"
+   },
+   {
+    "front": "대기업",
+    "back": "yirik kompaniya"
+   },
+   {
+    "front": "상업적",
+    "back": "tijoratga oid"
+   },
+   {
+    "front": "이용하다",
+    "back": "foydalanmoq"
+   },
+   {
+    "front": "실천하다",
+    "back": "amalga oshirmoq"
+   },
+   {
+    "front": "선별하다",
+    "back": "saralamoq"
+   },
+   {
+    "front": "바람직하다",
+    "back": "ma’qul"
+   }
+  ]
+ },
+ "23": {
+  "title": "알뜰족",
+  "words": [
+   {
+    "front": "알뜰족",
+    "back": "tejamkor odam"
+   },
+   {
+    "front": "짠돌이",
+    "back": "o‘ta ziqna erkak"
+   },
+   {
+    "front": "깍쟁이",
+    "back": "ziqna odam"
+   },
+   {
+    "front": "지나치다",
+    "back": "haddan oshmoq"
+   },
+   {
+    "front": "낭비하다",
+    "back": "isrof qilmoq"
+   },
+   {
+    "front": "절약하다",
+    "back": "tejamoq"
+   },
+   {
+    "front": "소비",
+    "back": "iste’mol"
+   },
+   {
+    "front": "철저히",
+    "back": "puxta, to‘liq"
+   },
+   {
+    "front": "할인 카드",
+    "back": "chegirma kartasi"
+   },
+   {
+    "front": "챙기다",
+    "back": "tayyorlab olmoq"
+   },
+   {
+    "front": "신용카드",
+    "back": "kredit kartasi"
+   },
+   {
+    "front": "놀이공원",
+    "back": "ko‘ngilochar bog‘"
+   },
+   {
+    "front": "저렴하다",
+    "back": "arzon"
+   },
+   {
+    "front": "제공되다",
+    "back": "taqdim etilmoq"
+   },
+   {
+    "front": "리필",
+    "back": "qayta to‘ldirish"
+   },
+   {
+    "front": "계산하다",
+    "back": "hisob-kitob qilmoq"
+   },
+   {
+    "front": "쿠폰족",
+    "back": "kuponlardan foydalanuvchilar"
+   },
+   {
+    "front": "리필족",
+    "back": "qayta to‘ldirishdan foydalanuvchilar"
+   },
+   {
+    "front": "누리다",
+    "back": "bahramand bo‘lmoq"
+   },
+   {
+    "front": "카드사",
+    "back": "karta kompaniyasi"
+   },
+   {
+    "front": "최저 금액",
+    "back": "eng kam summa"
+   },
+   {
+    "front": "무료입장",
+    "back": "bepul kirish"
+   },
+   {
+    "front": "주유비",
+    "back": "yoqilg‘i xarajati"
+   },
+   {
+    "front": "적립",
+    "back": "bonus yig‘ish"
+   },
+   {
+    "front": "가계부",
+    "back": "xarajat daftari"
+   },
+   {
+    "front": "귀찮아하다",
+    "back": "erinmoq"
+   },
+   {
+    "front": "지속하다",
+    "back": "davom ettirmoq"
+   },
+   {
+    "front": "수입",
+    "back": "daromad"
+   },
+   {
+    "front": "지출",
+    "back": "xarajat"
+   },
+   {
+    "front": "내역",
+    "back": "tafsilot"
+   },
+   {
+    "front": "꼼꼼하게",
+    "back": "sinchiklab"
+   },
+   {
+    "front": "기록하다",
+    "back": "qayd etmoq"
+   },
+   {
+    "front": "계획적",
+    "back": "rejalashtirilgan"
+   },
+   {
+    "front": "균형 있다",
+    "back": "muvozanatli"
+   },
+   {
+    "front": "취향",
+    "back": "did"
+   },
+   {
+    "front": "인맥 관리",
+    "back": "tanish-bilishlarni boshqarish"
+   },
+   {
+    "front": "일석이조",
+    "back": "bir o‘q bilan ikki quyon"
+   },
+   {
+    "front": "은행 계좌",
+    "back": "bank hisobi"
+   },
+   {
+    "front": "입출금 내역",
+    "back": "kirim-chiqim ma’lumotlari"
+   },
+   {
+    "front": "자동",
+    "back": "avtomatik"
+   },
+   {
+    "front": "입력되다",
+    "back": "kiritilmoq"
+   },
+   {
+    "front": "차계부",
+    "back": "avtomobil xarajatlari daftari"
+   },
+   {
+    "front": "재활용품",
+    "back": "qayta ishlanadigan buyum"
+   },
+   {
+    "front": "돌려 보다",
+    "back": "navbat bilan foydalanmoq"
+   },
+   {
+    "front": "취미를 붙이다",
+    "back": "hobbiga qiziqib qolmoq"
+   },
+   {
+    "front": "전문가",
+    "back": "mutaxassis"
+   },
+   {
+    "front": "렌즈",
+    "back": "obyektiv"
+   },
+   {
+    "front": "사용 후기",
+    "back": "foydalanuvchi sharhi"
+   },
+   {
+    "front": "신중하다",
+    "back": "ehtiyotkor bo‘lmoq"
+   },
+   {
+    "front": "신입 사원",
+    "back": "yangi xodim"
+   },
+   {
+    "front": "월급",
+    "back": "oylik"
+   },
+   {
+    "front": "최대한",
+    "back": "imkon qadar"
+   },
+   {
+    "front": "과감히",
+    "back": "dadil"
+   },
+   {
+    "front": "합리적",
+    "back": "oqilona"
+   },
+   {
+    "front": "실용적",
+    "back": "amaliy"
+   },
+   {
+    "front": "명품족",
+    "back": "hashamatli brend muxlislari"
+   }
+  ]
+ },
+ "24": {
+  "title": "탄소 발자국",
+  "words": [
+   {
+    "front": "탄소 발자국",
+    "back": "uglerod izi"
+   },
+   {
+    "front": "다큐멘터리",
+    "back": "hujjatli film"
+   },
+   {
+    "front": "배출하다",
+    "back": "chiqarib yubormoq"
+   },
+   {
+    "front": "이산화탄소",
+    "back": "karbonat angidrid (CO₂)"
+   },
+   {
+    "front": "궁금증",
+    "back": "qiziqish"
+   },
+   {
+    "front": "지구 온난화",
+    "back": "global isish"
+   },
+   {
+    "front": "줄이다",
+    "back": "kamaytirmoq"
+   },
+   {
+    "front": "활동하다",
+    "back": "faoliyat olib bormoq"
+   },
+   {
+    "front": "발생하다",
+    "back": "yuzaga kelmoq"
+   },
+   {
+    "front": "흔적",
+    "back": "iz"
+   },
+   {
+    "front": "용어",
+    "back": "atama"
+   },
+   {
+    "front": "소비하다",
+    "back": "iste’mol qilmoq"
+   },
+   {
+    "front": "제품",
+    "back": "mahsulot"
+   },
+   {
+    "front": "표시되다",
+    "back": "ko‘rsatilmoq"
+   },
+   {
+    "front": "과정",
+    "back": "jarayon"
+   },
+   {
+    "front": "통계",
+    "back": "statistika"
+   },
+   {
+    "front": "교통수단",
+    "back": "transport vositasi"
+   },
+   {
+    "front": "이르다",
+    "back": "yetmoq"
+   },
+   {
+    "front": "출퇴근하다",
+    "back": "ishga borib-kelmoq"
+   },
+   {
+    "front": "승용차",
+    "back": "yengil avtomobil"
+   },
+   {
+    "front": "지하철",
+    "back": "metro"
+   },
+   {
+    "front": "환경",
+    "back": "atrof-muhit"
+   },
+   {
+    "front": "노력",
+    "back": "harakat"
+   },
+   {
+    "front": "자전거",
+    "back": "velosiped"
+   },
+   {
+    "front": "출장",
+    "back": "xizmat safari"
+   },
+   {
+    "front": "고속열차",
+    "back": "tezyurar poyezd"
+   },
+   {
+    "front": "고속버스",
+    "back": "tezyurar avtobus"
+   },
+   {
+    "front": "일회용",
+    "back": "bir martalik"
+   },
+   {
+    "front": "개인 컵",
+    "back": "shaxsiy stakan"
+   },
+   {
+    "front": "마련하다",
+    "back": "tayyorlab qo‘ymoq"
+   },
+   {
+    "front": "샤워하다",
+    "back": "dush qabul qilmoq"
+   },
+   {
+    "front": "잠그다",
+    "back": "yopmoq"
+   },
+   {
+    "front": "물 사용량",
+    "back": "suv sarfi"
+   },
+   {
+    "front": "신경을 쓰다",
+    "back": "e’tibor bermoq"
+   },
+   {
+    "front": "전력 소모",
+    "back": "elektr sarfi"
+   },
+   {
+    "front": "전자제품",
+    "back": "elektron qurilma"
+   },
+   {
+    "front": "플러그",
+    "back": "vilka"
+   },
+   {
+    "front": "전력 소비",
+    "back": "elektr iste’moli"
+   },
+   {
+    "front": "전구",
+    "back": "lampochka"
+   },
+   {
+    "front": "전기요금",
+    "back": "elektr to‘lovi"
+   },
+   {
+    "front": "에너지",
+    "back": "energiya"
+   },
+   {
+    "front": "재사용",
+    "back": "qayta foydalanish"
+   },
+   {
+    "front": "회사",
+    "back": "kompaniya"
+   },
+   {
+    "front": "알리다",
+    "back": "xabar bermoq"
+   },
+   {
+    "front": "직장 동료",
+    "back": "ishdagi hamkasb"
+   },
+   {
+    "front": "다가오다",
+    "back": "yaqinlashmoq"
+   },
+   {
+    "front": "화장품",
+    "back": "kosmetika"
+   },
+   {
+    "front": "간단하게",
+    "back": "sodda tarzda"
+   }
+  ]
+ },
+ "25": {
+  "title": "축제란 무엇인가?",
+  "words": [
+   {
+    "front": "답",
+    "back": "javob"
+   },
+   {
+    "front": "제시하다",
+    "back": "taqdim etmoq"
+   },
+   {
+    "front": "정의하다",
+    "back": "ta’riflamoq"
+   },
+   {
+    "front": "축하하다",
+    "back": "tabriklamoq"
+   },
+   {
+    "front": "신",
+    "back": "xudo"
+   },
+   {
+    "front": "소원",
+    "back": "tilak"
+   },
+   {
+    "front": "난장을 벌이다",
+    "back": "sayil uyushtirmoq"
+   },
+   {
+    "front": "기쁘게 하다",
+    "back": "xursand qilmoq"
+   },
+   {
+    "front": "해방",
+    "back": "ozodlik"
+   },
+   {
+    "front": "일탈",
+    "back": "kundalik hayotdan chiqish"
+   },
+   {
+    "front": "순우리말",
+    "back": "sof koreyscha so‘z"
+   },
+   {
+    "front": "놀이",
+    "back": "o‘yin"
+   },
+   {
+    "front": "굿",
+    "back": "shaman marosimi"
+   },
+   {
+    "front": "경건하다",
+    "back": "tantanavor bo‘lmoq"
+   },
+   {
+    "front": "진지하다",
+    "back": "jiddiy bo‘lmoq"
+   },
+   {
+    "front": "고대사회",
+    "back": "qadimgi jamiyat"
+   },
+   {
+    "front": "제의",
+    "back": "diniy marosim"
+   },
+   {
+    "front": "복",
+    "back": "baxt"
+   },
+   {
+    "front": "생산물",
+    "back": "mahsulot"
+   },
+   {
+    "front": "수확",
+    "back": "hosil"
+   },
+   {
+    "front": "기념하다",
+    "back": "nishonlamoq"
+   },
+   {
+    "front": "연례의식",
+    "back": "yillik marosim"
+   },
+   {
+    "front": "감사",
+    "back": "minnatdorlik"
+   },
+   {
+    "front": "근심",
+    "back": "tashvish"
+   },
+   {
+    "front": "위계질서",
+    "back": "ierarxiya"
+   },
+   {
+    "front": "풍속",
+    "back": "urf-odat"
+   },
+   {
+    "front": "풍자하다",
+    "back": "hajv qilmoq"
+   },
+   {
+    "front": "고단하다",
+    "back": "mashaqqatli"
+   },
+   {
+    "front": "서민",
+    "back": "oddiy xalq"
+   },
+   {
+    "front": "한계",
+    "back": "chegara"
+   },
+   {
+    "front": "출구",
+    "back": "chiqish yo‘li"
+   },
+   {
+    "front": "허용되다",
+    "back": "ruxsat etilmoq"
+   },
+   {
+    "front": "성격",
+    "back": "xususiyat"
+   },
+   {
+    "front": "현대사회",
+    "back": "zamonaviy jamiyat"
+   },
+   {
+    "front": "영향력",
+    "back": "ta’sir kuchi"
+   },
+   {
+    "front": "약해지다",
+    "back": "zaiflashmoq"
+   },
+   {
+    "front": "중시하다",
+    "back": "muhim deb bilmoq"
+   },
+   {
+    "front": "문화",
+    "back": "madaniyat"
+   },
+   {
+    "front": "지방자치제도",
+    "back": "mahalliy o‘zini o‘zi boshqarish tizimi"
+   },
+   {
+    "front": "실시되다",
+    "back": "amalga oshirilmoq"
+   },
+   {
+    "front": "폭발적",
+    "back": "keskin"
+   },
+   {
+    "front": "증가하다",
+    "back": "ko‘paymoq"
+   },
+   {
+    "front": "지역 축제",
+    "back": "hududiy festival"
+   },
+   {
+    "front": "개최되다",
+    "back": "o‘tkazilmoq"
+   },
+   {
+    "front": "관광 상품화",
+    "back": "turizm mahsulotiga aylantirish"
+   },
+   {
+    "front": "도구",
+    "back": "vosita"
+   },
+   {
+    "front": "인식되다",
+    "back": "tan olinmoq"
+   },
+   {
+    "front": "정체성",
+    "back": "o‘ziga xoslik"
+   },
+   {
+    "front": "본질",
+    "back": "mohiyat"
+   },
+   {
+    "front": "동일하다",
+    "back": "bir xil bo‘lmoq"
+   },
+   {
+    "front": "탈출",
+    "back": "chiqib ketish"
+   }
+  ]
+ },
+ "26": {
+  "title": "춘향제에 다녀와서",
+  "words": [
+   {
+    "front": "다녀오다",
+    "back": "borib kelmoq"
+   },
+   {
+    "front": "벌써",
+    "back": "allaqachon"
+   },
+   {
+    "front": "근교",
+    "back": "yaqin atrof"
+   },
+   {
+    "front": "화창하다",
+    "back": "havo ochiq bo‘lmoq"
+   },
+   {
+    "front": "고전문학",
+    "back": "klassik adabiyot"
+   },
+   {
+    "front": "실력",
+    "back": "bilim, mahorat"
+   },
+   {
+    "front": "대충",
+    "back": "taxminan"
+   },
+   {
+    "front": "사또",
+    "back": "hokim"
+   },
+   {
+    "front": "첫눈에 반하다",
+    "back": "bir ko‘rishda sevib qolmoq"
+   },
+   {
+    "front": "국악기",
+    "back": "milliy musiqa asbobi"
+   },
+   {
+    "front": "그네를 타다",
+    "back": "arg‘imchoq uchmoq"
+   },
+   {
+    "front": "약속하다",
+    "back": "va’da bermoq"
+   },
+   {
+    "front": "과거시험",
+    "back": "davlat imtihoni"
+   },
+   {
+    "front": "암행어사",
+    "back": "maxfiy qirol nazoratchisi"
+   },
+   {
+    "front": "매년",
+    "back": "har yili"
+   },
+   {
+    "front": "재현하다",
+    "back": "qayta namoyish etmoq"
+   },
+   {
+    "front": "광경",
+    "back": "manzara"
+   },
+   {
+    "front": "행렬",
+    "back": "yurish, parad"
+   },
+   {
+    "front": "갇히다",
+    "back": "qamalmoq"
+   },
+   {
+    "front": "장면",
+    "back": "sahna"
+   },
+   {
+    "front": "씨름",
+    "back": "koreys milliy kurashi"
+   },
+   {
+    "front": "선발대회",
+    "back": "tanlov"
+   },
+   {
+    "front": "관람하다",
+    "back": "tomosha qilmoq"
+   },
+   {
+    "front": "미인대회",
+    "back": "go‘zallik tanlovi"
+   },
+   {
+    "front": "한복 차림",
+    "back": "hanbok kiyimi"
+   },
+   {
+    "front": "전통악기",
+    "back": "milliy cholg‘u asbobi"
+   },
+   {
+    "front": "연주",
+    "back": "ijro"
+   },
+   {
+    "front": "겨루다",
+    "back": "bellashmoq"
+   },
+   {
+    "front": "전통놀이",
+    "back": "milliy o‘yin"
+   },
+   {
+    "front": "다문화가족",
+    "back": "ko‘p madaniyatli oila"
+   },
+   {
+    "front": "아쉽다",
+    "back": "afsuslanmoq"
+   },
+   {
+    "front": "보존되다",
+    "back": "saqlanib qolmoq"
+   },
+   {
+    "front": "경치",
+    "back": "manzara"
+   },
+   {
+    "front": "유적지",
+    "back": "tarixiy yodgorlik"
+   }
+  ]
+ },
+ "27": {
+  "title": "인제 빙어 축제",
+  "words": [
+   {
+    "front": "얼음 세상",
+    "back": "muz olami"
+   },
+   {
+    "front": "은빛",
+    "back": "kumush rang"
+   },
+   {
+    "front": "요정",
+    "back": "parizod"
+   },
+   {
+    "front": "낚다",
+    "back": "ovlamoq"
+   },
+   {
+    "front": "뒤덮이다",
+    "back": "qoplanmoq"
+   },
+   {
+    "front": "얼음판",
+    "back": "muz maydoni"
+   },
+   {
+    "front": "소양호",
+    "back": "Soyang ko‘li"
+   },
+   {
+    "front": "막을 열다",
+    "back": "boshlanmoq"
+   },
+   {
+    "front": "마음껏",
+    "back": "xohlagancha"
+   },
+   {
+    "front": "드넓다",
+    "back": "juda keng"
+   },
+   {
+    "front": "모여들다",
+    "back": "to‘planmoq"
+   },
+   {
+    "front": "빠져들다",
+    "back": "berilib ketmoq"
+   },
+   {
+    "front": "테마",
+    "back": "mavzu"
+   },
+   {
+    "front": "구성되다",
+    "back": "tashkil topmoq"
+   },
+   {
+    "front": "체험",
+    "back": "tajriba"
+   },
+   {
+    "front": "요리",
+    "back": "taom"
+   },
+   {
+    "front": "빚다",
+    "back": "yasamoq"
+   },
+   {
+    "front": "산촌",
+    "back": "tog‘ qishlog‘i"
+   },
+   {
+    "front": "정",
+    "back": "mehr-oqibat"
+   },
+   {
+    "front": "백미",
+    "back": "eng qiziqarli qism"
+   },
+   {
+    "front": "투명하다",
+    "back": "shaffof"
+   },
+   {
+    "front": "깨끗하다",
+    "back": "toza"
+   },
+   {
+    "front": "알을 낳다",
+    "back": "tuxum qo‘ymoq"
+   },
+   {
+    "front": "상류",
+    "back": "yuqori oqim"
+   },
+   {
+    "front": "뚫다",
+    "back": "teshmoq"
+   },
+   {
+    "front": "낚싯대",
+    "back": "qarmoq"
+   },
+   {
+    "front": "요령",
+    "back": "usul"
+   },
+   {
+    "front": "유인하다",
+    "back": "jalb qilmoq"
+   },
+   {
+    "front": "통째로",
+    "back": "butunligicha"
+   },
+   {
+    "front": "입속",
+    "back": "og‘iz ichi"
+   },
+   {
+    "front": "몸부림",
+    "back": "tipirchilash"
+   },
+   {
+    "front": "초고추장",
+    "back": "achchiq qalampir sousi"
+   },
+   {
+    "front": "찍다",
+    "back": "botirmoq"
+   },
+   {
+    "front": "파편",
+    "back": "sachragan bo‘lak"
+   },
+   {
+    "front": "사방",
+    "back": "har tomonga"
+   },
+   {
+    "front": "튀다",
+    "back": "sachramoq"
+   },
+   {
+    "front": "비명",
+    "back": "qichqiriq"
+   },
+   {
+    "front": "표정",
+    "back": "yuz ifodasi"
+   },
+   {
+    "front": "무료하다",
+    "back": "zerikarli"
+   },
+   {
+    "front": "썰매",
+    "back": "chana"
+   },
+   {
+    "front": "얼음축구",
+    "back": "muz ustidagi futbol"
+   },
+   {
+    "front": "눈썰매",
+    "back": "qor chanasi"
+   },
+   {
+    "front": "줄다리기",
+    "back": "arqon tortish"
+   },
+   {
+    "front": "빼놓을 수 없다",
+    "back": "ajratib bo‘lmaydi"
+   },
+   {
+    "front": "미끄럽다",
+    "back": "sirpanchiq"
+   },
+   {
+    "front": "쫓아다니다",
+    "back": "quvib yurmoq"
+   },
+   {
+    "front": "우스꽝스럽다",
+    "back": "kulgili"
+   },
+   {
+    "front": "걸음걸이",
+    "back": "yurish usuli"
+   },
+   {
+    "front": "배꼽을 잡다",
+    "back": "qotib kulmoq"
+   },
+   {
+    "front": "데이트",
+    "back": "uchrashuv"
+   },
+   {
+    "front": "눈꽃",
+    "back": "qirov"
+   },
+   {
+    "front": "거닐다",
+    "back": "sayr qilmoq"
+   },
+   {
+    "front": "풍경",
+    "back": "manzara"
+   },
+   {
+    "front": "감상하다",
+    "back": "tomosha qilmoq"
+   },
+   {
+    "front": "각자",
+    "back": "har kim o‘zi"
+   },
+   {
+    "front": "무릎담요",
+    "back": "tizza adyoli"
+   },
+   {
+    "front": "취사",
+    "back": "ovqat pishirish"
+   },
+   {
+    "front": "조리하다",
+    "back": "taom tayyorlamoq"
+   },
+   {
+    "front": "지정되다",
+    "back": "belgilab qo‘yilmoq"
+   }
+  ]
+ },
+ "28": {
+  "title": "아름다운 세상을 여는 사람",
+  "words": [
+   {
+    "front": "변호사",
+    "back": "advokat"
+   },
+   {
+    "front": "철도고등학교",
+    "back": "temiryo‘l litseyi"
+   },
+   {
+    "front": "철도원",
+    "back": "temiryo‘l xodimi"
+   },
+   {
+    "front": "부러워 보이다",
+    "back": "havas qilinadigan ko‘rinmoq"
+   },
+   {
+    "front": "시골",
+    "back": "qishloq"
+   },
+   {
+    "front": "판검사",
+    "back": "sudya va prokuror"
+   },
+   {
+    "front": "권하다",
+    "back": "tavsiya qilmoq"
+   },
+   {
+    "front": "권력",
+    "back": "hokimiyat"
+   },
+   {
+    "front": "신분 상승",
+    "back": "ijtimoiy mavqening oshishi"
+   },
+   {
+    "front": "법대",
+    "back": "huquq fakulteti"
+   },
+   {
+    "front": "학생 시위",
+    "back": "talabalar namoyishi"
+   },
+   {
+    "front": "제적되다",
+    "back": "o‘qishdan chetlatilmoq"
+   },
+   {
+    "front": "교도소",
+    "back": "qamoqxona"
+   },
+   {
+    "front": "피고인",
+    "back": "sudlanuvchi"
+   },
+   {
+    "front": "죄수",
+    "back": "mahbus"
+   },
+   {
+    "front": "인간적",
+    "back": "insoniy"
+   },
+   {
+    "front": "처지",
+    "back": "ahvol"
+   },
+   {
+    "front": "고시 공부",
+    "back": "davlat imtihoniga tayyorgarlik"
+   },
+   {
+    "front": "권유",
+    "back": "tavsiya"
+   },
+   {
+    "front": "회의를 품다",
+    "back": "shubhalanmoq"
+   },
+   {
+    "front": "법철학자",
+    "back": "huquq faylasufi"
+   },
+   {
+    "front": "투쟁",
+    "back": "kurash"
+   },
+   {
+    "front": "법률가",
+    "back": "huquqshunos"
+   },
+   {
+    "front": "평화",
+    "back": "tinchlik"
+   },
+   {
+    "front": "명언",
+    "back": "mashhur hikmat"
+   },
+   {
+    "front": "보장되다",
+    "back": "kafolatlanmoq"
+   },
+   {
+    "front": "시민운동가",
+    "back": "fuqarolik faoli"
+   },
+   {
+    "front": "형편",
+    "back": "ahvol"
+   },
+   {
+    "front": "불만",
+    "back": "norozilik"
+   },
+   {
+    "front": "신념",
+    "back": "e’tiqod"
+   },
+   {
+    "front": "힘쓰다",
+    "back": "astoydil harakat qilmoq"
+   },
+   {
+    "front": "뒤늦게",
+    "back": "kechroq"
+   },
+   {
+    "front": "행복해하다",
+    "back": "baxtli bo‘lmoq"
+   },
+   {
+    "front": "가난하다",
+    "back": "kambag‘al bo‘lmoq"
+   },
+   {
+    "front": "격려하다",
+    "back": "ruhlantirmoq"
+   },
+   {
+    "front": "지지하다",
+    "back": "qo‘llab-quvvatlamoq"
+   },
+   {
+    "front": "대다수",
+    "back": "ko‘pchilik"
+   },
+   {
+    "front": "필수적",
+    "back": "zarur"
+   },
+   {
+    "front": "고통당하다",
+    "back": "azob chekmoq"
+   },
+   {
+    "front": "비교하다",
+    "back": "taqqoslamoq"
+   },
+   {
+    "front": "법안",
+    "back": "qonun loyihasi"
+   },
+   {
+    "front": "이루어 내다",
+    "back": "amalga oshirmoq"
+   },
+   {
+    "front": "헌신하다",
+    "back": "fidokorlik qilmoq"
+   },
+   {
+    "front": "진로",
+    "back": "kasb yo‘li"
+   },
+   {
+    "front": "고속도로",
+    "back": "avtomagistral"
+   },
+   {
+    "front": "오솔길",
+    "back": "so‘qmoq"
+   },
+   {
+    "front": "싫증나다",
+    "back": "zerikmoq"
+   },
+   {
+    "front": "위험",
+    "back": "xavf"
+   },
+   {
+    "front": "험난하다",
+    "back": "mashaqqatli"
+   },
+   {
+    "front": "경험을 쌓다",
+    "back": "tajriba to‘plamoq"
+   },
+   {
+    "front": "모험",
+    "back": "sarguzasht"
+   }
+  ]
+ },
+ "29": {
+  "title": "핸드폰 때문에 생긴 일",
+  "words": [
+   {
+    "front": "핸드폰",
+    "back": "mobil telefon"
+   },
+   {
+    "front": "곁",
+    "back": "yon"
+   },
+   {
+    "front": "왕방울만 하다",
+    "back": "juda katta bo‘lmoq"
+   },
+   {
+    "front": "액정",
+    "back": "ekran"
+   },
+   {
+    "front": "칼라",
+    "back": "rangli"
+   },
+   {
+    "front": "흑백",
+    "back": "oq-qora"
+   },
+   {
+    "front": "벨소리",
+    "back": "qo‘ng‘iroq ovozi"
+   },
+   {
+    "front": "구식",
+    "back": "eski uslubdagi"
+   },
+   {
+    "front": "기계음",
+    "back": "mexanik ovoz"
+   },
+   {
+    "front": "유행",
+    "back": "urf"
+   },
+   {
+    "front": "장만하다",
+    "back": "sotib olmoq"
+   },
+   {
+    "front": "연신",
+    "back": "tinmay"
+   },
+   {
+    "front": "울려대다",
+    "back": "tinmay jiringlamoq"
+   },
+   {
+    "front": "벅차다",
+    "back": "og‘irlik qilmoq"
+   },
+   {
+    "front": "방방곡곡",
+    "back": "hamma joy"
+   },
+   {
+    "front": "원시인",
+    "back": "ibtidoiy odam"
+   },
+   {
+    "front": "넘겨주다",
+    "back": "topshirib bermoq"
+   },
+   {
+    "front": "얹혀살다",
+    "back": "birovnikida yashamoq"
+   },
+   {
+    "front": "독립하다",
+    "back": "mustaqil yashamoq"
+   },
+   {
+    "front": "곤두박질치다",
+    "back": "keskin tushmoq"
+   },
+   {
+    "front": "개통하다",
+    "back": "tarmoqqa ulamoq"
+   },
+   {
+    "front": "밤낮",
+    "back": "kecha-kunduz"
+   },
+   {
+    "front": "가리다",
+    "back": "ajratmoq"
+   },
+   {
+    "front": "어정쩡하다",
+    "back": "noaniq"
+   },
+   {
+    "front": "자연스레",
+    "back": "tabiiy ravishda"
+   },
+   {
+    "front": "취소되다",
+    "back": "bekor qilinmoq"
+   },
+   {
+    "front": "길을 헤매다",
+    "back": "yo‘ldan adashmoq"
+   },
+   {
+    "front": "어긋나다",
+    "back": "mos kelmaslik"
+   },
+   {
+    "front": "십중팔구",
+    "back": "deyarli har doim"
+   },
+   {
+    "front": "불이 나다",
+    "back": "tinmay jiringlamoq"
+   },
+   {
+    "front": "낙차",
+    "back": "balandlik farqi"
+   },
+   {
+    "front": "보름날",
+    "back": "to‘lin oy kuni"
+   },
+   {
+    "front": "둥실 떠오르다",
+    "back": "ko‘tarilib chiqmoq"
+   },
+   {
+    "front": "초저녁",
+    "back": "kechning boshi"
+   },
+   {
+    "front": "구들장",
+    "back": "ondol toshi"
+   },
+   {
+    "front": "중천",
+    "back": "osmonning qoq o‘rtasi"
+   },
+   {
+    "front": "그림자",
+    "back": "soya"
+   },
+   {
+    "front": "시간관념",
+    "back": "vaqt tushunchasi"
+   },
+   {
+    "front": "자연물",
+    "back": "tabiiy narsa"
+   },
+   {
+    "front": "운치",
+    "back": "o‘ziga xos go‘zallik"
+   },
+   {
+    "front": "초조하다",
+    "back": "sabrsizlanmoq"
+   },
+   {
+    "front": "재회",
+    "back": "qayta uchrashuv"
+   },
+   {
+    "front": "번지다",
+    "back": "yoyilmoq"
+   },
+   {
+    "front": "애써",
+    "back": "zo‘rg‘a"
+   },
+   {
+    "front": "설레다",
+    "back": "hayajonlanmoq"
+   },
+   {
+    "front": "궁리하다",
+    "back": "o‘ylab ko‘rmoq"
+   },
+   {
+    "front": "원성이 자자하다",
+    "back": "shikoyatlar ko‘p bo‘lmoq"
+   },
+   {
+    "front": "항의",
+    "back": "e’tiroz"
+   },
+   {
+    "front": "주눅이 들다",
+    "back": "o‘ziga ishonchi pasaymoq"
+   },
+   {
+    "front": "부랴부랴",
+    "back": "shoshilib"
+   },
+   {
+    "front": "고향집",
+    "back": "ota-ona uyi"
+   },
+   {
+    "front": "경찰서",
+    "back": "politsiya bo‘limi"
+   },
+   {
+    "front": "뜸하다",
+    "back": "kam bo‘lmoq"
+   },
+   {
+    "front": "번번이",
+    "back": "har safar"
+   },
+   {
+    "front": "야단",
+    "back": "koyish"
+   },
+   {
+    "front": "철이 들다",
+    "back": "aqlli bo‘lmoq"
+   },
+   {
+    "front": "인내심",
+    "back": "sabr"
+   },
+   {
+    "front": "내선전화",
+    "back": "ichki telefon"
+   },
+   {
+    "front": "둘러앉다",
+    "back": "davra bo‘lib o‘tirmoq"
+   },
+   {
+    "front": "뒤적이다",
+    "back": "titkilamoq"
+   },
+   {
+    "front": "조정하다",
+    "back": "moslashtirmoq"
+   },
+   {
+    "front": "정작",
+    "back": "aslida"
+   },
+   {
+    "front": "헤어지다",
+    "back": "xayrlashmoq"
+   },
+   {
+    "front": "만지작거리다",
+    "back": "ushlab o‘ynab turmoq"
+   },
+   {
+    "front": "중얼거리다",
+    "back": "ming‘irlamoq"
+   }
+  ]
+ },
+ "30": {
+  "title": "현대인의 삶과 시",
+  "words": [
+   {
+    "front": "어둠",
+    "back": "zulmat"
+   },
+   {
+    "front": "홀로",
+    "back": "yolg‘iz"
+   },
+   {
+    "front": "별",
+    "back": "yulduz"
+   },
+   {
+    "front": "겨울밤",
+    "back": "qish oqshomi"
+   },
+   {
+    "front": "깊다",
+    "back": "chuqur bo‘lmoq"
+   },
+   {
+    "front": "촛불",
+    "back": "sham"
+   },
+   {
+    "front": "꺼지다",
+    "back": "o‘chmoq"
+   },
+   {
+    "front": "작업장",
+    "back": "ish joyi"
+   },
+   {
+    "front": "슬픔",
+    "back": "qayg‘u"
+   },
+   {
+    "front": "사랑하다",
+    "back": "sevmoq"
+   },
+   {
+    "front": "기다림",
+    "back": "kutish"
+   },
+   {
+    "front": "부둥켜안다",
+    "back": "quchoqlamoq"
+   },
+   {
+    "front": "근황",
+    "back": "hozirgi ahvol"
+   },
+   {
+    "front": "기억하다",
+    "back": "eslamoq"
+   },
+   {
+    "front": "추억하다",
+    "back": "xotirlamoq"
+   },
+   {
+    "front": "애도하다",
+    "back": "motam tutmoq"
+   },
+   {
+    "front": "뿌리",
+    "back": "ildiz"
+   },
+   {
+    "front": "분수",
+    "back": "favvora"
+   },
+   {
+    "front": "줄을 맞추다",
+    "back": "qator bo‘lib turmoq"
+   },
+   {
+    "front": "격조",
+    "back": "uslub"
+   },
+   {
+    "front": "철책",
+    "back": "temir panjara"
+   },
+   {
+    "front": "기름지다",
+    "back": "serhosil bo‘lmoq"
+   },
+   {
+    "front": "시멘트",
+    "back": "sement"
+   },
+   {
+    "front": "잡초",
+    "back": "begona o‘t"
+   },
+   {
+    "front": "성장력",
+    "back": "o‘sish qobiliyati"
+   },
+   {
+    "front": "왕성하다",
+    "back": "kuchli bo‘lmoq"
+   },
+   {
+    "front": "볼모",
+    "back": "garov"
+   },
+   {
+    "front": "사신",
+    "back": "elchi"
+   },
+   {
+    "front": "문신",
+    "back": "tatuirovka"
+   },
+   {
+    "front": "뽐내다",
+    "back": "ko‘z-ko‘z qilmoq"
+   },
+   {
+    "front": "다스리다",
+    "back": "boshqarmoq"
+   },
+   {
+    "front": "가로수",
+    "back": "yo‘l bo‘yidagi daraxt"
+   },
+   {
+    "front": "담장",
+    "back": "devor"
+   },
+   {
+    "front": "넥타이",
+    "back": "galstuk"
+   },
+   {
+    "front": "처단하다",
+    "back": "yo‘q qilmoq"
+   },
+   {
+    "front": "오랏줄",
+    "back": "arqon"
+   },
+   {
+    "front": "사지",
+    "back": "qo‘l-oyoq"
+   },
+   {
+    "front": "굳어지다",
+    "back": "qotib qolmoq"
+   },
+   {
+    "front": "달리기",
+    "back": "yugurish"
+   },
+   {
+    "front": "발목",
+    "back": "to‘piq"
+   },
+   {
+    "front": "삐다",
+    "back": "qayirib olmoq"
+   },
+   {
+    "front": "조깅",
+    "back": "yugurish (jogging)"
+   },
+   {
+    "front": "피부병",
+    "back": "teri kasalligi"
+   },
+   {
+    "front": "냉수",
+    "back": "sovuq suv"
+   },
+   {
+    "front": "샤워",
+    "back": "dush"
+   },
+   {
+    "front": "달걀",
+    "back": "tuxum"
+   },
+   {
+    "front": "부치다",
+    "back": "qovurmoq"
+   },
+   {
+    "front": "계란후라이",
+    "back": "qovurilgan tuxum"
+   },
+   {
+    "front": "일옷",
+    "back": "ish kiyimi"
+   },
+   {
+    "front": "작업복",
+    "back": "ish formasi"
+   },
+   {
+    "front": "일터",
+    "back": "ish joyi"
+   },
+   {
+    "front": "일거리",
+    "back": "ish"
+   },
+   {
+    "front": "작업량",
+    "back": "ish hajmi"
+   },
+   {
+    "front": "산적하다",
+    "back": "uyulib qolmoq"
+   },
+   {
+    "front": "철야 작업",
+    "back": "tun bo‘yi ishlash"
+   },
+   {
+    "front": "핏발",
+    "back": "qon tomiri"
+   },
+   {
+    "front": "충혈되다",
+    "back": "qizarib ketmoq"
+   },
+   {
+    "front": "반찬",
+    "back": "taom"
+   },
+   {
+    "front": "가게",
+    "back": "do‘kon"
+   },
+   {
+    "front": "슈퍼",
+    "back": "supermarket"
+   },
+   {
+    "front": "뒷간",
+    "back": "hojatxona"
+   },
+   {
+    "front": "화장실",
+    "back": "hojatxona"
+   },
+   {
+    "front": "똥오줌",
+    "back": "najas va siydik"
+   },
+   {
+    "front": "대소변",
+    "back": "katta-kichik hojat"
+   },
+   {
+    "front": "얘기",
+    "back": "suhbat"
+   },
+   {
+    "front": "대화",
+    "back": "muloqot"
+   }
+  ]
+ }
+}
