@@ -10,6 +10,6 @@ Yonsei 3 va 4 dars matnlarida PDF dan buzilib o'tgan 48 ta joy ham tuzatildi. Ha
    `npx firebase-tools deploy --only functions --project kibo-lug-at`
    `firestore.rules` va `storage.rules` ni ham chiqarmagan bo'lsangiz, `OQING-UZ.md` dagi tartib bo'yicha chiqaring. Diktant mashqining o'zi uchun server kerak emas.
 4. Papkani odatdagidek Vercel'ga chiqaring. `audio` papkasi ham birga chiqishi shart.
-5. Saytda Yonsei 3 ni ochib, "Eshitib yozish mashqi" ni bosing va bitta gapni eshitib ko'ring.
+5. Saytda Yonsei 3 ni ochib, "Eshitib yozish mashqi" ni bosing va bir-ikki qismni eshitib ko'ring.
 
 Audio faylni keyin almashtirsangiz, gaplarning vaqtlari ham o'zgaradi. Yangi faylni menga bering, vaqtlarini qayta belgilayman.

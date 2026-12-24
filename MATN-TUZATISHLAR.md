@@ -56,6 +56,6 @@ Bular PDF dan matn olinganda buzilgan joylar. Ma'nosiga qarab tuzatildi, kitobni
 ## Siz tekshirgan joylar
 
 - Yonsei 3, 14-mavzu: "부렸다가, 공주의" o'rniga "부렸다. 공주의" qilindi.
-- Yonsei 4, 6-mavzu: "봄 타인에게 너무 큰 것을" va "많은 과도한 온정" to'g'ri, matnda o'zgarmadi.
+- Yonsei 4, 6-mavzu: "봄 타인에게 너무 큰 것을" va "많은 과도한 온정" to'g'ri, matnda o'zgarmadi. Audioda "봄" aytilmaganga o'xshaydi, shuning uchun diktantda "타인에게 너무 큰 것을" deb qoldirildi.
 - Yonsei 4, 28-mavzu: "철도 전무가" to'g'ri, matnda o'zgarmadi.
 - Yonsei 4, 18-mavzu: dars matni o'zgarmadi. Diktant asl yozuvning 5:13 daqiqasida, "...삶에 필요한 것들을 제공하는 곳이다." gapida tugaydi. Undan keyingi "이제 우리는 이 등대를..." va "요즘 도서관에 대한 관심이..." gaplari diktantda yo'q.
