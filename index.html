@@ -1854,44 +1854,44 @@ body.night #kiboFlashcardOverlay:has(#kiboFcStudyPanel:not([hidden])) .kibo-fc-p
 </style>
 <style id="kibo-korean1-catalog-premium-design">
 /* KIBO Korean 1 — polished topic catalog. Visual-only overrides; all existing IDs and behavior remain intact. */
-#kiboCourseView:has(:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog):not([hidden])){background:radial-gradient(ellipse at 12% 0%,rgba(48,126,255,.12),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(93,156,255,.09),transparent 32%),var(--bg,#f1f6fd)!important}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog){max-width:1180px;margin:0 auto;padding:8px 0 52px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head{align-items:center;gap:24px;margin:4px 0 25px;padding:26px 28px;border:1px solid rgba(104,151,211,.2);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(241,247,255,.94));box-shadow:0 14px 38px rgba(39,83,145,.08);position:relative;overflow:hidden}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head:after{content:"한글";position:absolute;right:150px;top:-34px;font-family:"Noto Sans KR",sans-serif;font-size:150px;font-weight:900;line-height:1;color:rgba(47,126,255,.045);pointer-events:none}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head{background:linear-gradient(120deg,rgba(19,37,62,.98),rgba(13,27,47,.98));border-color:rgba(105,158,230,.2);box-shadow:0 18px 44px rgba(0,0,0,.2)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(47,126,255,.09);color:#287cff;font-size:10px;letter-spacing:1.5px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head h2{font-size:clamp(30px,4vw,42px);font-weight:900;letter-spacing:-1.5px;margin:12px 0 7px;color:var(--text,#14233c)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head p{font-size:14px;line-height:1.65;max-width:680px;margin:0;color:var(--muted,#687b96)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook){position:relative;z-index:1;flex:none;padding:12px 19px;border-radius:13px;background:rgba(255,255,255,.85);border-color:#d9e5f4;color:#1d3556;box-shadow:0 5px 14px rgba(34,78,135,.06);transition:transform .2s,box-shadow .2s,border-color .2s}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook):hover{transform:translateY(-2px);border-color:#7eb4ff;box-shadow:0 9px 20px rgba(40,124,255,.12)}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook),body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook){background:#172b47;border-color:#2b4669;color:#eaf3ff}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-overall-progress{position:relative;padding:20px 23px;margin:0 0 20px;border:1px solid rgba(104,151,211,.2);border-radius:19px;background:rgba(255,255,255,.92);box-shadow:0 9px 28px rgba(39,83,145,.055)}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-overall-progress,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-overall-progress{background:rgba(16,32,54,.92);border-color:rgba(105,158,230,.18)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-overall-progress>div:first-child{display:flex;align-items:baseline;gap:7px;margin-bottom:13px;color:var(--muted,#687b96);font-size:13px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1CompletedCount,#kcCompletedCount,#y4CompletedCount,#t34CompletedCount){font-size:19px;font-weight:950;letter-spacing:-.4px;color:var(--text,#14233c);font-variant-numeric:tabular-nums}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-progress-track{height:10px;background:#e8eff8;border-radius:999px;overflow:hidden}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-progress-track i{border-radius:999px;background:linear-gradient(90deg,#2678f5,#58a8ff 65%,#77c5ff);box-shadow:0 0 14px rgba(55,139,255,.28)}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-progress-track,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-progress-track{background:#263b58}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic{position:relative;isolation:isolate;min-height:94px;padding:16px 17px;border-radius:19px;border:1px solid rgba(132,161,199,.24);background:linear-gradient(145deg,#fff,#f9fbff);color:#182b48;box-shadow:0 5px 16px rgba(34,72,122,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:not(:disabled):hover{transform:translateY(-3px);border-color:#82b7ff;box-shadow:0 13px 26px rgba(40,124,255,.12);background:linear-gradient(145deg,#fff,#f1f7ff)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:focus-visible{outline:3px solid rgba(45,132,255,.35);outline-offset:3px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled{opacity:.68;filter:none;background:linear-gradient(145deg,#f5f7fa,#f0f3f8);border-color:#e2e8f0;box-shadow:none}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-num{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#17365f,#244d80);color:#fff;font-size:14px;box-shadow:0 5px 12px rgba(24,65,117,.16)}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled .kc-topic-num{background:#a8b4c3;color:#fff;box-shadow:none}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-copy strong{font-size:14px;font-weight:850;letter-spacing:-.2px;line-height:1.35;color:#172b49;overflow-wrap:normal;word-break:normal}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-copy small{font-size:11px;line-height:1.45;color:#7c8da4;margin-top:5px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-status{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#287cff;font-size:15px;font-weight:900}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled .kc-topic-status{background:#e8edf3;color:#a0acba;font-size:13px}
-:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:has(.kc-topic-status:first-child){border-color:#b8d8ff}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic{background:linear-gradient(145deg,#142943,#102139);border-color:#294462;color:#eef5ff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:not(:disabled):hover,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:not(:disabled):hover{background:linear-gradient(145deg,#193657,#122943);border-color:#579bfa;box-shadow:0 13px 28px rgba(0,0,0,.2)}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled{background:linear-gradient(145deg,#172638,#142235);border-color:#26394f;opacity:.62}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-copy strong,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-copy strong{color:#eaf2ff}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-status,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-status{background:#1b3a61;color:#8fc2ff}
-body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled .kc-topic-status,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic:disabled .kc-topic-status{background:#26374b;color:#91a0b2}
-@media(max-width:900px){:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#kiboCourseView:has(:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog):not([hidden])){padding:16px 13px 35px!important}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head{align-items:flex-start;flex-direction:column;padding:21px 18px;gap:16px;border-radius:20px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head:after{right:5px;top:2px;font-size:105px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head h2{font-size:32px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-section-head p{font-size:12px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook){align-self:flex-start}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-overall-progress{padding:16px;margin-bottom:14px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-grid{grid-template-columns:1fr;gap:10px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic{min-height:78px;padding:12px 13px;border-radius:16px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-num{width:39px;height:39px;border-radius:12px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog) .kc-topic-copy strong{font-size:13px}}
+#kiboCourseView:has(:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog):not([hidden])){background:radial-gradient(ellipse at 12% 0%,rgba(48,126,255,.12),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(93,156,255,.09),transparent 32%),var(--bg,#f1f6fd)!important}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog){max-width:1180px;margin:0 auto;padding:8px 0 52px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head{align-items:center;gap:24px;margin:4px 0 25px;padding:26px 28px;border:1px solid rgba(104,151,211,.2);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(241,247,255,.94));box-shadow:0 14px 38px rgba(39,83,145,.08);position:relative;overflow:hidden}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head:after{content:"한글";position:absolute;right:150px;top:-34px;font-family:"Noto Sans KR",sans-serif;font-size:150px;font-weight:900;line-height:1;color:rgba(47,126,255,.045);pointer-events:none}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head{background:linear-gradient(120deg,rgba(19,37,62,.98),rgba(13,27,47,.98));border-color:rgba(105,158,230,.2);box-shadow:0 18px 44px rgba(0,0,0,.2)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(47,126,255,.09);color:#287cff;font-size:10px;letter-spacing:1.5px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head h2{font-size:clamp(30px,4vw,42px);font-weight:900;letter-spacing:-1.5px;margin:12px 0 7px;color:var(--text,#14233c)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head p{font-size:14px;line-height:1.65;max-width:680px;margin:0;color:var(--muted,#687b96)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook,#tsBackBook){position:relative;z-index:1;flex:none;padding:12px 19px;border-radius:13px;background:rgba(255,255,255,.85);border-color:#d9e5f4;color:#1d3556;box-shadow:0 5px 14px rgba(34,78,135,.06);transition:transform .2s,box-shadow .2s,border-color .2s}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook,#tsBackBook):hover{transform:translateY(-2px);border-color:#7eb4ff;box-shadow:0 9px 20px rgba(40,124,255,.12)}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook,#tsBackBook),body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook,#tsBackBook){background:#172b47;border-color:#2b4669;color:#eaf3ff}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-overall-progress{position:relative;padding:20px 23px;margin:0 0 20px;border:1px solid rgba(104,151,211,.2);border-radius:19px;background:rgba(255,255,255,.92);box-shadow:0 9px 28px rgba(39,83,145,.055)}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-overall-progress,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-overall-progress{background:rgba(16,32,54,.92);border-color:rgba(105,158,230,.18)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-overall-progress>div:first-child{display:flex;align-items:baseline;gap:7px;margin-bottom:13px;color:var(--muted,#687b96);font-size:13px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1CompletedCount,#kcCompletedCount,#y4CompletedCount,#t34CompletedCount,#tsCompletedCount){font-size:19px;font-weight:950;letter-spacing:-.4px;color:var(--text,#14233c);font-variant-numeric:tabular-nums}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-progress-track{height:10px;background:#e8eff8;border-radius:999px;overflow:hidden}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-progress-track i{border-radius:999px;background:linear-gradient(90deg,#2678f5,#58a8ff 65%,#77c5ff);box-shadow:0 0 14px rgba(55,139,255,.28)}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-progress-track,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-progress-track{background:#263b58}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic{position:relative;isolation:isolate;min-height:94px;padding:16px 17px;border-radius:19px;border:1px solid rgba(132,161,199,.24);background:linear-gradient(145deg,#fff,#f9fbff);color:#182b48;box-shadow:0 5px 16px rgba(34,72,122,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:not(:disabled):hover{transform:translateY(-3px);border-color:#82b7ff;box-shadow:0 13px 26px rgba(40,124,255,.12);background:linear-gradient(145deg,#fff,#f1f7ff)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:focus-visible{outline:3px solid rgba(45,132,255,.35);outline-offset:3px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled{opacity:.68;filter:none;background:linear-gradient(145deg,#f5f7fa,#f0f3f8);border-color:#e2e8f0;box-shadow:none}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-num{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#17365f,#244d80);color:#fff;font-size:14px;box-shadow:0 5px 12px rgba(24,65,117,.16)}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled .kc-topic-num{background:#a8b4c3;color:#fff;box-shadow:none}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-copy strong{font-size:14px;font-weight:850;letter-spacing:-.2px;line-height:1.35;color:#172b49;overflow-wrap:normal;word-break:normal}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-copy small{font-size:11px;line-height:1.45;color:#7c8da4;margin-top:5px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-status{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#287cff;font-size:15px;font-weight:900}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled .kc-topic-status{background:#e8edf3;color:#a0acba;font-size:13px}
+:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:has(.kc-topic-status:first-child){border-color:#b8d8ff}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic{background:linear-gradient(145deg,#142943,#102139);border-color:#294462;color:#eef5ff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:not(:disabled):hover,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:not(:disabled):hover{background:linear-gradient(145deg,#193657,#122943);border-color:#579bfa;box-shadow:0 13px 28px rgba(0,0,0,.2)}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled{background:linear-gradient(145deg,#172638,#142235);border-color:#26394f;opacity:.62}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-copy strong,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-copy strong{color:#eaf2ff}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-status,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-status{background:#1b3a61;color:#8fc2ff}
+body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled .kc-topic-status,body.dark :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic:disabled .kc-topic-status{background:#26374b;color:#91a0b2}
+@media(max-width:900px){:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#kiboCourseView:has(:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog):not([hidden])){padding:16px 13px 35px!important}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head{align-items:flex-start;flex-direction:column;padding:21px 18px;gap:16px;border-radius:20px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head:after{right:5px;top:2px;font-size:105px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head h2{font-size:32px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-section-head p{font-size:12px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) :is(#k1BackBook,#kcBackBook,#y4BackBook,#t34BackBook,#tsBackBook){align-self:flex-start}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-overall-progress{padding:16px;margin-bottom:14px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-grid{grid-template-columns:1fr;gap:10px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic{min-height:78px;padding:12px 13px;border-radius:16px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-num{width:39px;height:39px;border-radius:12px}:is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog,#tsTopicCatalog) .kc-topic-copy strong{font-size:13px}}
 </style>
 
 <style id="kibo-course-progress-manager-style">
@@ -2079,7 +2079,7 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog)
 <div role="tabpanel" id="ktStudents" aria-labelledby="ktTabStudents">
  <div id="kiboCourseProgressManager">
   <div class="kt-bar"><label class="kt-sr" for="kiboProgressCourseSelect">Kurs</label>
-    <select id="kiboProgressCourseSelect" data-kt-chips><option value="kiboKorean1">KIBO Korean 1</option><option value="kiboKorean2">KIBO Korean 2</option><option value="yonsei3">Yonsei 3</option><option value="yonsei4">Yonsei 4</option><option value="topik34">TOPIK 3-4급</option></select>
+    <select id="kiboProgressCourseSelect" data-kt-chips><option value="kiboKorean1">KIBO Korean 1</option><option value="kiboKorean2">KIBO Korean 2</option><option value="yonsei3">Yonsei 3</option><option value="yonsei4">Yonsei 4</option><option value="topik34">TOPIK 3-4급</option><option value="topikSoz">TOPIK 읽기 so‘zlari</option></select>
     <button type="button" class="kt-ghost" id="kiboProgressRefresh">Yangilash ↻</button></div>
   <dl class="kt-stats" id="ktStats" hidden></dl>
   <div class="kt-find" id="ktFind" hidden>
@@ -2115,6 +2115,7 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#t34TopicCatalog)
     <label><input type="checkbox" id="kiboGrantYonsei3" value="yonsei3"> Yonsei 3</label>
     <label><input type="checkbox" id="kiboGrantYonsei4" value="yonsei4"> Yonsei 4</label>
     <label><input type="checkbox" id="kiboGrantTopik34" value="topik34"> TOPIK 3-4급</label>
+    <label><input type="checkbox" id="kiboGrantTopikSoz" value="topikSoz"> TOPIK 읽기 so‘zlari</label>
     <label><input type="checkbox" id="kiboGrantKibo1FinalExam" value="kiboKorean1FinalExam"> KIBO Korean 1 — Yakuniy imtihon</label>
   </fieldset>
   <div class="kt-actions">
@@ -6060,6 +6061,10 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
       <div class="kc-book-icon">T</div><div class="kc-book-copy"><span class="kc-eyebrow">TOPIK II · 읽기</span><h2>TOPIK 3-4급</h2><p>16 ta test · 331 ta savol · Natija va to‘g‘ri javoblar darhol</p></div>
       <button type="button" class="kc-primary" id="t34OpenBook">Kursni ochish →</button>
     </section>
+    <section class="kc-book" id="tsBookCard" data-kibo-course-card="topikSoz" hidden>
+      <div class="kc-book-icon">TS</div><div class="kc-book-copy"><span class="kc-eyebrow">TOPIK II · 읽기</span><h2>TOPIK 읽기 so‘zlari</h2><p>3 ta mavzu · 78 ta so‘z · So‘z yodlash · Yozma test</p></div>
+      <button type="button" class="kc-primary" id="tsOpenBook">Kursni ochish →</button>
+    </section>
     <section class="kc-book kibo-exam-course-card" id="kiboKorean1FinalExamCard" data-kibo-course-card="kiboKorean1FinalExam" hidden>
       <div class="kc-book-icon kibo-exam-cover">✦</div><div class="kc-book-copy"><span class="kc-eyebrow">KIBO CERTIFICATION · LEVEL 1</span><h2>KIBO Korean 1 — Yakuniy imtihon</h2><p>20 ta dars · 80 ta savol · 60 daqiqa · 100 ball</p></div>
       <button type="button" class="kc-primary" id="kiboKorean1FinalExamOpen">Imtihonni ochish →</button>
@@ -6092,6 +6097,11 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
       <div class="kc-overall-progress"><div><b id="t34CompletedCount">0 / 16</b><span id="t34Summary"> test ishlangan</span></div><div class="kc-progress-track"><i id="t34OverallBar"></i></div></div>
       <div class="kc-topic-grid" id="t34TopicGrid"></div>
     </section>
+    <section id="tsTopicCatalog" hidden>
+      <div class="kc-section-head"><div><span class="kc-eyebrow">TOPIK II · 읽기</span><h2>TOPIK 읽기 so‘zlari</h2><p>Har bir mavzudagi so‘zlarni yodlang va yozma testdan o‘ting. Keyingi mavzu oldingisi tugagach ochiladi.</p></div><button type="button" class="kc-secondary" id="tsBackBook">← Orqaga</button></div>
+      <div class="kc-overall-progress"><div><b id="tsCompletedCount">0 / 3</b><span> mavzu yakunlangan</span></div><div class="kc-progress-track"><i id="tsOverallBar"></i></div></div>
+      <div class="kc-topic-grid" id="tsTopicGrid"></div>
+    </section>
     <section id="kiboKorean1FinalExamIntro" class="kibo-exam-intro" hidden>
       <div class="kc-section-head"><div><span class="kc-eyebrow">KIBO KOREAN 1 · FINAL EXAM</span><h2>Yakuniy imtihon</h2><p>Kitobning 1–20-darslaridagi grammatika va lug‘at bo‘yicha bilimlaringiz tekshiriladi.</p></div><button type="button" class="kc-secondary" id="kiboFinalExamBack">← Kurslarga qaytish</button></div>
       <div class="kc-overall-progress kibo-exam-panel" style="max-width:760px;margin:20px auto">
@@ -6116,6 +6126,15 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
     </section>
   </div>
 </section>
+<div id="tsLessonModal" class="kc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tsLessonTitle">
+ <div class="kc-modal-card">
+  <header class="kc-modal-head"><div><span class="kc-eyebrow">TOPIK 읽기 SO‘ZLARI</span><h2 id="tsLessonTitle"></h2><p id="tsLessonMeta"></p></div><button type="button" class="kc-secondary" id="tsCloseLesson" aria-label="Mavzularga qaytish">✕<span class="kc-close-text"> Mavzularga qaytish</span></button></header>
+  <div class="kc-stepper"><div class="kc-step active" data-ts-step="memorize"><b>1</b><span>So‘z yodlash</span></div><div class="kc-step" data-ts-step="test"><b>2</b><span>Test</span></div><div class="kc-step" data-ts-step="complete"><b>✓</b><span>Yakun</span></div></div>
+  <main class="kc-stage" id="tsStageMemorize"><div class="kc-stage-title"><span class="kc-stage-tag" id="tsMemorizeTag"></span><h3>So‘z yodlash</h3><p id="tsMemorizeText"></p></div><div id="tsNativeMount" class="kc-native-mount"></div></main>
+  <main class="kc-stage" id="tsStageTest" hidden><div class="kc-stage-title"><span class="kc-stage-tag">2-BOSQICH · YOZMA TEST</span><h3>Koreyscha yozing</h3><p>O‘zbekcha ma’noni ko‘rib, so‘zning koreyschasini yozing.</p></div><section class="kc-test-card" id="tsTestCard"></section></main>
+  <main class="kc-stage" id="tsStageComplete" hidden><div class="kc-complete"><div class="kc-complete-icon">✓</div><span class="kc-eyebrow">MAVZU YAKUNLANDI</span><h3 id="tsCompleteTitle"></h3><p id="tsCompleteText"></p><button type="button" class="kc-primary" id="tsNextTopic">Keyingi mavzuga o‘tish →</button><button type="button" class="kc-secondary" id="tsReturnCatalog">Mavzular ro‘yxatiga qaytish</button></div></main>
+ </div>
+</div>
 <div id="k1LessonModal" class="kc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="k1LessonTitle">
  <div class="kc-modal-card">
   <header class="kc-modal-head"><div><span class="kc-eyebrow" id="k1LessonEyebrow">KIBO KOREAN 1 · 1-MAVZU</span><h2 id="k1LessonTitle"></h2><p id="k1LessonMeta"></p></div><button type="button" class="kc-secondary" id="k1CloseLesson">✕ Mavzularga qaytish</button></header>
@@ -6162,16 +6181,16 @@ body,.side,.study,.right-panel,.picker-card,#kiboSideNav,#kiboMobileNav,.flash-f
 </div>
 <script id="kibo-course-progress-sync">
 (()=>{'use strict';
- const COURSE_LABELS={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급'};
+ const COURSE_LABELS={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급',topikSoz:'TOPIK 읽기 so‘zlari'};
  // K1/K2 cloud restore must finish before any local/default state is allowed to sync.
- window.kiboCourseProgressReady={kiboKorean1:false,kiboKorean2:false,yonsei3:true,yonsei4:true,topik34:false};
+ window.kiboCourseProgressReady={kiboKorean1:false,kiboKorean2:false,yonsei3:true,yonsei4:true,topik34:false,topikSoz:false};
  let pending=Object.create(null),held=Object.create(null);
  function dueWords(courseKey){
    if(courseKey==='topik34')return [];
    try{
      const data=JSON.parse(localStorage.getItem('kibo_spaced_review_v1')||'{}');
      const now=new Date();now.setHours(0,0,0,0);const today=now.getTime();
-     const prefix=courseKey==='kiboKorean1'?'KIBO Korean 1 ·':courseKey==='kiboKorean2'?'KIBO Korean 2 ·':courseKey==='yonsei4'?'Foundation · Yonsei 4 ·':'Foundation · Yonsei 3 ·';
+     const prefix=courseKey==='topikSoz'?'TOPIK 읽기 so‘zlari ·':courseKey==='kiboKorean1'?'KIBO Korean 1 ·':courseKey==='kiboKorean2'?'KIBO Korean 2 ·':courseKey==='yonsei4'?'Foundation · Yonsei 4 ·':'Foundation · Yonsei 3 ·';
      return Object.values(data).filter(w=>w&&String(w.sectionTitle||'').startsWith(prefix)&&Number(w.due)>0&&new Date(Number(w.due)).setHours(0,0,0,0)<=today)
        .slice(0,300).map(w=>{const title=String(w.sectionTitle||'');const m=title.match(/(\d+)-mavzu/);return {ko:String(w.ko||''),uz:String(w.uz||''),topicNumber:m?Number(m[1]):0,topicTitle:title};});
    }catch(e){return [];}
@@ -7447,103 +7466,103 @@ body.night :is(#kcTopicCatalog,#y4TopicCatalog) .kc-topic:disabled .kc-topic-cop
 /* DAY MODE FIX — KIBO Korean 1 + 2 lesson dialogs.
    Night mode remains unchanged; only light mode colors are overridden. */
 body:not(.night) #k1LessonModal .kc-modal-card,
-body:not(.night) #k2LessonModal .kc-modal-card{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-modal-card{
   background:#fff!important;
   color:#17243b!important;
   border-color:#d8e2f0!important;
 }
 body:not(.night) #k1LessonModal .kc-modal-head,
-body:not(.night) #k2LessonModal .kc-modal-head,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-modal-head,
 body:not(.night) #k1LessonModal .kc-step,
-body:not(.night) #k2LessonModal .kc-step{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step{
   border-color:#d8e2f0!important;
 }
 body:not(.night) #k1LessonModal .kc-modal-head h2,
-body:not(.night) #k2LessonModal .kc-modal-head h2,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-modal-head h2,
 body:not(.night) #k1LessonModal .kc-stage-title h3,
-body:not(.night) #k2LessonModal .kc-stage-title h3,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-stage-title h3,
 body:not(.night) #k1LessonModal .kc-complete h3,
-body:not(.night) #k2LessonModal .kc-complete h3,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-complete h3,
 body:not(.night) #k1LessonModal .kc-step,
-body:not(.night) #k2LessonModal .kc-step,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step,
 body:not(.night) #k1LessonModal .kc-stage-title p,
-body:not(.night) #k2LessonModal .kc-stage-title p{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-stage-title p{
   color:#17243b!important;
 }
 body:not(.night) #k1LessonModal .kc-modal-head p,
-body:not(.night) #k2LessonModal .kc-modal-head p,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-modal-head p,
 body:not(.night) #k1LessonModal .kc-stage-title p,
-body:not(.night) #k2LessonModal .kc-stage-title p,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-stage-title p,
 body:not(.night) #k1LessonModal .kc-modal-meta,
-body:not(.night) #k2LessonModal .kc-modal-meta,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-modal-meta,
 body:not(.night) #k1LessonModal .kc-step:not(.active):not(.done),
-body:not(.night) #k2LessonModal .kc-step:not(.active):not(.done){
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step:not(.active):not(.done){
   color:#64748b!important;
 }
 body:not(.night) #k1LessonModal .kc-step,
-body:not(.night) #k2LessonModal .kc-step{background:#f8fafc!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step{background:#f8fafc!important}
 body:not(.night) #k1LessonModal .kc-step b,
-body:not(.night) #k2LessonModal .kc-step b{background:#e4edf8!important;color:#24466f!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step b{background:#e4edf8!important;color:#24466f!important}
 body:not(.night) #k1LessonModal .kc-step.active,
-body:not(.night) #k2LessonModal .kc-step.active{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step.active{
   background:#eaf2ff!important;border-color:#287cff!important;color:#1764d2!important;
 }
 body:not(.night) #k1LessonModal .kc-step.active b,
-body:not(.night) #k2LessonModal .kc-step.active b,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step.active b,
 body:not(.night) #k1LessonModal .kc-step.done b,
-body:not(.night) #k2LessonModal .kc-step.done b{background:#287cff!important;color:#fff!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step.done b{background:#287cff!important;color:#fff!important}
 body:not(.night) #k1LessonModal .kc-step.done,
-body:not(.night) #k2LessonModal .kc-step.done{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-step.done{
   background:#effaf4!important;border-color:#20a36b!important;color:#138653!important;
 }
 body:not(.night) #k1LessonModal .kc-reading,
-body:not(.night) #k2LessonModal .kc-reading{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-reading{
   background:#f8fafc!important;color:#17243b!important;border-color:#d7e1ee!important;
 }
 body:not(.night) #k1LessonModal .kc-reading p,
-body:not(.night) #k2LessonModal .kc-reading p{color:#17243b!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-reading p{color:#17243b!important}
 body:not(.night) #k1LessonModal .kc-test-card,
-body:not(.night) #k2LessonModal .kc-test-card{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-card{
   background:#f8fafc!important;color:#17243b!important;border-color:#d7e1ee!important;
   box-shadow:0 8px 24px rgba(25,45,75,.07)!important;
 }
 body:not(.night) #k1LessonModal .kc-test-top,
-body:not(.night) #k2LessonModal .kc-test-top{color:#245da8!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-top{color:#245da8!important}
 body:not(.night) #k1LessonModal .kc-test-progress,
-body:not(.night) #k2LessonModal .kc-test-progress{background:#dce6f2!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-progress{background:#dce6f2!important}
 body:not(.night) #k1LessonModal .kc-test-meaning,
-body:not(.night) #k2LessonModal .kc-test-meaning{color:#17243b!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-meaning{color:#17243b!important}
 body:not(.night) #k1LessonModal .kc-test-card label,
-body:not(.night) #k2LessonModal .kc-test-card label{color:#52647c!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-card label{color:#52647c!important}
 body:not(.night) #k1LessonModal .kc-test-card input,
-body:not(.night) #k2LessonModal .kc-test-card input{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-card input{
   background:#fff!important;color:#17243b!important;border-color:#c6d4e5!important;
   caret-color:#176fe5!important;
 }
 body:not(.night) #k1LessonModal .kc-test-card input::placeholder,
-body:not(.night) #k2LessonModal .kc-test-card input::placeholder{color:#8292a8!important;opacity:1}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-card input::placeholder{color:#8292a8!important;opacity:1}
 body:not(.night) #k1LessonModal .kc-test-card input:focus,
-body:not(.night) #k2LessonModal .kc-test-card input:focus{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-test-card input:focus{
   border-color:#287cff!important;box-shadow:0 0 0 3px rgba(40,124,255,.13)!important;
 }
 body:not(.night) #k1LessonModal .kc-feedback.bad,
-body:not(.night) #k2LessonModal .kc-feedback.bad{color:#d93652!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-feedback.bad{color:#d93652!important}
 body:not(.night) #k1LessonModal .kc-feedback.good,
-body:not(.night) #k2LessonModal .kc-feedback.good{color:#138653!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-feedback.good{color:#138653!important}
 body:not(.night) #k1LessonModal .kc-correct-answer,
-body:not(.night) #k2LessonModal .kc-correct-answer{color:#a45a08!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-correct-answer{color:#a45a08!important}
 body:not(.night) #k1LessonModal .kc-complete p,
-body:not(.night) #k2LessonModal .kc-complete p{color:#64748b!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-complete p{color:#64748b!important}
 body:not(.night) #k1LessonModal .kc-complete-icon,
-body:not(.night) #k2LessonModal .kc-complete-icon{background:#e8f8ef!important;color:#138653!important}
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-complete-icon{background:#e8f8ef!important;color:#138653!important}
 body:not(.night) #k1LessonModal .kc-secondary,
-body:not(.night) #k2LessonModal .kc-secondary,
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-secondary,
 body:not(.night) #k1LessonModal .kc-close-course,
-body:not(.night) #k2LessonModal .kc-close-course{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-close-course{
   background:#fff!important;color:#17243b!important;border-color:#d5e0ef!important;
 }
 body:not(.night) #k1LessonModal .kc-error,
-body:not(.night) #k2LessonModal .kc-error{
+body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-error{
   background:#fff1f2!important;color:#be123c!important;border-color:#fecdd3!important;
 }
 </style>
@@ -7555,7 +7574,7 @@ body:not(.night) #k2LessonModal .kc-error{
  const $=id=>document.getElementById(id);
  const root=$('kiboCourseView'), landing=$('kcBookLanding');
  if(!root||!landing)return;
- const catalogs=['kcTopicCatalog','k1TopicCatalog','k2TopicCatalog','y4TopicCatalog','t34TopicCatalog'];
+ const catalogs=['kcTopicCatalog','k1TopicCatalog','k2TopicCatalog','y4TopicCatalog','t34TopicCatalog','tsTopicCatalog'];
  function openCatalog(id){
   const courseKey=id==='kcTopicCatalog'?'yonsei3':id==='k1TopicCatalog'?'kiboKorean1':id==='k2TopicCatalog'?'kiboKorean2':id==='y4TopicCatalog'?'yonsei4':null;
   if(courseKey&&typeof window.kiboCanOpenCourse==='function'&&!window.kiboCanOpenCourse(courseKey)){
@@ -7610,7 +7629,7 @@ body:not(.night) #k2LessonModal .kc-error{
     landing.hidden = false;
     landing.style.removeProperty('display');
 
-    ['kcTopicCatalog', 'k1TopicCatalog', 'k2TopicCatalog', 'y4TopicCatalog', 't34TopicCatalog'].forEach(id => {
+    ['kcTopicCatalog', 'k1TopicCatalog', 'k2TopicCatalog', 'y4TopicCatalog', 't34TopicCatalog', 'tsTopicCatalog'].forEach(id => {
       const view = document.getElementById(id);
       if (view) {
         view.hidden = true;
@@ -7964,13 +7983,13 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
 <script id="kibo-course-access-control">
 (()=>{'use strict';
   const $=id=>document.getElementById(id);
-  const COURSE_KEYS=['yonsei3','yonsei4','topik34','kiboKorean1','kiboKorean2','kiboKorean1FinalExam'];
-  const COURSE_LABELS={yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급',kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',kiboKorean1FinalExam:'KIBO Korean 1 — Yakuniy imtihon'};
-  const CHECKBOX_IDS={yonsei3:'kiboGrantYonsei3',yonsei4:'kiboGrantYonsei4',topik34:'kiboGrantTopik34',kiboKorean1:'kiboGrantKibo1',kiboKorean2:'kiboGrantKibo2',kiboKorean1FinalExam:'kiboGrantKibo1FinalExam'};
+  const COURSE_KEYS=['yonsei3','yonsei4','topik34','topikSoz','kiboKorean1','kiboKorean2','kiboKorean1FinalExam'];
+  const COURSE_LABELS={yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급',topikSoz:'TOPIK 읽기 so‘zlari',kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',kiboKorean1FinalExam:'KIBO Korean 1 — Yakuniy imtihon'};
+  const CHECKBOX_IDS={yonsei3:'kiboGrantYonsei3',yonsei4:'kiboGrantYonsei4',topik34:'kiboGrantTopik34',topikSoz:'kiboGrantTopikSoz',kiboKorean1:'kiboGrantKibo1',kiboKorean2:'kiboGrantKibo2',kiboKorean1FinalExam:'kiboGrantKibo1FinalExam'};
   const cards=[...document.querySelectorAll('[data-kibo-course-card]')];
   const navButtons=[...document.querySelectorAll('[data-nav="course"]')];
   let db=null,auth=null,currentUser=null,isTeacher=false,accessReady=false;
-  let access={yonsei3:false,yonsei4:false,topik34:false,kiboKorean1:false,kiboKorean2:false,kiboKorean1FinalExam:false};
+  let access={yonsei3:false,yonsei4:false,topik34:false,topikSoz:false,kiboKorean1:false,kiboKorean2:false,kiboKorean1FinalExam:false};
   window.kiboCourseAccess=access;
   window.kiboCourseAccessReady=false;
 
@@ -8021,7 +8040,7 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
   $('kiboKorean1FinalExamOpen')?.addEventListener('click',()=>{
     if(!canOpen('kiboKorean1FinalExam')){deny('kiboKorean1FinalExam');return;}
     $('kcBookLanding').hidden=true;
-    ['kcTopicCatalog','k1TopicCatalog','k2TopicCatalog','y4TopicCatalog','t34TopicCatalog'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+    ['kcTopicCatalog','k1TopicCatalog','k2TopicCatalog','y4TopicCatalog','t34TopicCatalog','tsTopicCatalog'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
     $('kiboKorean1FinalExamIntro').hidden=false;
     root.classList.remove('kc-catalog-only');
   });
@@ -8089,7 +8108,7 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
     try{
       const profile=await db.collection('teacherProfiles').doc(user.uid).get({source:'server'});
       isTeacher=profile.exists&&profile.data().active===true;
-      if(isTeacher){applyAccess({yonsei3:true,yonsei4:true,topik34:true,kiboKorean1:true,kiboKorean2:true,kiboKorean1FinalExam:true});wrapLaunchers();return;}
+      if(isTeacher){applyAccess({yonsei3:true,yonsei4:true,topik34:true,topikSoz:true,kiboKorean1:true,kiboKorean2:true,kiboKorean1FinalExam:true});wrapLaunchers();return;}
       const snap=await db.collection('kiboCourseAccess').doc(user.uid).get({source:'server'});
       applyAccess(snap.exists?snap.data():{});
       wrapLaunchers();
@@ -8334,7 +8353,7 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
 <script id="kibo-teacher-panel-script">
 (()=>{'use strict';
  const $=id=>document.getElementById(id);if(!$('kiboTeacherWorkspace'))return;
- const labels={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급'},DAY=864e5;
+ const labels={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',topik34:'TOPIK 3-4급',topikSoz:'TOPIK 읽기 so‘zlari'},DAY=864e5;
  const isTest=()=>course==='topik34',unit=()=>isTest()?'test':'mavzu',scoreOf=(x,k)=>x.progress?.scores?.[k]||null;
  const average=x=>{const v=Object.values(x.progress?.scores||{});return v.length?Math.round(v.reduce((s,r)=>s+Number(r.best||0),0)/v.length):null;};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8452,6 +8471,153 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
 })();
 </script>
 <!-- KIBO O'QITUVCHI PANELI: oxiri -->
+<!-- KIBO TOPIK SOZLARI: boshi -->
+<script id="kibo-topik-soz-script">
+(()=>{'use strict';
+ const TOPICS=[{"n":1,"title":"읽기 1-2 so‘zlari, 1-qism","vocab":[{"ko":"들어가다","uz":"kirmoq"},{"ko":"가장","uz":"eng, eng ko‘p"},{"ko":"알맞다","uz":"mos kelmoq, to‘g‘ri kelmoq"},{"ko":"각","uz":"har bir"},{"ko":"점","uz":"ball"},{"ko":"어제","uz":"kecha"},{"ko":"친구","uz":"do‘st"},{"ko":"같이","uz":"birga"},{"ko":"점심","uz":"tushlik"},{"ko":"바로","uz":"darhol, to‘g‘ridan-to‘g‘ri"},{"ko":"도서관","uz":"kutubxona"},{"ko":"이사","uz":"ko‘chish, ko‘chib o‘tish"},{"ko":"집","uz":"uy"},{"ko":"방학","uz":"ta’til"},{"ko":"좀","uz":"biroz, sal"},{"ko":"바쁘다","uz":"band bo‘lmoq"},{"ko":"찾다","uz":"qidirmoq, topmoq"},{"ko":"운동장","uz":"sport maydoni"},{"ko":"선생님","uz":"o‘qituvchi, ustoz"},{"ko":"부르다","uz":"chaqirmoq"},{"ko":"회사","uz":"kompaniya, firma"},{"ko":"취직하다","uz":"ishga joylashmoq"},{"ko":"아침","uz":"ertalab"},{"ko":"일찍","uz":"erta"},{"ko":"타다","uz":"minmoq"},{"ko":"동생","uz":"uka / singil"},{"ko":"여행","uz":"sayohat"},{"ko":"돌아오다","uz":"qaytib kelmoq"},{"ko":"형","uz":"aka"},{"ko":"따뜻하다","uz":"iliq; mehribon"}]},{"n":2,"title":"읽기 1-2 so‘zlari, 2-qism","vocab":[{"ko":"보이다","uz":"ko‘rinmoq; ko‘rsatmoq"},{"ko":"비","uz":"yomg‘ir"},{"ko":"시작하다","uz":"boshlamoq"},{"ko":"내일","uz":"ertaga"},{"ko":"함께","uz":"birga"},{"ko":"놀이공원","uz":"ko‘ngilochar bog‘"},{"ko":"혼자","uz":"yolg‘iz"},{"ko":"시간","uz":"vaqt"},{"ko":"그립다","uz":"sog‘inmoq"},{"ko":"해","uz":"quyosh"},{"ko":"뜨다","uz":"chiqmoq (quyosh)"},{"ko":"무슨","uz":"qanday; qaysi"},{"ko":"일","uz":"ish; voqea"},{"ko":"열심히","uz":"astoydil, tirishib"},{"ko":"중요하다","uz":"muhim bo‘lmoq"},{"ko":"휴대","uz":"ko‘tarib yurish; mobil"},{"ko":"내려가다","uz":"pastga tushmoq"},{"ko":"한국","uz":"Koreya"},{"ko":"덕분","uz":"tufayli, sharofati bilan"},{"ko":"문화","uz":"madaniyat"},{"ko":"알다","uz":"bilmoq"},{"ko":"보통","uz":"odatda"},{"ko":"영화","uz":"kino, film"},{"ko":"운동하다","uz":"sport bilan shug‘ullanmoq, mashq qilmoq"},{"ko":"점점","uz":"tobora, borgan sari"},{"ko":"아버지","uz":"ota"},{"ko":"책","uz":"kitob"},{"ko":"지식","uz":"bilim"},{"ko":"쌓다","uz":"to‘plamoq, jamg‘armoq"},{"ko":"읽다","uz":"o‘qimoq"}]},{"n":3,"title":"읽기 1-2 so‘zlari, 3-qism","vocab":[{"ko":"꽃","uz":"gul"},{"ko":"봄","uz":"bahor"},{"ko":"오래전","uz":"ancha oldin"},{"ko":"석학","uz":"yirik olim, mashhur olim"},{"ko":"앉다","uz":"o‘tirmoq"},{"ko":"등산하다","uz":"tog‘ga chiqmoq"},{"ko":"새집","uz":"yangi uy"},{"ko":"새로","uz":"yangidan"},{"ko":"사다","uz":"sotib olmoq"},{"ko":"이사하다","uz":"ko‘chmoq"},{"ko":"김밥","uz":"kimbap"},{"ko":"미리","uz":"oldindan"},{"ko":"준비하다","uz":"tayyorlamoq, hozirlamoq"},{"ko":"년","uz":"yil"},{"ko":"가을","uz":"kuz"},{"ko":"나뭇잎","uz":"daraxt bargi"},{"ko":"색","uz":"rang"},{"ko":"변하다","uz":"o‘zgarmoq"}]}];
+ const KEY='topikSoz',NAME='TOPIK 읽기 so‘zlari';
+ const $=id=>document.getElementById(id),root=$('kiboCourseView'),landing=$('kcBookLanding'),catalog=$('tsTopicCatalog'),modal=$('tsLessonModal'),app=$('wordApp'),picker=$('wordSectionPicker');
+ if(!root||!landing||!catalog||!modal||!app)return;
+ let current=null,engine=null,place=null,test=null,wrongWords=[],restored='';
+ const uid=()=>{try{return firebase.auth().currentUser.uid;}catch(e){return '';}};
+ const storeKey=()=>'kibo_topik_soz_v1_'+(uid()||'local');
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const norm=v=>String(v||'').normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\s]/g,'');
+ const section=n=>NAME+' · '+n+'-mavzu';
+ /* completed: tugagan mavzular; registered: takrorlashga yozilganlar; active: {n,phase,indices,pos,wrong} */
+ function load(){try{const x=JSON.parse(localStorage.getItem(storeKey())||'null');if(x&&Array.isArray(x.completed))return {completed:x.completed.map(Number),registered:x.registered||[],active:x.active||null};}catch(e){}return {completed:[],registered:[],active:null};}
+ function store(p){try{localStorage.setItem(storeKey(),JSON.stringify(p));}catch(e){console.warn('TOPIK so‘zlari natijasi saqlanmadi',e);}}
+ function payload(p){const t=p.active&&TOPICS[p.active.n-1];return {completedTopics:p.completed,topicCatalog:TOPICS.map(x=>({number:x.n,title:x.title})),activeTopic:t?{number:t.n,title:t.title}:null,repeatWords:wrongWords,updatedAt:Date.now()};}
+ /* Serverdagi natija olinmaguncha hech narsa yuborilmaydi: boshqa qurilmadagi natija yo'qolmasin */
+ async function sync(push){
+  const id=uid();if(!id)return;
+  if(restored!==id){
+   try{
+    const res=await firebase.app().functions('us-east1').httpsCallable('getStudentCourseProgress')({courseKey:KEY});if(uid()!==id)return;
+    const cloud=res.data?.progress||{},p=load();push=push||p.completed.length>0||!!p.active;
+    p.completed=[...new Set([...p.completed,...(cloud.completedTopics||[]).map(Number)])].sort((a,b)=>a-b);
+    if(p.active&&p.completed.includes(p.active.n))p.active=null;
+    if(!wrongWords.length&&Array.isArray(cloud.repeatWords))wrongWords=cloud.repeatWords.filter(w=>!p.completed.includes(Number(w.topicNumber)));
+    store(p);restored=id;window.kiboCourseProgressReady[KEY]=true;register();render();
+   }catch(e){console.warn('TOPIK so‘zlari natijasi serverdan olinmadi, qurilmadagisi ishlatiladi',e);return;}
+  }
+  if(push)window.kiboSyncCourseProgress?.(KEY,payload(load()));
+ }
+ /* Tugagan mavzu so'zlari Takrorlashga yoziladi (boshqa qurilmada tugatilgan bo'lsa ham) */
+ function register(){
+  const p=load();if(typeof window.kiboRegisterLearnedWord!=='function')return;
+  TOPICS.filter(t=>p.completed.includes(t.n)&&!p.registered.includes(t.n)).forEach(t=>{t.vocab.forEach(w=>window.kiboRegisterLearnedWord({...w,ex:'',sectionTitle:section(t.n)},-1));p.registered.push(t.n);});
+  store(p);
+ }
+ const unlocked=(p,n)=>n===1||p.completed.includes(n)||p.completed.includes(n-1);
+ function render(){
+  const p=load(),done=TOPICS.filter(t=>p.completed.includes(t.n)).length,grid=$('tsTopicGrid');
+  $('tsCompletedCount').textContent=done+' / '+TOPICS.length;$('tsOverallBar').style.width=(done/TOPICS.length*100)+'%';grid.innerHTML='';
+  TOPICS.forEach(t=>{
+   const ok=p.completed.includes(t.n),free=unlocked(p,t.n),b=document.createElement('button');b.type='button';b.disabled=!free;b.className='kc-topic '+(ok?'is-done':free?'is-open':'');
+   b.innerHTML='<span class="kc-topic-num">'+String(t.n).padStart(2,'0')+'</span><span class="kc-topic-copy"><strong>'+esc(t.title)+'</strong><small>'+t.vocab.length+' ta so‘z · '+(ok?'Tugallangan':p.active?.n===t.n?'Davom ettirish':free?'Boshlash mumkin':'Oldingi mavzuni tugating')+'</small></span><span class="kc-topic-status" aria-hidden="true">'+(ok?'✓':free?'→':'🔒')+'</span>';
+   b.addEventListener('click',()=>open(t.n));grid.append(b);
+  });
+ }
+ function stage(name){
+  const all=['memorize','test','complete'];
+  all.forEach(x=>{$('tsStage'+x[0].toUpperCase()+x.slice(1)).hidden=x!==name;});
+  modal.querySelectorAll('[data-ts-step]').forEach(e=>{const i=all.indexOf(e.dataset.tsStep),c=all.indexOf(name);e.classList.toggle('active',i===c);e.classList.toggle('done',i<c);});
+ }
+ function saveActive(a){const p=load();if(p.completed.includes(current.n))return;p.active={n:current.n,...a};store(p);sync(true);}
+ function open(n){
+  if(!window.kiboCanOpenCourse?.(KEY)){window.kiboDenyCourseAccess?.(KEY);return;}
+  const t=TOPICS[n-1],p=load();if(!t||!unlocked(p,n))return;
+  current=t;test=null;$('tsLessonTitle').textContent=n+'-mavzu · '+t.title;$('tsLessonMeta').textContent=t.vocab.length+' ta so‘z';
+  modal.hidden=false;modal.classList.add('is-open');document.body.style.overflow='hidden';
+  if(p.completed.includes(n)){finished('Mavzu avval yakunlangan','So‘zlari Takrorlash bo‘limida belgilangan kunlarda chiqadi.');return;}
+  const a=p.active?.n===n?p.active:null,all=t.vocab.map((_,i)=>i),saved=(a?.indices||[]).filter(i=>all.includes(i));
+  if(a?.phase==='test'&&saved.length)startTest(saved,Number(a.pos)||0,a.wrong||[]);
+  else memorize(saved.length?saved:all,1,saved.length>0&&saved.length<all.length);
+ }
+ /* Saytning asosiy yodlash oynasi dars ichiga olib kiriladi, yopilganda joyiga qaytadi */
+ const flags=['kiboCourseMode','kiboKorean1Mode','kiboKorean2Mode','kiboYonsei4Mode'];
+ function mount(){
+  if(!engine)engine={words:WORDS,section:activeSection,index:window.kiboActiveSectionIndex,title:window.kiboActiveSectionTitle,replay:window.kiboReviewReplayMode,state:{...state},css:app.style.cssText,picker:picker?picker.style.display:''};
+  if(!place){place=document.createComment('ts');app.before(place);}
+  $('tsNativeMount').append(app);Object.assign(app.style,{display:'block',width:'100%',maxWidth:'100%',margin:'0'});if(picker)picker.style.display='none';
+ }
+ function unmount(){
+  window.kiboTopikSozMode=false;
+  if(place){place.replaceWith(app);place=null;}
+  if(!engine)return;
+  WORDS=engine.words;activeSection=engine.section;window.kiboActiveSectionIndex=engine.index;window.kiboActiveSectionTitle=engine.title;window.kiboReviewReplayMode=engine.replay;Object.assign(state,engine.state);
+  app.style.cssText=engine.css;if(picker)picker.style.display=engine.picker;engine=null;
+  updateTopSteps();updateSide();
+ }
+ function memorize(indices,no,retry){
+  test=null;stage('memorize');mount();flags.forEach(f=>{window[f]=false;});window.kiboReviewReplayMode=false;window.kiboTopikSozMode=true;
+  $('tsMemorizeTag').textContent=retry?'QAYTA YODLASH · '+indices.length+' TA SO‘Z':'1-BOSQICH · YODLASH';
+  $('tsMemorizeText').textContent=retry?'Xato qilingan so‘zlarni yana yodlang. Keyin faqat shu so‘zlar tekshiriladi.':'So‘zlarni kartochkada yodlang, keyin o‘zingizni tekshiring. Hammasini bilsangiz, yozma test boshlanadi.';
+  WORDS=current.vocab.map(w=>({...w,ex:'',sectionTitle:section(current.n)}));activeSection=50000+current.n;window.kiboActiveSectionIndex=activeSection;window.kiboActiveSectionTitle=section(current.n);
+  Object.assign(state,{stage:no,index:0,current:null,shown:false,memorizeQueue:indices.slice(),testQueue:[],wrongPool:[],mastered:new Set(),lastMemorizeQueue:indices.slice(),lastWrongQueue:[]});
+  memorize.all=no===1?indices.slice():memorize.all;
+  updateTopSteps();setCard(indices[0]);saveActive({phase:'memorize',indices:memorize.all});
+ }
+ const nativeMemorized=completeMemorizeStage,nativeTested=completeTestStage;
+ completeMemorizeStage=function(){
+  if(!window.kiboTopikSozMode||!current)return nativeMemorized.apply(this,arguments);
+  $('tsMemorizeTag').textContent='O‘ZINGIZNI TEKSHIRING';$('tsMemorizeText').textContent='O‘zbekcha ma’noni ko‘rib, koreyschasini eslang. Keyin javobni ochib, “To‘g‘ri” yoki “Noto‘g‘ri”ni bosing.';
+  startTestStage([...state.memorizeQueue],state.stage+1);
+ };
+ completeTestStage=function(){
+  if(!window.kiboTopikSozMode||!current)return nativeTested.apply(this,arguments);
+  const wrong=[...new Set(state.wrongPool)];
+  if(wrong.length)memorize(wrong,state.stage+1,true);else{const all=memorize.all;unmount();startTest(all,0,[]);}
+ };
+ function startTest(indices,pos,wrong){test={indices,pos,wrong};stage('test');question();}
+ /* Bir xil yozuvli so'zlarda ("birga": 함께, 같이) ikkala javob ham to'g'ri */
+ function question(){
+  saveActive({phase:'test',...test});
+  if(test.pos>=test.indices.length){finish();return;}
+  const i=test.indices[test.pos],w=current.vocab[i],card=$('tsTestCard');
+  card.innerHTML='<div class="kc-test-top"><span>'+esc(NAME)+'</span><span>'+(test.pos+1)+' / '+test.indices.length+'</span></div><div class="kc-test-progress"><i style="width:'+Math.round(test.pos/test.indices.length*100)+'%"></i></div><div class="kc-test-meaning">'+esc(w.uz)+'</div><form><label for="tsAnswerInput">Koreyscha so‘zni kiriting</label><input id="tsAnswerInput" type="text" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="한국어로 입력하세요" required><button class="kc-primary kc-test-submit" type="submit">Javobni tekshirish →</button></form><p class="kc-feedback" role="status"></p><p class="kc-correct-answer" hidden></p>';
+  const form=card.querySelector('form'),input=$('tsAnswerInput');let checked=false;
+  form.addEventListener('submit',e=>{
+   e.preventDefault();if(checked){test.pos++;question();return;}
+   if(!norm(input.value))return;
+   checked=true;input.disabled=true;const good=TOPICS.some(t=>t.vocab.some(v=>v.uz===w.uz&&norm(v.ko)===norm(input.value))),f=card.querySelector('.kc-feedback'),b=form.querySelector('button');
+   f.textContent=good?'✓ To‘g‘ri javob!':'✕ Noto‘g‘ri javob.';f.className='kc-feedback '+(good?'good':'bad');
+   if(!good){test.wrong.push(i);const a=card.querySelector('.kc-correct-answer');a.hidden=false;a.textContent='To‘g‘ri javob: '+w.ko;}
+   b.textContent='Keyingi so‘z →';b.focus();
+   /* Shu joyda yopilsa, javob berilgan savol qayta so'ralmaydi */
+   saveActive({phase:'test',...test,pos:test.pos+1});
+  });
+  input.focus();
+ }
+ function finish(){
+  const wrong=[...new Set(test.wrong)];
+  wrongWords=wrong.map(i=>({...current.vocab[i],topicNumber:current.n,topicTitle:current.title}));
+  if(wrong.length){memorize(wrong,1,true);$('tsMemorizeText').textContent='Testda '+wrong.length+' ta so‘z xato bo‘ldi. Ularni qayta yodlang, keyin faqat shu so‘zlardan test bo‘ladi.';return;}
+  const p=load();if(!p.completed.includes(current.n))p.completed.push(current.n);p.completed.sort((a,b)=>a-b);p.active=null;store(p);
+  register();sync(true);render();
+  finished(current.n+'-mavzu tugadi!','Hamma so‘zni to‘g‘ri yozdingiz.'+(current.n<TOPICS.length?' Keyingi mavzu ochildi.':' Kursning oxirgi mavzusini tugatdingiz.')+' So‘zlar ertaga Takrorlashda chiqadi.');
+ }
+ function finished(title,text){test=null;stage('complete');$('tsCompleteTitle').textContent=title;$('tsCompleteText').textContent=text;$('tsNextTopic').hidden=current.n>=TOPICS.length;}
+ function close(){if(modal.hidden)return;unmount();modal.hidden=true;modal.classList.remove('is-open');document.body.style.overflow='';current=null;test=null;render();}
+ function openCatalog(){
+  if(!window.kiboCanOpenCourse?.(KEY)){window.kiboDenyCourseAccess?.(KEY);return;}
+  root.hidden=false;root.style.display='block';document.body.classList.add('kc-course-open');
+  ['kcTopicCatalog','k1TopicCatalog','k2TopicCatalog','y4TopicCatalog','t34TopicCatalog','kiboKorean1FinalExamIntro'].forEach(x=>{if($(x))$(x).hidden=true;});
+  landing.hidden=true;catalog.hidden=false;root.classList.add('kc-catalog-only');render();sync(false);root.scrollTop=0;window.scrollTo(0,0);
+ }
+ $('tsBackBook').addEventListener('click',()=>{root.classList.remove('kc-catalog-only');catalog.hidden=true;landing.hidden=false;root.scrollTop=0;});
+ $('tsCloseLesson').addEventListener('click',close);$('tsReturnCatalog').addEventListener('click',close);
+ $('tsNextTopic').addEventListener('click',()=>{const n=current.n;close();open(n+1);});
+ /* window: boshqa kurslarning document darajasidagi ishlovchilaridan oldin */
+ window.addEventListener('click',e=>{const b=e.target.closest?.('#tsOpenBook,[data-nav],#kcExitCourse');if(!b)return;if(b.id==='tsOpenBook'){e.preventDefault();e.stopPropagation();openCatalog();return;}close();catalog.hidden=true;},true);
+ window.addEventListener('online',()=>sync(true));
+ try{firebase.auth().onAuthStateChanged(()=>{restored='';wrongWords=[];window.kiboCourseProgressReady[KEY]=false;close();render();});}catch(e){}
+ window.kiboTopikSoz={open:openCatalog,openTopic:open};
+ render();
+})();
+</script>
+<!-- KIBO TOPIK SOZLARI: oxiri -->
 <!-- KIBO TOPIK 3-4: boshi -->
 <style id="kibo-topik34-style">
 #t34Player{position:fixed;inset:0;z-index:2100;background:#eef3fa;color:#17243b}

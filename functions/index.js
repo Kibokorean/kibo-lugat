@@ -585,7 +585,8 @@ const COURSE_PROGRESS_CONFIG = {
   kiboKorean2: { label: "KIBO Korean 2", topicCount: 18 },
   yonsei3: { label: "Yonsei 3", topicCount: 30 },
   yonsei4: { label: "Yonsei 4", topicCount: 30 },
-  topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true }
+  topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true },
+  topikSoz: { label: "TOPIK 읽기 so‘zlari", topicCount: 3 }
 };
 // Test natijalari: { "1": { first, best, last, tries, done } }, foizlarda.
 function cleanScores(value, topicCount) {

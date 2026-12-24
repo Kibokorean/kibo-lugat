@@ -116,6 +116,7 @@ service cloud.firestore {
           'yonsei3',
           'yonsei4',
           'topik34',
+          'topikSoz',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
@@ -126,6 +127,8 @@ service cloud.firestore {
           || request.resource.data.yonsei4 is bool)
         && (!('topik34' in request.resource.data)
           || request.resource.data.topik34 is bool)
+        && (!('topikSoz' in request.resource.data)
+          || request.resource.data.topikSoz is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)
@@ -143,6 +146,7 @@ service cloud.firestore {
           'yonsei3',
           'yonsei4',
           'topik34',
+          'topikSoz',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
@@ -155,6 +159,7 @@ service cloud.firestore {
           'yonsei3',
           'yonsei4',
           'topik34',
+          'topikSoz',
           'kiboKorean1',
           'kiboKorean2',
           'kiboKorean1FinalExam'
@@ -165,6 +170,8 @@ service cloud.firestore {
           || request.resource.data.yonsei4 is bool)
         && (!('topik34' in request.resource.data)
           || request.resource.data.topik34 is bool)
+        && (!('topikSoz' in request.resource.data)
+          || request.resource.data.topikSoz is bool)
         && (!('kiboKorean1' in request.resource.data)
           || request.resource.data.kiboKorean1 is bool)
         && (!('kiboKorean2' in request.resource.data)

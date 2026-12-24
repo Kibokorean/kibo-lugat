@@ -3,7 +3,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldPath, FieldValue } = require("firebase-admin/firestore");
 
 // true qilinsa, mavzu faqat "Eshitib yozish mashqi" oxirigacha qilingandan keyin tugaydi.
-const DICTATION_PRACTICE_REQUIRED = true
+const DICTATION_PRACTICE_REQUIRED = false;
 
 const TOPIC_COUNT = 30;
 const MAX_PARTS = 300;
