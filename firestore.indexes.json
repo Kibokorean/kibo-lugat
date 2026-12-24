@@ -65,5 +65,11 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "users",
+      "fieldPath": "progress",
+      "indexes": []
+    }
+  ]
 }

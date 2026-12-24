@@ -544,6 +544,7 @@ exports.reviewYonsei3Submission = onCall(async (request) => {
 });
 
 
+const { readReviewEntries } = require("./review-store");
 // Teacher-only paginated student statistics. Admin SDK reads bypass client rules;
 // the callable still enforces the active teacher profile and returns only summary fields.
 exports.getTeacherStudentStats = onCall(async (request) => {
@@ -561,18 +562,16 @@ exports.getTeacherStudentStats = onCall(async (request) => {
   }
   const [snap, countSnap] = await Promise.all([query.get(), db.collection("users").count().get()]);
   const now = Date.now();
-  const items = snap.docs.map((doc) => {
+  const items = await Promise.all(snap.docs.map(async (doc) => {
     const d = doc.data() || {};
-    const p = d.progress && typeof d.progress === "object" ? d.progress : {};
-    const review = p.kibo_spaced_review_v1 && typeof p.kibo_spaced_review_v1 === "object" ? p.kibo_spaced_review_v1 : {};
-    const entries = Object.values(review).filter((x) => x && typeof x === "object");
+    const entries = await readReviewEntries(doc).catch((e) => { console.error("Takrorlash yozuvi o'qilmadi", doc.id, e); return []; });
     const learnedWords = entries.length;
     const dueWords = entries.filter((x) => Number(x.due || 0) > 0 && Number(x.due) <= now).length;
     const stamp = (v) => v && typeof v.toMillis === "function" ? v.toMillis() : (typeof v === "number" ? v : null);
     return { uid: doc.id, email: String(d.accountEmail || "").slice(0, 254),
       displayName: String(d.accountDisplayName || "").slice(0, 100), learnedWords, dueWords,
       lastActiveAt: stamp(d.updatedAt), registeredAt: stamp(d.registeredAt) };
-  });
+  }));
   return { items, totalCount: Number(countSnap.data().count || 0),
     nextCursor: snap.size === pageSize ? snap.docs[snap.docs.length - 1].id : null };
 });
@@ -586,7 +585,7 @@ const COURSE_PROGRESS_CONFIG = {
   yonsei3: { label: "Yonsei 3", topicCount: 30 },
   yonsei4: { label: "Yonsei 4", topicCount: 30 },
   topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true },
-  topikSoz: { label: "TOPIK 읽기 so‘zlari", topicCount: 3 }
+  topikSoz: { label: "TOPIK II so‘zlari", topicCount: 155 }
 };
 // Test natijalari: { "1": { first, best, last, tries, done } }, foizlarda.
 function cleanScores(value, topicCount) {

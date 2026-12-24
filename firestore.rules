@@ -76,6 +76,17 @@ service cloud.firestore {
       allow delete: if signedIn()
         && request.auth.uid == userId;
 
+      // Takrorlash so'zlarining davomi (users hujjatiga sig'maganda)
+      match /reviewParts/{part} {
+        allow read, delete: if signedIn()
+          && request.auth.uid == userId;
+        allow create, update: if signedIn()
+          && request.auth.uid == userId
+          && part.matches('^[1-9][0-9]?$')
+          && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+          && request.resource.data.data is string;
+      }
+
       // Personal flashcard sets
       match /flashcardSets/{setId} {
         allow read, create, update, delete: if signedIn()
