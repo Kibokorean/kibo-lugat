@@ -2065,43 +2065,64 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog) .kc-topic:disabl
   <p class="kibo-cloud-note">Mahalliy progress o‘chirilmaydi. Birinchi sinxronlashda brauzer va bulutdagi ma’lumotlar ehtiyotkorlik bilan birlashtiriladi. Hisobing Firebase orqali boshqariladi. Bulutda faqat lug‘at progressi saqlanadi.</p>
 </div>
 </section>
-<section aria-label="O‘qituvchi kabineti" id="kiboTeacherView" style="display:none;text-align:left;padding:22px 8px">
-<div class="kibo-stats-heading"><div class="picker-brand">KIBO KOREAN · TEACHER</div><h1>O‘qituvchi kabineti</h1><p>Guruhlarni boshqarish va o‘quvchilarning o‘rganish jarayonini tashkil qilish.</p></div>
+<section aria-label="O‘qituvchi kabineti" id="kiboTeacherView" style="display:none;text-align:left">
+<header class="kt-head"><h1>O‘qituvchi kabineti</h1><p class="kt-count" id="kiboRegisteredUsersCard"><b id="kiboRegisteredUsersCount">—</b> <span id="kiboRegisteredUsersStatus">Hisoblar soni yuklanmoqda…</span><button type="button" id="kiboRefreshRegisteredUsers" aria-label="Hisoblar sonini yangilash" title="Yangilash">↻</button></p></header>
 <div class="kibo-teacher-notice" id="kiboTeacherAuthNotice">O‘qituvchi kabinetini ochish uchun Firebase hisobingizga kiring.</div>
 <div id="kiboTeacherWorkspace" hidden>
-<div class="kibo-teacher-card" id="kiboCourseAccessManager">
-  <h2>Kurslarga kirish ruxsati</h2>
-  <p class="kibo-teacher-muted">O‘quvchining saytda ro‘yxatdan o‘tgan emailini kiriting va faqat ochmoqchi yoki yopmoqchi bo‘lgan kurs ruxsatlarini belgilang. Boshqa ruxsatlar o‘zgarmaydi.</p>
-  <label for="kiboCourseStudentEmail">O‘quvchining emaili</label>
-  <input id="kiboCourseStudentEmail" type="email" placeholder="student@gmail.com" autocomplete="email">
-  <div class="kibo-course-permission-options" style="display:grid;gap:10px;margin:14px 0">
-    <label><input type="checkbox" id="kiboGrantYonsei3" value="yonsei3"> Yonsei 3</label>
-    <label><input type="checkbox" id="kiboGrantYonsei4" value="yonsei4"> Yonsei 4</label>
-    <label><input type="checkbox" id="kiboGrantKibo1" value="kiboKorean1"> KIBO Korean 1</label>
-    <label><input type="checkbox" id="kiboGrantKibo2" value="kiboKorean2"> KIBO Korean 2</label>
-    <label><input type="checkbox" id="kiboGrantKibo1FinalExam" value="kiboKorean1FinalExam"> KIBO Korean 1 — Yakuniy imtihon</label>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button type="button" id="kiboCourseGrantSelected">Tanlangan kurslarga ruxsat berish</button>
-    <button type="button" class="secondary" id="kiboCourseRevokeSelected">Tanlangan kurslardan ruxsatni olish</button>
-  </div>
-  <p id="kiboCourseAccessStatus" class="kibo-teacher-muted" role="status" aria-live="polite"></p>
+<div class="kt-tabs" role="tablist" aria-label="Kabinet bo‘limlari">
+  <button type="button" role="tab" id="ktTabStudents" aria-controls="ktStudents" aria-selected="true">O‘quvchilar</button>
+  <button type="button" role="tab" id="ktTabDictation" aria-controls="ktDictation" aria-selected="false" tabindex="-1">Diktant</button>
+  <button type="button" role="tab" id="ktTabExam" aria-controls="ktExam" aria-selected="false" tabindex="-1">Imtihon</button>
+  <button type="button" role="tab" id="ktTabAccess" aria-controls="ktAccess" aria-selected="false" tabindex="-1">Ruxsatlar</button>
 </div>
-<div class="kibo-teacher-card" id="kiboCourseProgressManager">
-  <h2>Ruxsat berilgan o‘quvchilar · O‘qish nazorati</h2>
-  <p class="kibo-teacher-muted">Faqat siz ruxsat bergan kurs o‘quvchilari. O‘quvchini tanlab, mavzulari va takrorlashi kerak bo‘lgan so‘zlarini ko‘ring.</p>
-  <div class="kibo-course-progress-controls">
-    <label for="kiboProgressCourseSelect">Kurs</label>
-    <select id="kiboProgressCourseSelect"><option value="kiboKorean1">KIBO Korean 1</option><option value="kiboKorean2">KIBO Korean 2</option><option value="yonsei3">Yonsei 3</option><option value="yonsei4">Yonsei 4</option></select>
-    <button type="button" id="kiboProgressRefresh">Yangilash ↻</button>
+
+<div role="tabpanel" id="ktStudents" aria-labelledby="ktTabStudents">
+ <div id="kiboCourseProgressManager">
+  <div class="kt-bar"><label class="kt-sr" for="kiboProgressCourseSelect">Kurs</label>
+    <select id="kiboProgressCourseSelect" data-kt-chips><option value="kiboKorean1">KIBO Korean 1</option><option value="kiboKorean2">KIBO Korean 2</option><option value="yonsei3">Yonsei 3</option><option value="yonsei4">Yonsei 4</option></select>
+    <button type="button" class="kt-ghost" id="kiboProgressRefresh">Yangilash ↻</button></div>
+  <dl class="kt-stats" id="ktStats" hidden></dl>
+  <div class="kt-find" id="ktFind" hidden>
+    <input type="search" id="ktSearch" placeholder="Ism yoki email bo‘yicha qidirish" aria-label="O‘quvchini qidirish" autocomplete="off">
+    <select id="ktSort" aria-label="Tartiblash"><option value="name">Ism bo‘yicha</option><option value="most">Ko‘p o‘tganlar oldin</option><option value="least">Kam o‘tganlar oldin</option><option value="idle">Uzoq kirmaganlar oldin</option></select>
   </div>
   <p id="kiboCourseProgressStatus" class="kibo-teacher-muted" role="status">O‘quvchilar yuklanmagan.</p>
-  <div id="kiboCourseProgressStudents" class="kibo-course-progress-students"></div>
-  <div id="kiboCourseProgressDetail" class="kibo-course-progress-detail" hidden></div>
+  <div id="kiboCourseProgressStudents" class="kt-list"></div>
+  <div id="kiboCourseProgressDetail" class="kt-detail" hidden></div>
+ </div>
 </div>
-<div class="kibo-teacher-card" id="kiboRegisteredUsersCard"><h2>Saytda ro‘yxatdan o‘tganlar</h2><div id="kiboRegisteredUsersCount" style="font-size:48px;font-weight:850;line-height:1.2">—</div><p class="kibo-teacher-muted" id="kiboRegisteredUsersStatus">Hisoblar soni yuklanmoqda…</p><button type="button" id="kiboRefreshRegisteredUsers">Qayta tekshirish</button></div>
-<div class="kibo-teacher-card" id="yonsei3ReviewCard"><details><summary style="cursor:pointer;font-weight:700">Yonsei 3 · Eski diktant rasmlari</summary><p class="kibo-teacher-muted">Endi rasm yuborilmaydi. Bu yerda oldin yuborilgan rasmlar saqlanadi, ularning mavzulari tugagan hisoblanadi.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" data-y3-filter="submitted">Tekshirilmagan</button><button type="button" data-y3-filter="approved">Tasdiqlangan</button><button type="button" data-y3-filter="rejected">Rad etilgan</button></div><p id="y3TeacherQueueStatus" class="kibo-teacher-muted" role="status">Ko‘rish uchun yuqoridagi tugmalardan birini bosing.</p><div id="y3TeacherQueue"></div></details></div>
-<div class="kibo-teacher-card" id="yonsei4ReviewCard"><details><summary style="cursor:pointer;font-weight:700">Yonsei 4 · Eski diktant rasmlari</summary><p class="kibo-teacher-muted">Endi rasm yuborilmaydi. Bu yerda oldin yuborilgan rasmlar saqlanadi, ularning mavzulari tugagan hisoblanadi.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" data-y4-filter="submitted">Tekshirilmagan</button><button type="button" data-y4-filter="approved">Tasdiqlangan</button><button type="button" data-y4-filter="rejected">Rad etilgan</button></div><p id="y4TeacherQueueStatus" class="kibo-teacher-muted" role="status">Ko‘rish uchun yuqoridagi tugmalardan birini bosing.</p><div id="y4TeacherQueue"></div></details></div>
+
+<div role="tabpanel" id="ktDictation" aria-labelledby="ktTabDictation" hidden>
+ <div class="kibo-teacher-card kt-archive" id="yonsei3ReviewCard"><details><summary>Yonsei 3 · Eski diktant rasmlari</summary><p class="kibo-teacher-muted">Endi rasm yuborilmaydi. Bu yerda oldin yuborilgan rasmlar saqlanadi, ularning mavzulari tugagan hisoblanadi.</p><div class="kt-filter"><button type="button" data-y3-filter="submitted">Tekshirilmagan</button><button type="button" data-y3-filter="approved">Tasdiqlangan</button><button type="button" data-y3-filter="rejected">Rad etilgan</button></div><p id="y3TeacherQueueStatus" class="kibo-teacher-muted" role="status">Ko‘rish uchun yuqoridagi tugmalardan birini bosing.</p><div id="y3TeacherQueue"></div></details></div>
+ <div class="kibo-teacher-card kt-archive" id="yonsei4ReviewCard"><details><summary>Yonsei 4 · Eski diktant rasmlari</summary><p class="kibo-teacher-muted">Endi rasm yuborilmaydi. Bu yerda oldin yuborilgan rasmlar saqlanadi, ularning mavzulari tugagan hisoblanadi.</p><div class="kt-filter"><button type="button" data-y4-filter="submitted">Tekshirilmagan</button><button type="button" data-y4-filter="approved">Tasdiqlangan</button><button type="button" data-y4-filter="rejected">Rad etilgan</button></div><p id="y4TeacherQueueStatus" class="kibo-teacher-muted" role="status">Ko‘rish uchun yuqoridagi tugmalardan birini bosing.</p><div id="y4TeacherQueue"></div></details></div>
+</div>
+
+<div role="tabpanel" id="ktExam" aria-labelledby="ktTabExam" hidden>
+  <div class="kt-title"><div><h2>KIBO Korean 1 — Yakuniy imtihon</h2><p class="kibo-teacher-muted">O‘tish bali 70. Faqat imtihonga ruxsati bor o‘quvchilar ko‘rinadi.</p></div><button type="button" class="kt-ghost" id="ktExamRefresh">Yangilash ↻</button></div>
+  <p id="ktExamStatus" class="kibo-teacher-muted" role="status"></p>
+  <div id="ktExamList" class="kt-list"></div>
+</div>
+
+<div role="tabpanel" id="ktAccess" aria-labelledby="ktTabAccess" hidden>
+ <div id="kiboCourseAccessManager">
+  <h2>Kurslarga kirish ruxsati</h2>
+  <p class="kibo-teacher-muted">O‘quvchining saytda ro‘yxatdan o‘tgan emailini kiriting va faqat ochmoqchi yoki yopmoqchi bo‘lgan kurslarni belgilang. Boshqa ruxsatlar o‘zgarmaydi.</p>
+  <label class="kt-label" for="kiboCourseStudentEmail">O‘quvchining emaili</label>
+  <input id="kiboCourseStudentEmail" type="email" placeholder="student@gmail.com" autocomplete="email">
+  <fieldset class="kt-courses"><legend class="kt-label">Kurslar</legend>
+    <label><input type="checkbox" id="kiboGrantKibo1" value="kiboKorean1"> KIBO Korean 1</label>
+    <label><input type="checkbox" id="kiboGrantKibo2" value="kiboKorean2"> KIBO Korean 2</label>
+    <label><input type="checkbox" id="kiboGrantYonsei3" value="yonsei3"> Yonsei 3</label>
+    <label><input type="checkbox" id="kiboGrantYonsei4" value="yonsei4"> Yonsei 4</label>
+    <label><input type="checkbox" id="kiboGrantKibo1FinalExam" value="kiboKorean1FinalExam"> KIBO Korean 1 — Yakuniy imtihon</label>
+  </fieldset>
+  <div class="kt-actions">
+    <button type="button" class="kt-main" id="kiboCourseGrantSelected">Ruxsat berish</button>
+    <button type="button" class="kt-danger" id="kiboCourseRevokeSelected">Ruxsatni olib tashlash</button>
+  </div>
+  <p id="kiboCourseAccessStatus" class="kibo-teacher-muted" role="status" aria-live="polite"></p>
+ </div>
+</div>
 </div></section>
 <section aria-label="Yodlangan so‘zlar" class="kibo-home-summary" id="kiboHomeSummary">
 <div class="picker-brand">KIBO KOREAN</div>
@@ -5288,9 +5309,7 @@ function setTeacherNavVisible(visible){teacherNavButtons.forEach(button=>{button
 setTeacherNavVisible(false);
 let teacherDb=null,teacherAllowed=false;
 function msg(text,error=false){if(notice){notice.textContent=text;notice.style.color=error?'#dc3545':'var(--text)';}}
-async function loadRegisteredCount(){const count=$('kiboRegisteredUsersCount'),statusEl=$('kiboRegisteredUsersStatus');if(!teacherAllowed||!teacherDb)return;/* Avoid unbounded users.get(): it reads every user document and can exhaust Spark quota. Restore this metric later with a server-maintained aggregate counter. */if(count)count.textContent='—';if(statusEl)statusEl.textContent='Hisoblar soni vaqtincha o‘chirildi — kvotani tejash uchun barcha foydalanuvchi hujjatlari o‘qilmaydi.'}
-async function initTeacher(){if(!window.firebase||!firebase.auth||!firebase.firestore)return;try{const app=firebase.apps&&firebase.apps[0];if(!app)return;teacherDb=firebase.firestore();firebase.auth().onAuthStateChanged(async user=>{teacherAllowed=false;setTeacherNavVisible(false);if(workspace)workspace.hidden=true;if(!user){msg('O‘qituvchi kabinetidan foydalanish uchun avval Firebase hisobingizga kiring.');return;}msg('O‘qituvchi ruxsati tekshirilmoqda…');try{const profile=await teacherDb.collection('teacherProfiles').doc(user.uid).get();teacherAllowed=profile.exists&&profile.data().active===true;if(!teacherAllowed){msg('Bu hisob hali o‘qituvchi sifatida tasdiqlanmagan. Administrator Firebase’da teacherProfiles/'+user.uid+' hujjatiga active: true qiymatini qo‘shishi kerak.',true);return;}setTeacherNavVisible(true);if(workspace)workspace.hidden=false;msg('O‘qituvchi sifatida tasdiqlandi.');await loadRegisteredCount();}catch(e){setTeacherNavVisible(false);console.error(e);msg('O‘qituvchi ruxsatini tekshirib bo‘lmadi. Firestore Rules va internetni tekshiring.',true);}});}catch(e){console.warn(e)}}
-const refresh=$('kiboRefreshRegisteredUsers');if(refresh)refresh.addEventListener('click',loadRegisteredCount);
+async function initTeacher(){if(!window.firebase||!firebase.auth||!firebase.firestore)return;try{const app=firebase.apps&&firebase.apps[0];if(!app)return;teacherDb=firebase.firestore();firebase.auth().onAuthStateChanged(async user=>{teacherAllowed=false;setTeacherNavVisible(false);if(workspace)workspace.hidden=true;if(!user){msg('O‘qituvchi kabinetidan foydalanish uchun avval Firebase hisobingizga kiring.');return;}msg('O‘qituvchi ruxsati tekshirilmoqda…');try{const profile=await teacherDb.collection('teacherProfiles').doc(user.uid).get();teacherAllowed=profile.exists&&profile.data().active===true;if(!teacherAllowed){msg('Bu hisob hali o‘qituvchi sifatida tasdiqlanmagan. Administrator Firebase’da teacherProfiles/'+user.uid+' hujjatiga active: true qiymatini qo‘shishi kerak.',true);return;}setTeacherNavVisible(true);if(workspace)workspace.hidden=false;msg('O‘qituvchi sifatida tasdiqlandi.');}catch(e){setTeacherNavVisible(false);console.error(e);msg('O‘qituvchi ruxsatini tekshirib bo‘lmadi. Firestore Rules va internetni tekshiring.',true);}});}catch(e){console.warn(e)}}
 initTeacher();
 })();
 </script>
@@ -7250,12 +7269,12 @@ renderProgress();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const callable=name=>firebase.app().functions('us-east1').httpsCallable(name);
  function setStatus(message,error){const el=$('y3TeacherQueueStatus');if(el){el.textContent=message;el.style.color=error?'#dc2626':'';}}
- async function loadQueue(){if(!window.firebase||!firebase.auth||!firebase.auth().currentUser){setStatus('O‘qituvchi akkauntiga kiring.',true);return;}const host=$('y3TeacherQueue');host.innerHTML='';setStatus('Topshiriqlar yuklanmoqda…');try{const res=await callable('listYonsei3Submissions')({status:activeFilter});const items=res.data?.items||[];if(!items.length){setStatus('Bu bo‘limda hozircha topshiriq yo‘q.');return;}setStatus(items.length+' ta topshiriq ko‘rsatilyapti (eng so‘nggi 50 ta).');for(const item of items){const card=document.createElement('article');card.className='kibo-teacher-class';card.style.margin='12px 0';const when=item.submittedAt?new Date(item.submittedAt).toLocaleString('uz-UZ'):'—';card.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(item.topicNumber)+'-mavzu · '+esc(item.topicTitle)+'</strong><span class="kibo-teacher-muted">'+esc(item.status)+'</span></div><p class="kibo-teacher-muted">O‘quvchi UID: '+esc(item.uid)+'<br>Yuborilgan: '+esc(when)+'<br>Rasmlar soni: '+esc(item.imageCount||1)+'<br>Umumiy hajmi: '+esc((item.size/1024/1024).toFixed(2))+' MB</p><div class="y3-review-image" style="margin:10px 0"></div>'+('<p class="kibo-teacher-muted">Izoh: '+esc(item.teacherComment||'Izoh qoldirilmagan')+'</p>');host.appendChild(card);try{let imagePageToken=null,imageIndex=0;do{const signed=await callable('getYonsei3DictationImage')({submissionId:item.id,submissionVersion:Number(item.submissionVersion||1),pageToken:imagePageToken||undefined});const imageList=Array.isArray(signed.data.images)&&signed.data.images.length?signed.data.images:(signed.data.url?[{url:signed.data.url}]:[]);for(const entry of imageList){const img=document.createElement('img');img.src=entry.url;img.alt='O‘quvchi yuborgan diktant rasmi '+(++imageIndex);img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:560px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:10px 0';card.querySelector('.y3-review-image').appendChild(img);}imagePageToken=signed.data.nextPageToken||null;}while(imagePageToken);}catch(e){card.querySelector('.y3-review-image').textContent='Rasmni ko‘rsatib bo‘lmadi. O‘qituvchi ruxsati yoki rasm mavjudligini tekshiring.';}
+ async function loadQueue(){if(!window.firebase||!firebase.auth||!firebase.auth().currentUser){setStatus('O‘qituvchi akkauntiga kiring.',true);return;}const host=$('y3TeacherQueue');host.innerHTML='';setStatus('Topshiriqlar yuklanmoqda…');try{const res=await callable('listYonsei3Submissions')({status:activeFilter});const items=res.data?.items||[];if(!items.length){setStatus('Bu bo‘limda hozircha topshiriq yo‘q.');return;}setStatus(items.length+' ta topshiriq ko‘rsatilyapti (eng so‘nggi 50 ta).');for(const item of items){const card=document.createElement('article');card.className='kibo-teacher-class';card.style.margin='12px 0';const when=item.submittedAt?new Date(item.submittedAt).toLocaleString('uz-UZ'):'—';card.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(item.topicNumber)+'-mavzu · '+esc(item.topicTitle)+'</strong><span class="kibo-teacher-muted">'+esc(({submitted:'Tekshirilmagan',approved:'Tasdiqlangan',rejected:'Rad etilgan'})[item.status]||item.status)+'</span></div><p class="kibo-teacher-muted">O‘quvchi UID: '+esc(item.uid)+'<br>Yuborilgan: '+esc(when)+'<br>Rasmlar soni: '+esc(item.imageCount||1)+'<br>Umumiy hajmi: '+esc((item.size/1024/1024).toFixed(2))+' MB</p><div class="y3-review-image" style="margin:10px 0"></div>'+('<p class="kibo-teacher-muted">Izoh: '+esc(item.teacherComment||'Izoh qoldirilmagan')+'</p>');host.appendChild(card);try{let imagePageToken=null,imageIndex=0;do{const signed=await callable('getYonsei3DictationImage')({submissionId:item.id,submissionVersion:Number(item.submissionVersion||1),pageToken:imagePageToken||undefined});const imageList=Array.isArray(signed.data.images)&&signed.data.images.length?signed.data.images:(signed.data.url?[{url:signed.data.url}]:[]);for(const entry of imageList){const img=document.createElement('img');img.src=entry.url;img.alt='O‘quvchi yuborgan diktant rasmi '+(++imageIndex);img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:560px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:10px 0';card.querySelector('.y3-review-image').appendChild(img);}imagePageToken=signed.data.nextPageToken||null;}while(imagePageToken);}catch(e){card.querySelector('.y3-review-image').textContent='Rasmni ko‘rsatib bo‘lmadi. O‘qituvchi ruxsati yoki rasm mavjudligini tekshiring.';}
  if(Array.isArray(item.attempts)&&item.attempts.length){
  const details=document.createElement('details');details.style.cssText='margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px';
  const summary=document.createElement('summary');summary.textContent='Oldingi urinishlar ('+item.attempts.length+')';summary.style.cursor='pointer';summary.style.fontWeight='700';details.appendChild(summary);
  const history=document.createElement('div');history.style.marginTop='10px';details.appendChild(history);let loaded=false;
- details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;for(const attempt of item.attempts){const row=document.createElement('div');row.style.cssText='padding:10px 0;border-top:1px solid var(--line)';const date=attempt.submittedAt?new Date(attempt.submittedAt).toLocaleString('uz-UZ'):'Sana mavjud emas';const heading=document.createElement('strong');heading.textContent='Urinish #'+(attempt.submissionVersion||'—')+' · '+attempt.status+' · '+date;row.appendChild(heading);if(attempt.teacherComment){const comment=document.createElement('p');comment.className='kibo-teacher-muted';comment.textContent='Izoh: '+attempt.teacherComment;row.appendChild(comment);}if(attempt.submissionVersion){const imageHost=document.createElement('div');imageHost.style.marginTop='8px';imageHost.textContent='Oldingi rasm yuklanmoqda…';row.appendChild(imageHost);try{imageHost.textContent='';let oldPageToken=null,oldImageIndex=0;do{const signedOld=await callable('getYonsei3DictationImage')({submissionId:item.id,submissionVersion:Number(attempt.submissionVersion||0),pageToken:oldPageToken||undefined});const oldImages=Array.isArray(signedOld.data.images)&&signedOld.data.images.length?signedOld.data.images:(signedOld.data.url?[{url:signedOld.data.url}]:[]);oldImages.forEach(entry=>{const oldImg=document.createElement('img');oldImg.src=entry.url;oldImg.alt='Oldingi diktant urinish #'+(attempt.submissionVersion||'')+' · rasm '+(++oldImageIndex);oldImg.loading='lazy';oldImg.style.cssText='display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:8px';imageHost.appendChild(oldImg);});oldPageToken=signedOld.data.nextPageToken||null;}while(oldPageToken);}catch(err){imageHost.textContent='Oldingi rasm mavjud emas yoki ko‘rishga ruxsat yo‘q.';}}history.appendChild(row);}}, {once:false});
+ details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;for(const attempt of item.attempts){const row=document.createElement('div');row.style.cssText='padding:10px 0;border-top:1px solid var(--line)';const date=attempt.submittedAt?new Date(attempt.submittedAt).toLocaleString('uz-UZ'):'Sana mavjud emas';const heading=document.createElement('strong');heading.textContent='Urinish #'+(attempt.submissionVersion||'—')+' · '+(({submitted:'Tekshirilmagan',approved:'Tasdiqlangan',rejected:'Rad etilgan'})[attempt.status]||attempt.status)+' · '+date;row.appendChild(heading);if(attempt.teacherComment){const comment=document.createElement('p');comment.className='kibo-teacher-muted';comment.textContent='Izoh: '+attempt.teacherComment;row.appendChild(comment);}if(attempt.submissionVersion){const imageHost=document.createElement('div');imageHost.style.marginTop='8px';imageHost.textContent='Oldingi rasm yuklanmoqda…';row.appendChild(imageHost);try{imageHost.textContent='';let oldPageToken=null,oldImageIndex=0;do{const signedOld=await callable('getYonsei3DictationImage')({submissionId:item.id,submissionVersion:Number(attempt.submissionVersion||0),pageToken:oldPageToken||undefined});const oldImages=Array.isArray(signedOld.data.images)&&signedOld.data.images.length?signedOld.data.images:(signedOld.data.url?[{url:signedOld.data.url}]:[]);oldImages.forEach(entry=>{const oldImg=document.createElement('img');oldImg.src=entry.url;oldImg.alt='Oldingi diktant urinish #'+(attempt.submissionVersion||'')+' · rasm '+(++oldImageIndex);oldImg.loading='lazy';oldImg.style.cssText='display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:8px';imageHost.appendChild(oldImg);});oldPageToken=signedOld.data.nextPageToken||null;}while(oldPageToken);}catch(err){imageHost.textContent='Oldingi rasm mavjud emas yoki ko‘rishga ruxsat yo‘q.';}}history.appendChild(row);}}, {once:false});
  card.appendChild(details);
  }
 }
@@ -7271,12 +7290,12 @@ renderProgress();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const callable=name=>firebase.app().functions('us-east1').httpsCallable(name);
  function setStatus(message,error){const el=$('y4TeacherQueueStatus');if(el){el.textContent=message;el.style.color=error?'#dc2626':'';}}
- async function loadQueue(){if(!window.firebase||!firebase.auth||!firebase.auth().currentUser){setStatus('O‘qituvchi akkauntiga kiring.',true);return;}const host=$('y4TeacherQueue');host.innerHTML='';setStatus('Topshiriqlar yuklanmoqda…');try{const res=await callable('listYonsei4Submissions')({status:activeFilter});const items=res.data?.items||[];if(!items.length){setStatus('Bu bo‘limda hozircha topshiriq yo‘q.');return;}setStatus(items.length+' ta topshiriq ko‘rsatilyapti (eng so‘nggi 50 ta).');for(const item of items){const card=document.createElement('article');card.className='kibo-teacher-class';card.style.margin='12px 0';const when=item.submittedAt?new Date(item.submittedAt).toLocaleString('uz-UZ'):'—';card.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(item.topicNumber)+'-mavzu · '+esc(item.topicTitle)+'</strong><span class="kibo-teacher-muted">'+esc(item.status)+'</span></div><p class="kibo-teacher-muted">O‘quvchi UID: '+esc(item.uid)+'<br>Yuborilgan: '+esc(when)+'<br>Rasmlar soni: '+esc(item.imageCount||1)+'<br>Umumiy hajmi: '+esc((item.size/1024/1024).toFixed(2))+' MB</p><div class="y4-review-image" style="margin:10px 0"></div>'+('<p class="kibo-teacher-muted">Izoh: '+esc(item.teacherComment||'Izoh qoldirilmagan')+'</p>');host.appendChild(card);try{let imagePageToken=null,imageIndex=0;do{const signed=await callable('getYonsei4DictationImage')({submissionId:item.id,submissionVersion:Number(item.submissionVersion||1),pageToken:imagePageToken||undefined});const imageList=Array.isArray(signed.data.images)&&signed.data.images.length?signed.data.images:(signed.data.url?[{url:signed.data.url}]:[]);for(const entry of imageList){const img=document.createElement('img');img.src=entry.url;img.alt='O‘quvchi yuborgan diktant rasmi '+(++imageIndex);img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:560px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:10px 0';card.querySelector('.y4-review-image').appendChild(img);}imagePageToken=signed.data.nextPageToken||null;}while(imagePageToken);}catch(e){card.querySelector('.y4-review-image').textContent='Rasmni ko‘rsatib bo‘lmadi. O‘qituvchi ruxsati yoki rasm mavjudligini tekshiring.';}
+ async function loadQueue(){if(!window.firebase||!firebase.auth||!firebase.auth().currentUser){setStatus('O‘qituvchi akkauntiga kiring.',true);return;}const host=$('y4TeacherQueue');host.innerHTML='';setStatus('Topshiriqlar yuklanmoqda…');try{const res=await callable('listYonsei4Submissions')({status:activeFilter});const items=res.data?.items||[];if(!items.length){setStatus('Bu bo‘limda hozircha topshiriq yo‘q.');return;}setStatus(items.length+' ta topshiriq ko‘rsatilyapti (eng so‘nggi 50 ta).');for(const item of items){const card=document.createElement('article');card.className='kibo-teacher-class';card.style.margin='12px 0';const when=item.submittedAt?new Date(item.submittedAt).toLocaleString('uz-UZ'):'—';card.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(item.topicNumber)+'-mavzu · '+esc(item.topicTitle)+'</strong><span class="kibo-teacher-muted">'+esc(({submitted:'Tekshirilmagan',approved:'Tasdiqlangan',rejected:'Rad etilgan'})[item.status]||item.status)+'</span></div><p class="kibo-teacher-muted">O‘quvchi UID: '+esc(item.uid)+'<br>Yuborilgan: '+esc(when)+'<br>Rasmlar soni: '+esc(item.imageCount||1)+'<br>Umumiy hajmi: '+esc((item.size/1024/1024).toFixed(2))+' MB</p><div class="y4-review-image" style="margin:10px 0"></div>'+('<p class="kibo-teacher-muted">Izoh: '+esc(item.teacherComment||'Izoh qoldirilmagan')+'</p>');host.appendChild(card);try{let imagePageToken=null,imageIndex=0;do{const signed=await callable('getYonsei4DictationImage')({submissionId:item.id,submissionVersion:Number(item.submissionVersion||1),pageToken:imagePageToken||undefined});const imageList=Array.isArray(signed.data.images)&&signed.data.images.length?signed.data.images:(signed.data.url?[{url:signed.data.url}]:[]);for(const entry of imageList){const img=document.createElement('img');img.src=entry.url;img.alt='O‘quvchi yuborgan diktant rasmi '+(++imageIndex);img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:560px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:10px 0';card.querySelector('.y4-review-image').appendChild(img);}imagePageToken=signed.data.nextPageToken||null;}while(imagePageToken);}catch(e){card.querySelector('.y4-review-image').textContent='Rasmni ko‘rsatib bo‘lmadi. O‘qituvchi ruxsati yoki rasm mavjudligini tekshiring.';}
  if(Array.isArray(item.attempts)&&item.attempts.length){
  const details=document.createElement('details');details.style.cssText='margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px';
  const summary=document.createElement('summary');summary.textContent='Oldingi urinishlar ('+item.attempts.length+')';summary.style.cursor='pointer';summary.style.fontWeight='700';details.appendChild(summary);
  const history=document.createElement('div');history.style.marginTop='10px';details.appendChild(history);let loaded=false;
- details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;for(const attempt of item.attempts){const row=document.createElement('div');row.style.cssText='padding:10px 0;border-top:1px solid var(--line)';const date=attempt.submittedAt?new Date(attempt.submittedAt).toLocaleString('uz-UZ'):'Sana mavjud emas';const heading=document.createElement('strong');heading.textContent='Urinish #'+(attempt.submissionVersion||'—')+' · '+attempt.status+' · '+date;row.appendChild(heading);if(attempt.teacherComment){const comment=document.createElement('p');comment.className='kibo-teacher-muted';comment.textContent='Izoh: '+attempt.teacherComment;row.appendChild(comment);}if(attempt.submissionVersion){const imageHost=document.createElement('div');imageHost.style.marginTop='8px';imageHost.textContent='Oldingi rasm yuklanmoqda…';row.appendChild(imageHost);try{imageHost.textContent='';let oldPageToken=null,oldImageIndex=0;do{const signedOld=await callable('getYonsei4DictationImage')({submissionId:item.id,submissionVersion:Number(attempt.submissionVersion||0),pageToken:oldPageToken||undefined});const oldImages=Array.isArray(signedOld.data.images)&&signedOld.data.images.length?signedOld.data.images:(signedOld.data.url?[{url:signedOld.data.url}]:[]);oldImages.forEach(entry=>{const oldImg=document.createElement('img');oldImg.src=entry.url;oldImg.alt='Oldingi diktant urinish #'+(attempt.submissionVersion||'')+' · rasm '+(++oldImageIndex);oldImg.loading='lazy';oldImg.style.cssText='display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:8px';imageHost.appendChild(oldImg);});oldPageToken=signedOld.data.nextPageToken||null;}while(oldPageToken);}catch(err){imageHost.textContent='Oldingi rasm mavjud emas yoki ko‘rishga ruxsat yo‘q.';}}history.appendChild(row);}}, {once:false});
+ details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;for(const attempt of item.attempts){const row=document.createElement('div');row.style.cssText='padding:10px 0;border-top:1px solid var(--line)';const date=attempt.submittedAt?new Date(attempt.submittedAt).toLocaleString('uz-UZ'):'Sana mavjud emas';const heading=document.createElement('strong');heading.textContent='Urinish #'+(attempt.submissionVersion||'—')+' · '+(({submitted:'Tekshirilmagan',approved:'Tasdiqlangan',rejected:'Rad etilgan'})[attempt.status]||attempt.status)+' · '+date;row.appendChild(heading);if(attempt.teacherComment){const comment=document.createElement('p');comment.className='kibo-teacher-muted';comment.textContent='Izoh: '+attempt.teacherComment;row.appendChild(comment);}if(attempt.submissionVersion){const imageHost=document.createElement('div');imageHost.style.marginTop='8px';imageHost.textContent='Oldingi rasm yuklanmoqda…';row.appendChild(imageHost);try{imageHost.textContent='';let oldPageToken=null,oldImageIndex=0;do{const signedOld=await callable('getYonsei4DictationImage')({submissionId:item.id,submissionVersion:Number(attempt.submissionVersion||0),pageToken:oldPageToken||undefined});const oldImages=Array.isArray(signedOld.data.images)&&signedOld.data.images.length?signedOld.data.images:(signedOld.data.url?[{url:signedOld.data.url}]:[]);oldImages.forEach(entry=>{const oldImg=document.createElement('img');oldImg.src=entry.url;oldImg.alt='Oldingi diktant urinish #'+(attempt.submissionVersion||'')+' · rasm '+(++oldImageIndex);oldImg.loading='lazy';oldImg.style.cssText='display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:8px';imageHost.appendChild(oldImg);});oldPageToken=signedOld.data.nextPageToken||null;}while(oldPageToken);}catch(err){imageHost.textContent='Oldingi rasm mavjud emas yoki ko‘rishga ruxsat yo‘q.';}}history.appendChild(row);}}, {once:false});
  card.appendChild(details);
  }
 }
@@ -7550,19 +7569,6 @@ body:not(.night) #k2LessonModal .kc-error{
   const target=routes[button.id];if(!target)return;
   e.preventDefault();e.stopImmediatePropagation();openCatalog(target);
  },true);
-})();
-</script>
-<script id="kibo-teacher-course-progress">
-(()=>{'use strict';
- const $=id=>document.getElementById(id);let busy=false,selected=null;
- const labels={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4'};
- function status(s,bad=false){const e=$('kiboCourseProgressStatus');if(e){e.textContent=s;e.style.color=bad?'#dc3545':'var(--muted)';}}
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- function detail(item,course){const p=item.progress||{},completed=new Set((p.completedTopics||[]).map(Number)),total=Number(item.topicCount||0),active=p.activeTopic||null,repeat=Array.isArray(p.repeatWords)?p.repeatWords:[];const host=$('kiboCourseProgressDetail');host.hidden=false;host.innerHTML='<h3>'+esc(item.displayName||item.email||item.uid)+'</h3><p class="kibo-teacher-muted">'+esc(item.email||'')+' · '+esc(labels[course])+'</p><div class="kcp-summary"><div><b>'+completed.size+' / '+total+'</b><small>Tugatilgan mavzular</small></div><div><b>'+Math.max(0,total-completed.size)+'</b><small>Qolgan mavzular</small></div><div><b>'+repeat.length+'</b><small>Takrorlash kerak</small></div></div>'+(active?'<p><b>Oxirgi faol mavzu:</b> '+esc(active.number)+'-mavzu · '+esc(active.title||'')+' <span class="kibo-teacher-muted">('+esc(active.status||'jarayonda')+')</span></p>':'<p class="kibo-teacher-muted">Hozir faol mavzu qayd etilmagan.</p>')+'<h4>Mavzular holati</h4><div>'+Array.from({length:total},(_,i)=>{const n=i+1,done=completed.has(n),isActive=active&&Number(active.number)===n,topic=(p.topicCatalog||[]).find(x=>Number(x.number)===n);return '<div class="kcp-topic"><span>'+n+'. '+esc(topic?.title||'Mavzu')+'</span><strong style="color:'+(done?'#16a34a':isActive?'#d97706':'var(--muted)')+'">'+(done?'✓ Tugatilgan':isActive?'Jarayonda':'Qolgan')+'</strong></div>';}).join('')+'</div><h4 style="margin-top:18px">Takrorlashi kerak bo‘lgan so‘zlar</h4>'+(repeat.length?repeat.map(w=>'<div class="kcp-repeat"><b>'+esc(w.ko)+'</b> — '+esc(w.uz)+'<small class="kibo-teacher-muted"> · '+esc(w.topicNumber||'')+'-mavzu</small></div>').join(''):'<p class="kibo-teacher-muted">Hozircha qayd etilgan xato/takrorlash so‘zlari yo‘q.</p>')+'<p class="kibo-teacher-muted" style="margin-top:12px">Oxirgi sinxronlash: '+(item.updatedAt?new Date(item.updatedAt).toLocaleString('uz-UZ'):'Hali sinxronlanmagan')+'</p>';}
- async function load(){if(busy)return;busy=true;const course=$('kiboProgressCourseSelect').value;const host=$('kiboCourseProgressStudents');host.innerHTML='';$('kiboCourseProgressDetail').hidden=true;status('Ruxsat berilgan o‘quvchilar yuklanmoqda…');try{const user=firebase.auth().currentUser;if(!user)throw new Error('O‘qituvchi hisobiga kiring.');const fn=firebase.app().functions('us-east1').httpsCallable('getTeacherCourseProgress');const res=await fn({courseKey:course});const items=res.data?.items||[];if(!items.length){status('Bu kursga hozircha hech bir o‘quvchiga ruxsat berilmagan.');return;}status(items.length+' ta ruxsat berilgan o‘quvchi topildi.');items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='kibo-course-progress-student';const p=item.progress||{};const done=(p.completedTopics||[]).length;b.innerHTML='<span><strong>'+esc(item.displayName||item.email||item.uid)+'</strong><small>'+esc(item.email||'')+'</small></span><span><strong>'+done+' / '+Number(item.topicCount||0)+' mavzu</strong><small>'+((p.repeatWords||[]).length)+' ta takrorlash so‘zi</small></span>';b.addEventListener('click',()=>{selected=item;detail(item,course);});host.appendChild(b);});}catch(e){console.error('Teacher course progress error',e);status('Statistikani yuklab bo‘lmadi: '+(e.message||e.code||'Firebase xatosi'),true);}finally{busy=false;}}
- $('kiboProgressRefresh')?.addEventListener('click',load);$('kiboProgressCourseSelect')?.addEventListener('change',load);
- if(window.firebase&&firebase.auth&&firebase.apps&&firebase.apps.length){firebase.auth().onAuthStateChanged(user=>{if(user&&$('kiboTeacherWorkspace')&&!$('kiboTeacherWorkspace').hidden)load();});}
- $('kiboProgressRefresh')?.addEventListener('click',()=>{});
 })();
 </script>
 
@@ -8193,6 +8199,246 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
 })();
 </script>
 
+<!-- KIBO O'QITUVCHI PANELI: boshi -->
+<style id="kibo-teacher-panel-style">
+#kiboTeacherView{--kt-blue:#8cc0ff;--kt-btn:#1f6be0;--kt-good:#4fe0a3;--kt-bad:#ff8c9e;--kt-warn:#f6c667;padding:8px 0;color:var(--text)}
+body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#c22f47;--kt-warn:#94600a}
+#kiboTeacherView [hidden]{display:none!important}
+#kiboTeacherView small{letter-spacing:0}
+#kiboTeacherView h2{margin:0;font-size:20px;line-height:1.3;color:var(--text)}
+#kiboTeacherView .kibo-teacher-muted{margin:6px 0;font-size:14px;line-height:1.5}
+#kiboTeacherView button{font-family:inherit;cursor:pointer}
+#kiboTeacherView :is(button,input,select,summary):focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
+#kiboTeacherView:has(#kiboTeacherWorkspace:not([hidden])) #kiboTeacherAuthNotice{display:none}
+.kt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kt-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:18px}
+#kiboTeacherView .kt-head h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.2;color:var(--text)}
+#kiboTeacherView:has(#kiboTeacherWorkspace[hidden]) .kt-count{display:none}
+#kiboTeacherView .kt-count{margin:0;color:var(--muted);font-size:14px}.kt-count b{color:var(--text);font-size:16px}
+#kiboRefreshRegisteredUsers{min-width:36px;min-height:36px;border:0;border-radius:10px;background:none;color:var(--kt-blue);font-size:17px}
+
+/* bo'limlar */
+.kt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;margin-bottom:22px;border-radius:16px;background:var(--soft)}
+.kt-tabs button{min-height:46px;padding:8px 6px;border:0;border-radius:12px;background:none;color:var(--muted);font-size:15px;font-weight:700}
+.kt-tabs button:hover{color:var(--text)}
+.kt-tabs button[aria-selected=true]{background:var(--panel);color:var(--kt-blue);box-shadow:0 1px 4px rgba(10,30,70,.18)}
+.kt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kt-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+#kiboTeacherView .kt-chips button,#kiboTeacherView .kt-filter button{min-height:42px;margin:0;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font-size:14px;font-weight:700}
+#kiboTeacherView .kt-chips button:hover,#kiboTeacherView .kt-filter button:hover{border-color:var(--blue)}
+#kiboTeacherView .kt-chips button[aria-pressed=true],#kiboTeacherView .kt-filter button[aria-pressed=true]{background:var(--kt-btn);border-color:var(--kt-btn);color:#fff}
+#kiboTeacherView .kt-ghost,#kiboTeacherView #kdTeacherRefresh{min-height:42px;margin:0;padding:8px 14px;border:0;border-radius:12px;background:none;color:var(--kt-blue);font-size:14px;font-weight:700;white-space:nowrap}
+#kiboTeacherView .kt-ghost:hover,#kiboTeacherView #kdTeacherRefresh:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.kt-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+
+/* umumiy raqamlar */
+.kt-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
+.kt-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 16px;border-left:1px solid var(--line)}.kt-stats div:first-child{padding-left:0;border:0}
+.kt-stats dt{color:var(--muted);font-size:13px;line-height:1.35}.kt-stats dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kt-find{display:grid;grid-template-columns:1fr 230px;gap:10px;margin-bottom:10px}
+#kiboTeacherView :is(.kt-find input,.kt-find select,#kiboCourseStudentEmail){width:100%;min-width:0;min-height:48px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}
+
+/* ro'yxat */
+.kt-list{border-top:1px solid var(--line)}.kt-list:empty{display:none}
+#kiboTeacherView .kt-row{display:grid;grid-template-columns:42px minmax(0,1.5fr) minmax(130px,1fr) 150px 14px;align-items:center;gap:14px;width:100%;margin:0;padding:12px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-align:left;font-size:15px}
+#kiboTeacherView button.kt-row:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+#kiboTeacherView .kt-row[aria-expanded=true]{border-bottom-color:transparent;background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.kt-row b,.kt-row small{display:block;overflow-wrap:anywhere;line-height:1.35}.kt-row small{color:var(--muted);font-size:13px;font-weight:400}
+.kt-ava{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--kt-blue);font-size:14px;font-weight:800}
+.kt-meter{display:block;height:7px;margin-top:6px;border-radius:9px;background:color-mix(in srgb,var(--muted) 24%,transparent);overflow:hidden}
+.kt-meter i{display:block;height:100%;border-radius:9px;background:var(--blue)}.kt-full .kt-meter i{background:var(--kt-good)}
+.kt-row>.kt-when{text-align:right}.kt-row .kt-late{color:var(--kt-warn)}
+.kt-arrow{width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}[aria-expanded=true]>.kt-arrow{transform:rotate(225deg)}
+
+/* o'quvchi tafsiloti */
+.kt-detail{padding:6px 16px 22px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.kt-detail h3{margin:18px 0 10px;font-size:15px}.kt-detail p{margin:8px 0;font-size:14px;line-height:1.5}
+.kt-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.kt-map li{display:grid;place-items:center;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:14px;font-weight:700}
+.kt-map .kt-ok{border-color:transparent;background:color-mix(in srgb,var(--kt-good) 20%,transparent);color:var(--kt-good)}
+.kt-map .kt-now{border:2px solid var(--kt-warn);color:var(--kt-warn)}
+.kt-key{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.kt-key span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:4px;border:1px solid var(--muted);vertical-align:-1px}
+.kt-key .kt-kok::before{border-color:transparent;background:var(--kt-good)}.kt-key .kt-know::before{border:2px solid var(--kt-warn)}
+.kt-detail summary{padding:10px 0;color:var(--kt-blue);font-size:14px;font-weight:700;cursor:pointer}
+.kt-names,.kt-words{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:14px}
+.kt-names li,.kt-words li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid;line-height:1.4}
+.kt-names span,.kt-words span{min-width:0;overflow-wrap:anywhere}.kt-names small,.kt-words small{flex:none;color:var(--muted);font-size:13px}.kt-names .kt-ok{color:var(--kt-good)}.kt-names .kt-now{color:var(--kt-warn)}
+.kt-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#kiboTeacherView .kt-links button{min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}
+#kiboTeacherView .kt-links button:hover{border-color:var(--blue)}
+
+/* imtihon */
+#kiboTeacherView .kt-exam{grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr) 76px 92px}
+.kt-exam strong{font-size:22px;text-align:right}.kt-pill{justify-self:end;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;color:var(--kt-bad);background:color-mix(in srgb,var(--kt-bad) 14%,transparent)}.kt-pill.kt-ok{color:var(--kt-good);background:color-mix(in srgb,var(--kt-good) 15%,transparent)}
+
+/* ruxsatlar */
+#kiboCourseAccessManager{max-width:660px}
+#kiboTeacherView .kt-label{display:block;margin:18px 0 8px;padding:0;font-size:15px;font-weight:700;color:var(--text)}
+.kt-courses{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0;padding:0;border:0;min-width:0}
+#kiboTeacherView .kt-courses legend{margin:0 0 8px}
+.kt-courses label{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:15px;font-weight:700;cursor:pointer}
+.kt-courses label:last-child{grid-column:1/-1}.kt-courses label:hover{border-color:var(--blue)}
+.kt-courses label:has(:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--panel2))}
+.kt-courses input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--kt-btn)}
+.kt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.kt-actions button{min-height:50px;padding:12px 24px;border-radius:14px;font-size:15px;font-weight:700}
+.kt-main{border:0;background:var(--kt-btn);color:#fff}.kt-main:hover{filter:brightness(1.1)}
+.kt-danger{border:1px solid color-mix(in srgb,var(--kt-bad) 50%,transparent);background:none;color:var(--kt-bad)}.kt-danger:hover{background:color-mix(in srgb,var(--kt-bad) 10%,transparent)}
+
+/* diktant natijalari va arxiv */
+#kiboTeacherView .kibo-teacher-card{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#kiboTeacherView .kd-t-tools>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#kiboTeacherView .kd-t-tools{margin:16px 0 8px}
+#kdTeacherCard .kd-t-student>summary,#kdTeacherCard div.kd-t-student{min-height:62px;padding:10px 8px;font-size:15px}
+#kdTeacherCard summary:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+#kdTeacherCard .kd-t-student[open]{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+#kdTeacherCard .kd-t-student>.kd-t-topic{margin:0 8px 0 22px}
+#kdTeacherCard .kd-t-topic b.kd-t-full{color:var(--kt-good)}#kdTeacherCard em{color:var(--kt-bad)}
+#kdTeacherList{border-bottom:1px solid var(--line)}#kdTeacherList:empty{display:none}
+#kiboTeacherView .kt-archive{border-top:1px solid var(--line)}#yonsei3ReviewCard{margin-top:44px!important}
+.kt-archive summary{padding:16px 4px;font-size:15px;font-weight:700;cursor:pointer}
+.kt-archive#yonsei4ReviewCard{border-bottom:1px solid var(--line)!important}
+.kt-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+
+#wordSectionPicker:has(#kiboTeacherView[style*="display: block"])>.picker-card{width:min(1000px,100%)!important;max-width:1000px!important;flex:0 1 1000px}
+@media(max-width:760px){
+ .kt-bar{row-gap:2px}
+ .kt-tabs{margin-bottom:18px}.kt-tabs button{font-size:13px;padding:8px 2px}
+ .kt-chips{display:grid;grid-template-columns:1fr 1fr;flex:1 1 100%}
+ #kiboTeacherView .kt-chips button{padding:8px 6px}
+ .kt-bar .kt-ghost,.kd-t-tools #kdTeacherRefresh{margin-left:auto!important}
+ .kt-stats{grid-template-columns:1fr 1fr;gap:16px 0;margin:10px 0 18px}.kt-stats div:nth-child(odd){padding-left:0;border:0}
+ .kt-find{grid-template-columns:1fr}
+ #kiboTeacherView .kt-row{grid-template-columns:42px minmax(0,1fr) 14px;gap:8px 12px;padding:14px 4px}
+ .kt-row>.kt-prog{grid-column:2;grid-row:2}.kt-row>.kt-when{grid-column:2;grid-row:3;text-align:left}.kt-row>.kt-arrow{grid-column:3;grid-row:1}
+ .kt-detail{padding:4px 10px 20px}.kt-names,.kt-words{columns:1}
+ #kiboTeacherView .kt-exam{grid-template-columns:minmax(0,1fr) auto}.kt-exam>:nth-child(2){grid-column:1;grid-row:2}.kt-exam>strong{grid-column:2;grid-row:1}.kt-exam>.kt-pill{grid-column:2;grid-row:2}
+ .kt-title{flex-wrap:wrap}.kt-courses{grid-template-columns:1fr}.kt-actions button{flex:1 1 100%}
+ #kdTeacherCard .kd-t-student>.kd-t-topic{margin:0 4px 0 12px}
+ /* 7 ta tugma sig'ishi uchun: faqat o'qituvchida */
+ #kiboMobileNav:has([data-nav=teacher]:not([style*=none])){display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important;padding-inline:3px!important}
+ #kiboMobileNav:has([data-nav=teacher]:not([style*=none])) .nav-link{min-width:0!important;padding-inline:0!important;font-size:9.5px!important;letter-spacing:-.02em;overflow-wrap:normal}
+}
+</style>
+<script id="kibo-teacher-panel-script">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);if(!$('kiboTeacherWorkspace'))return;
+ const labels={kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4'},DAY=864e5;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const callable=name=>firebase.app().functions('us-east1').httpsCallable(name);
+ const uid=()=>{try{return firebase.auth().currentUser.uid;}catch(e){return '';}};
+ const setStatus=(id,s,bad)=>{const e=$(id);e.textContent=s;e.style.color=bad?'var(--kt-bad)':'';};
+ const date=ms=>{const d=new Date(ms),t=v=>String(v).padStart(2,'0');return t(d.getDate())+'.'+t(d.getMonth()+1)+'.'+d.getFullYear();};
+ const midnight=ms=>new Date(ms).setHours(0,0,0,0);
+ const ago=ms=>{if(!ms)return 'Faollik qayd etilmagan';const n=Math.round((midnight(Date.now())-midnight(ms))/DAY);return n<=0?'Bugun faol':n===1?'Kecha faol':n<31?n+' kun oldin faol':date(ms)+' da faol';};
+ const late=ms=>!!ms&&Date.now()-ms>7*DAY;
+
+ /* bo'limlar */
+ const tabs=[...document.querySelectorAll('.kt-tabs [role=tab]')];
+ function show(id,focus){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();});}
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.getAttribute('aria-controls')));
+  t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(n===null)return;e.preventDefault();show(tabs[(n+tabs.length)%tabs.length].getAttribute('aria-controls'),true);});});
+
+ /* kurs tanlash: select o'z joyida qoladi, tugmalar uni boshqaradi */
+ function chips(select){
+  if(!select||select.dataset.ktReady)return;select.dataset.ktReady='1';
+  const box=document.createElement('div');box.className='kt-chips';box.setAttribute('role','group');box.setAttribute('aria-label','Kurs');
+  const sync=()=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===select.value)));
+  [...select.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.dataset.v=o.value;b.textContent=o.textContent;b.addEventListener('click',()=>{if(select.value!==o.value)pick(select,o.value);});box.append(b);});
+  select.hidden=true;select.before(box);select.addEventListener('change',sync);sync();
+ }
+ function pick(select,v){select.value=v;select.dispatchEvent(new Event('change'));}
+ function ready(){chips($('kiboProgressCourseSelect'));chips($('kdTeacherCourse'));}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+ document.querySelectorAll('.kt-filter').forEach(f=>f.addEventListener('click',e=>{const b=e.target.closest('button');if(b)[...f.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+
+ /* o'quvchilar */
+ let token=0,items=[],course='',opened='';
+ const done=x=>new Set((x.progress?.completedTopics||[]).map(Number)).size,total=x=>Number(x.topicCount||0),share=x=>total(x)?done(x)/total(x):0;
+ const name=x=>String(x.displayName||x.email||x.uid),seen=x=>Number(x.progress?.updatedAt)||0,repeats=x=>Array.isArray(x.progress?.repeatWords)?x.progress.repeatWords:[];
+ const initials=s=>s.split('@')[0].split(/\s+/).filter(Boolean).slice(0,2).map(w=>[...w][0]).join('').toUpperCase();
+ function clear(){token++;items=[];opened='';$('ktStudents').append($('kiboCourseProgressDetail'));$('kiboCourseProgressDetail').hidden=true;$('kiboCourseProgressDetail').innerHTML='';$('kiboCourseProgressStudents').innerHTML='';$('ktStats').hidden=$('ktFind').hidden=true;}
+ function detailHTML(x){
+  const p=x.progress||{},ok=new Set((p.completedTopics||[]).map(Number)),n=total(x),active=p.activeTopic||null,rep=repeats(x);
+  const topics=Array.from({length:n},(_,i)=>{const k=i+1,t=(p.topicCatalog||[]).find(c=>Number(c.number)===k);return {k,title:t?.title||'Mavzu',cls:ok.has(k)?'kt-ok':active&&Number(active.number)===k?'kt-now':'',text:ok.has(k)?'Tugatilgan':active&&Number(active.number)===k?'Jarayonda':'Qolgan'};});
+  const word=w=>'<li><span><b lang="ko">'+esc(w.ko)+'</b> — '+esc(w.uz)+'</span>'+(w.topicNumber?'<small>'+esc(w.topicNumber)+'-mavzu</small>':'')+'</li>';
+  return '<h3>Mavzular: '+ok.size+' ta tugatilgan, '+Math.max(0,n-ok.size)+' ta qolgan</h3>'
+  +'<ol class="kt-map">'+topics.map(t=>'<li class="'+t.cls+'" title="'+esc(t.k+'. '+t.title+' · '+t.text)+'"><span aria-hidden="true">'+t.k+'</span><span class="kt-sr">'+t.k+'-mavzu: '+t.text+'</span></li>').join('')+'</ol>'
+  +'<p class="kt-key"><span class="kt-kok">Tugatilgan</span><span class="kt-know">Jarayonda</span><span>Qolgan</span></p>'
+  +(active?'<p><b>Oxirgi faol mavzu:</b> '+esc(active.number)+'-mavzu · '+esc(active.title||'')+'</p>':'<p class="kibo-teacher-muted">Hozir faol mavzu qayd etilmagan.</p>')
+  +'<details><summary>Mavzular nomi bilan</summary><ul class="kt-names">'+topics.map(t=>'<li><span>'+t.k+'. '+esc(t.title)+'</span><small class="'+t.cls+'">'+t.text+'</small></li>').join('')+'</ul></details>'
+  +'<h3>Takrorlashi kerak bo‘lgan so‘zlar: '+rep.length+'</h3>'
+  +(rep.length?'<ul class="kt-words">'+rep.slice(0,10).map(word).join('')+'</ul>'+(rep.length>10?'<details><summary>Yana '+(rep.length-10)+' ta so‘z</summary><ul class="kt-words">'+rep.slice(10).map(word).join('')+'</ul></details>':''):'<p class="kibo-teacher-muted">Hozircha takrorlash kerak bo‘lgan so‘z yo‘q.</p>')
+  +'<p class="kibo-teacher-muted">Oxirgi sinxronlash: '+(seen(x)?date(seen(x)):'hali sinxronlanmagan')+'</p>'
+  +'<div class="kt-links">'+(x.email?'<button type="button" data-go="access">Ruxsatlarini o‘zgartirish</button>':'')+(/^yonsei/.test(course)?'<button type="button" data-go="dictation">Diktant natijalari</button>':'')+'</div>';
+ }
+ function toggle(x,row){
+  const box=$('kiboCourseProgressDetail'),same=opened===x.uid;
+  $('kiboCourseProgressStudents').querySelectorAll('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  opened=same?'':x.uid;box.hidden=same;if(same)return;
+  row.setAttribute('aria-expanded','true');box.innerHTML=detailHTML(x);row.after(box);
+  box.querySelector('[data-go=access]')?.addEventListener('click',()=>{$('kiboCourseStudentEmail').value=x.email;$('kiboCourseAccessStatus').textContent='';show('ktAccess',true);});
+  box.querySelector('[data-go=dictation]')?.addEventListener('click',()=>{const s=$('kdTeacherCourse');if(s&&s.value!==course)pick(s,course);show('ktDictation',true);});
+ }
+ function draw(){
+  const host=$('kiboCourseProgressStudents'),box=$('kiboCourseProgressDetail'),q=$('ktSearch').value.trim().toLowerCase(),sort=$('ktSort').value;
+  $('ktStudents').append(box);box.hidden=true;host.innerHTML='';const was=opened;opened='';
+  const list=items.filter(x=>!q||(name(x)+' '+(x.email||'')).toLowerCase().includes(q));
+  if(sort==='most')list.sort((a,b)=>share(b)-share(a));else if(sort==='least')list.sort((a,b)=>share(a)-share(b));else if(sort==='idle')list.sort((a,b)=>seen(a)-seen(b));
+  setStatus('kiboCourseProgressStatus',!items.length?'Bu kursga hozircha hech bir o‘quvchiga ruxsat berilmagan.':!list.length?'Bunday o‘quvchi topilmadi.':q?list.length+' ta o‘quvchi topildi.':'Mavzulari va takrorlash so‘zlarini ko‘rish uchun o‘quvchini bosing.');
+  list.forEach(x=>{const b=document.createElement('button'),r=repeats(x).length,full=share(x)>=1;b.type='button';b.className='kt-row'+(full?' kt-full':'');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','kiboCourseProgressDetail');
+   b.innerHTML='<span class="kt-ava" aria-hidden="true">'+esc(initials(name(x)))+'</span><span><b>'+esc(name(x))+'</b>'+(x.email&&x.email!==name(x)?'<small>'+esc(x.email)+'</small>':'')+'</span>'
+   +'<span class="kt-prog"><b>'+done(x)+' / '+total(x)+' mavzu</b><span class="kt-meter"><i style="width:'+Math.min(100,share(x)*100)+'%"></i></span></span>'
+   +'<span class="kt-when"><small class="'+(late(seen(x))?'kt-late':'')+'">'+ago(seen(x))+'</small><small>'+(r?r+' ta so‘z takrorlashda':'Takrorlash yo‘q')+'</small></span><span class="kt-arrow" aria-hidden="true"></span>';
+   b.addEventListener('click',()=>toggle(x,b));host.append(b);if(x.uid===was)toggle(x,b);});
+ }
+ async function load(){
+  clear();const mine=token;course=$('kiboProgressCourseSelect').value;setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmoqda…');
+  try{
+   if(!uid())throw new Error('O‘qituvchi hisobiga kiring.');
+   const res=await callable('getTeacherCourseProgress')({courseKey:course});if(mine!==token)return;
+   items=res.data?.items||[];
+   if(items.length){
+    const stats=[['O‘quvchi',items.length],['O‘rtacha o‘tilgan',Math.round(items.reduce((s,x)=>s+share(x),0)/items.length*100)+'%'],['Kursni tugatgan',items.filter(x=>share(x)>=1).length],['7 kundan beri yo‘q',items.filter(x=>late(seen(x))).length]];
+    $('ktStats').innerHTML=stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('ktStats').hidden=$('ktFind').hidden=false;
+   }
+   draw();
+  }catch(e){if(mine===token){console.error('Teacher course progress error',e);setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.',true);}}
+ }
+ $('kiboProgressRefresh').addEventListener('click',load);$('kiboProgressCourseSelect').addEventListener('change',load);
+ $('ktSearch').addEventListener('input',draw);$('ktSort').addEventListener('change',draw);
+
+ /* yakuniy imtihon */
+ let examToken=0;
+ async function loadExam(){
+  const mine=++examToken,host=$('ktExamList');host.innerHTML='';setStatus('ktExamStatus','Natijalar yuklanmoqda…');
+  try{
+   const res=await callable('getTeacherKiboKorean1FinalExamResults')({});if(mine!==examToken)return;
+   const rows=res.data?.items||[];if(!rows.length){setStatus('ktExamStatus','Hozircha yakunlangan imtihon yo‘q.');return;}
+   setStatus('ktExamStatus',rows.length+' ta natija, '+rows.filter(x=>x.passed).length+' tasi o‘tgan. Eng yangisi birinchi.');
+   const part=(t,a,b)=>a===undefined||a===null?'':t+' '+esc(a)+'/'+esc(b);
+   host.innerHTML=rows.map(x=>'<div class="kt-row kt-exam"><span><b>'+esc(x.email||x.uid)+'</b>'+(x.createdAt?'<small>'+date(x.createdAt)+'</small>':'')+'</span><span><small>'+[part('To‘g‘ri javob',x.correct,x.total)].join('')+'</small><small>'+[part('Grammatika',x.grammarCorrect,x.grammarTotal),part('Lug‘at',x.vocabCorrect,x.vocabTotal)].filter(Boolean).join(' · ')+'</small></span><strong>'+esc(x.score)+'</strong><span class="kt-pill'+(x.passed?' kt-ok':'')+'">'+(x.passed?'O‘tdi':'O‘tmadi')+'</span></div>').join('');
+  }catch(e){if(mine===examToken){console.error('Exam results',e);setStatus('ktExamStatus','Natijalar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.',true);}}
+ }
+ $('ktExamRefresh').addEventListener('click',loadExam);
+
+ /* ro'yxatdan o'tganlar soni: server sanab beradi, hamma hujjat o'qilmaydi */
+ let countToken=0;
+ async function loadCount(){
+  const mine=++countToken;$('kiboRegisteredUsersCount').textContent='—';$('kiboRegisteredUsersStatus').textContent='Hisoblar soni yuklanmoqda…';
+  try{const res=await callable('getTeacherStudentStats')({pageSize:1});if(mine!==countToken)return;$('kiboRegisteredUsersCount').textContent=String(Number(res.data.totalCount)||0);$('kiboRegisteredUsersStatus').textContent='kishi saytda ro‘yxatdan o‘tgan';}
+  catch(e){if(mine===countToken){console.warn('Hisoblar soni',e);$('kiboRegisteredUsersStatus').textContent='Hisoblar sonini olib bo‘lmadi';}}
+ }
+ $('kiboRefreshRegisteredUsers').addEventListener('click',loadCount);
+
+ /* Har bir bo'lim birinchi marta ko'ringanda yuklanadi; hisob almashsa, tozalanadi */
+ const first=new Map([[$('ktStudents'),()=>{load();loadCount();}],[$('ktExam'),loadExam]]),loaded=new Map();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&uid()&&loaded.get(e.target)!==uid()){loaded.set(e.target,uid());first.get(e.target)();}}));
+ first.forEach((_,el)=>io.observe(el));
+ try{let last=null;firebase.auth().onAuthStateChanged(user=>{const id=user?user.uid:'';if(last!==null&&last!==id){loaded.clear();clear();examToken++;countToken++;$('ktExamList').innerHTML='';$('ktSearch').value='';$('kiboCourseStudentEmail').value='';}last=id;});}catch(e){}
+})();
+</script>
+<!-- KIBO O'QITUVCHI PANELI: oxiri -->
 <!-- KIBO DIKTANT MASHQI: boshi -->
 <style id="kibo-diktant-mashq-style">
 #kdModal{position:fixed;inset:0;z-index:2100;overflow:auto;background:#eef3fa;color:#17243b;font-family:inherit;-webkit-overflow-scrolling:touch}
