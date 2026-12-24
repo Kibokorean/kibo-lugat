@@ -2,7 +2,14 @@
 
 Bu zip oldingi `kibo-diktant.zip` va `yonsei-3-4.zip` ning o'rniga. Oldingi hamma o'zgarish shu yerda ham bor.
 
-## Nima o'zgardi
+## Oxirgi yangilanish: 90% sharti
+- "Javobni ko'rish" tugmasi yo'q. To'g'ri matn va tarjima faqat qism o'tilgandan keyin chiqadi.
+- Qism 90% dan past bo'lsa, keyingisi ochilmaydi. O'quvchi o'z yozganidagi xato va tushib qolgan joylarni ko'radi va tuzatadi.
+- Foizga faqat birinchi urinish kiradi. O'qituvchi har bir qiyin qismda necha marta urinilganini va o'quvchi qaysi qismda to'xtab qolganini ko'radi.
+
+Serverni 25-dekabrda chiqargan bo'lsangiz ham, 2, 3 va 5-qadamlarni yana bir marta bajaring: `index.html` va `functions/diktant.js` o'zgargan. Boshqa fayllar o'sha-o'sha.
+
+## Oldingi yangilanishda nima o'zgardi
 - Diktant rasmini yuborish bosqichi yo'q. Tartib: Matn, Yodlash, Test, Yakun. Test xatosiz topshirilsa, mavzu tugaydi va keyingisi ochiladi.
 - "Eshitib yozish mashqi" natijasi serverga saqlanadi. O'qituvchi bo'limida "Eshitib yozish mashqi natijalari" kartasi bor: o'quvchi, mavzu, foiz, sana va xato qilgan qismlari ko'rinadi.
 - Rasm bosqichida to'xtab qolgan o'quvchi qotib qolmaydi: testdan o'tgan bo'lsa mavzusi o'zi tugaydi, o'tmagan bo'lsa yodlashdan davom etadi.
@@ -14,7 +21,7 @@ Bu zip oldingi `kibo-diktant.zip` va `yonsei-3-4.zip` ning o'rniga. Oldingi hamm
 2. Zip ichidagi hamma narsani `kibo-lugat` papkasiga ko'chiring, almashtirishga rozi bo'ling. `functions` ichida yangi `diktant.js` fayli paydo bo'lishi kerak.
 3. Serverni chiqaring (o'chirishni so'rasa `N`):
    `npx firebase-tools deploy --only functions --project kibo-lug-at`
-4. Buyruq xatosiz tugaganini va ro'yxatda `completeYonseiTopic` bilan `saveDictationPractice` borligini ko'ring. Xato chiqsa, 5-qadamga o'tmang.
+4. Buyruq xatosiz tugaganini va ro'yxatda `completeYonseiTopic` bilan `saveDictationPractice` borligini ko'ring ("create" yoki "update" deb yozilishi mumkin). Xato chiqsa, 5-qadamga o'tmang.
 5. Papkani `audio` bilan birga odatdagidek Vercel'ga chiqaring.
 6. O'quvchi hisobi bilan bitta mavzuda 2-3 qismni yozib, mashqni yoping. Keyin o'qituvchi bo'limida natija chiqqanini ko'ring.
 

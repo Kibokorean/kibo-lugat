@@ -3,7 +3,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldPath, FieldValue } = require("firebase-admin/firestore");
 
 // true qilinsa, mavzu faqat "Eshitib yozish mashqi" oxirigacha qilingandan keyin tugaydi.
-const DICTATION_PRACTICE_REQUIRED = true;
+const DICTATION_PRACTICE_REQUIRED = false;
 
 const TOPIC_COUNT = 30;
 const MAX_PARTS = 300;
@@ -37,23 +37,35 @@ function toPartIndexes(value, total) {
     .filter((index) => Number.isInteger(index) && index >= 0 && index < total).sort((a, b) => a - b);
 }
 
+// Birdan ortiq urinilgan qismlar: { qism raqami: urinishlar soni }.
+function toTries(value, total) {
+  const tries = value && typeof value === "object" ? value : {};
+  return Object.fromEntries(toPartIndexes(Object.keys(tries).slice(0, MAX_PARTS), total)
+    .map((index) => [index, toInteger(tries[index], 999)]).filter(([, count]) => count > 1));
+}
+
 // Oxirigacha qilingan natija keyingi chala urinish bilan yo'qolib qolmaydi.
 function mergePractice(previous, input) {
   const total = toInteger(input?.total, MAX_PARTS);
   const written = Math.min(total, toInteger(input?.written, MAX_PARTS));
-  if (!total || !written) throw new HttpsError("invalid-argument", "Mashq natijasi noto'g'ri.");
+  if (!total) throw new HttpsError("invalid-argument", "Mashq natijasi noto'g'ri.");
   const old = previous && previous.total === total ? previous : null;
   const done = input.done === true && written === total;
   if (old?.done && !done) return { ...old, updatedAt: Date.now() };
   const score = toInteger(input.score, 100);
-  const result = { total, written, score, done, wrong: toPartIndexes(input.wrong, total), updatedAt: Date.now() };
-  if (!done) return result;
+  const result = { total, written, score, done, wrong: toPartIndexes(input.wrong, total),
+    tries: toTries(input.tries, total), updatedAt: Date.now() };
+  if (!done) {
+    result.stuck = Number.isInteger(input.stuck) && input.stuck >= 0 && input.stuck < total ? input.stuck : null;
+    return result;
+  }
   result.doneAt = old?.doneAt || Date.now();
   result.best = Math.max(score, toInteger(input.best, 100), old?.best || 0);
   // Birinchi yozishdagi natija keyin o'zgarmaydi. Eski yozuvlarda u noma'lum (null).
   if (old?.done) {
     result.first = old.first;
     result.firstWrong = old.firstWrong;
+    if (old.tries) result.tries = old.tries;
   } else {
     const known = input.first !== null && input.first !== undefined;
     result.first = known ? toInteger(input.first, 100) : null;

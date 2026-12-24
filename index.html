@@ -8284,7 +8284,7 @@ const COURSES={
  yonsei4:{label:'Yonsei 4',prefix:'y4',progress:'kiboYonsei4Progress'}
 };
 const $=id=>document.getElementById(id);
-const PASS=90;
+const PASS=90; // qism shu foizdan past bo'lsa, keyingi qism ochilmaydi
 
 /* ---------- tekshirish ---------- */
 const SINO='일이삼사오육칠팔구';
@@ -8382,7 +8382,7 @@ function saveTopic(answered){
  if(!cur)return;
  try{
   const all=store(),key=cur.course+'-'+cur.n,old=all[key]||{};
-  const x=all[key]={len:cur.data.s.length,i:cur.i,scores:cur.scores,queue:cur.queue,pos:cur.pos,done:cur.done,best:cur.best,retry:!!cur.retry,first:cur.first,firstWrong:cur.firstWrong,out:old.out||null};
+  const x=all[key]={len:cur.data.s.length,i:cur.i,scores:cur.scores,queue:cur.queue,pos:cur.pos,done:cur.done,best:cur.best,retry:!!cur.retry,first:cur.first,firstWrong:cur.firstWrong,passed:cur.passed,tries:cur.tries,seen:cur.seen,out:old.out||null};
   if(answered){const out=report(x);if(out.done||!x.out||!x.out.done)x.out=out;} // yuborilmagan tugallangan natija chala urinish bilan almashtirilmaydi
   localStorage.setItem(storeKey(),JSON.stringify(all));
  }catch(e){console.warn('Diktant natijasi saqlanmadi',e);}
@@ -8391,9 +8391,12 @@ function saveTopic(answered){
 /* ---------- natijani o'qituvchiga yuborish ---------- */
 const average=s=>{const v=Object.values(s||{});return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;};
 const callable=name=>firebase.app().functions('us-east1').httpsCallable(name);
+// scores: har qismga birinchi urinish foizi; passed: 90% dan o'tgan qismlar; tries: urinishlar soni; seen: takrorlash davrida urinilgan qismlar.
+const passedOf=x=>Array.isArray(x.passed)?x.passed:Object.keys(x.scores||{}).map(Number).filter(i=>x.scores[i]>=PASS);
 function report(x){
- const written=Object.keys(x.scores||{}).map(Number),known=x.first!==null&&x.first!==undefined;
- return {total:x.len,written:written.length,score:average(x.scores),done:!!(x.done||x.retry),best:x.best||0,wrong:written.filter(i=>x.scores[i]<PASS),first:known?x.first:null,firstWrong:known&&x.firstWrong||[]};
+ const done=!!(x.done||x.retry),known=x.first!==null&&x.first!==undefined,passed=passedOf(x),tries=x.tries||{},now=x.queue&&x.queue[x.pos];
+ return {total:x.len,written:done?x.len:passed.length,score:average(x.scores),done,best:x.best||0,wrong:Object.keys(x.scores||{}).map(Number).filter(i=>x.scores[i]<PASS),first:known?x.first:null,firstWrong:known&&x.firstWrong||[],
+  tries:Object.fromEntries(Object.entries(tries).filter(t=>t[1]>1)),stuck:!done&&tries[now]&&!passed.includes(now)?now:null};
 }
 // Yuborilmagan natija (out) telefonda qoladi va internet yoki sahifa qayta ochilganda yana yuboriladi.
 let sending=false,sendAgain=false;
@@ -8480,7 +8483,7 @@ function showList(c){
  $('kdBody').innerHTML='<p class="kd-lead">Mavzuni tanlang. Matn qisqa qismlarga bo‘lib o‘qiladi, siz eshitganingizni koreyscha yozasiz, sayt xatolaringizni ko‘rsatadi.</p><div class="kd-list"></div>';
  const list=$('kdBody').querySelector('.kd-list');
  Object.keys(DATA[c]).map(Number).sort((a,b)=>a-b).forEach(n=>{
-  const t=DATA[c][n],x=saved(c,n),open=ok(n),count=x?Object.keys(x.scores||{}).length:0;
+  const t=DATA[c][n],x=saved(c,n),open=ok(n),count=x?passedOf(x).length:0;
   const b=document.createElement('button');b.type='button';b.className='kd-topic'+(x&&x.done?' done':'');b.disabled=!open;
   b.innerHTML='<b>'+(open?n:'🔒')+'</b><span>'+esc(t.t)+'<small>'+(!open?'Oldingi mavzuni tugating':x&&x.done?'Tugatilgan · '+x.best+'%':count?count+' / '+t.s.length+' qism yozildi':t.s.length+' ta qism')+'</small></span>';
   b.addEventListener('click',()=>start(c,n,'list'));list.appendChild(b);
@@ -8491,56 +8494,71 @@ function start(c,n,origin){
  const data=DATA[c]&&DATA[c][n];if(!data)return;
  course=c;from=origin||'lesson';open();const x=saved(c,n),all=data.s.map((_,i)=>i);
  const resume=x&&!x.done&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(i=>i>=0&&i<all.length)&&x.pos<x.queue.length;
- cur={course:c,n,data,scores:resume?x.scores||{}:{},queue:resume?x.queue:all,pos:resume?x.pos:0,i:0,done:false,best:x&&x.best||0,retry:!!(resume&&x.retry),first:x&&x.first,firstWrong:x&&x.firstWrong};
+ cur={course:c,n,data,scores:resume?x.scores||{}:{},queue:resume?x.queue:all,pos:resume?x.pos:0,i:0,done:false,best:x&&x.best||0,retry:!!(resume&&x.retry),first:x&&x.first,firstWrong:x&&x.firstWrong,
+  passed:resume?passedOf(x):[],tries:resume&&x.tries||{},seen:resume&&x.seen||[]};
  $('kdSub').textContent=COURSES[c].label+' · '+n+'-mavzu';$('kdTitle').textContent=data.t;
- loadAudio(c,n).catch(()=>{});ask(false);
+ loadAudio(c,n).catch(()=>{});next(false);
+}
+// Hali o'tilmagan navbatdagi qismga olib boradi. Eski versiyada 90% siz o'tib ketilgan qismlar oxirida qayta so'raladi.
+function next(auto){
+ const open=i=>!cur.passed.includes(i);
+ while(cur.pos<cur.queue.length&&!open(cur.queue[cur.pos]))cur.pos++;
+ if(cur.pos>=cur.queue.length){const rest=cur.data.s.map((_,i)=>i).filter(open);if(!rest.length){finish();return;}cur.queue=rest;cur.pos=0;}
+ ask(auto);
 }
 function ask(auto){
  stop();const i=cur.i=cur.queue[cur.pos],total=cur.queue.length;saveTopic();
  $('kdBody').innerHTML='<div class="kd-bar"><i style="width:'+(cur.pos/total*100)+'%"></i></div><section class="kd-card"><p class="kd-err" id="kdAudioError" role="alert" hidden></p>'
  +'<div class="kd-listen"><button type="button" class="kd-main kd-play" id="kdPlay"></button><p><b>'+(cur.pos+1)+' / '+total+' qism</b><small>Istagancha qayta eshiting</small></p><button type="button" class="kd-slow" id="kdSlow" aria-pressed="'+slow+'">Sekin</button></div>'
  +'<label for="kdInput">Eshitganingizni koreyscha yozing</label><textarea id="kdInput" lang="ko" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-gramm="false"></textarea>'
- +'<div class="kd-actions" id="kdAsk"><button type="button" id="kdSkip">Javobni ko‘rish</button><button type="button" class="kd-main" id="kdCheck">Tekshirish</button></div><div id="kdResult" class="kd-result" aria-live="polite" hidden></div></section>';
+ +'<div class="kd-actions" id="kdAsk"><button type="button" class="kd-main" id="kdCheck">Tekshirish</button></div><div id="kdResult" class="kd-result" aria-live="polite" hidden></div></section>';
  setPlaying(false);const input=$('kdInput');
  $('kdPlay').addEventListener('click',()=>playing?stop():play(i));
  $('kdSlow').addEventListener('click',()=>{slow=!slow;$('kdSlow').setAttribute('aria-pressed',slow);audio.playbackRate=slow?.75:1;if(!playing)play(i);});
- $('kdCheck').addEventListener('click',()=>check(false));$('kdSkip').addEventListener('click',()=>check(true));
- input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){if(e.isComposing||e.keyCode===229)return;e.preventDefault();check(false);}});
+ $('kdCheck').addEventListener('click',check);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){if(e.isComposing||e.keyCode===229)return;e.preventDefault();check();}});
  modal.scrollTop=0;if(auto){play(i);input.focus({preventScroll:true});}else $('kdPlay').focus({preventScroll:true});
 }
 const uzHTML=i=>'<p class="kd-uz" lang="uz">'+esc(cur.data.u[i])+'</p>';
-function check(give){
+function check(){
  const input=$('kdInput'),text=input.value.trim(),i=cur.i,right=cur.data.s[i],box=$('kdResult');
- if(!$('kdAsk')||$('kdAsk').hidden)return;
- if(!give&&!tokens(text).length){box.hidden=false;box.innerHTML='<p class="kd-verdict bad">Avval eshitganingizni yozing.</p>';input.focus();return;}
+ if($('kdAsk').hidden)return;
+ box.hidden=false;
+ if(!tokens(text).length){box.innerHTML='<p class="kd-verdict bad">Avval eshitganingizni yozing.</p>';input.focus();return;}
+ if(text===input.dataset.failed){input.focus();return;} // o'zgarmagan javob yangi urinish emas
  stop();
- const r=compare(right,give?'':text);
- // Bitta gapga birinchi urinish hisoblanadi; qayta yozish natijani faqat xato gaplarni takrorlashda yangilaydi.
- if(!(i in cur.scores)||cur.retry)cur.scores[i]=give?0:r.score;
- input.readOnly=true;$('kdAsk').hidden=true;box.hidden=false;
- const last=cur.pos>=cur.queue.length-1;
- const verdict=give?'<p class="kd-verdict">To‘g‘ri javob</p>':!r.wrong?'<p class="kd-verdict good">✓ To‘g‘ri yozdingiz!</p>':'<p class="kd-verdict bad">'+r.wrong+' ta xato · '+r.score+'% to‘g‘ri</p>';
- box.innerHTML=verdict
- +(give||!r.wrong?'':'<div class="kd-row"><small>Siz yozdingiz</small><p class="kd-ko" lang="ko">'+givenHTML(text,r)+'</p></div>')
- +'<div class="kd-row"><small>'+(!give&&!r.wrong?'Matnda':'To‘g‘risi')+'</small><p class="kd-ko" lang="ko">'+(give?esc(right):answerHTML(right,r))+'</p></div>'
+ const r=compare(right,text),pass=r.score>=PASS;
+ if(!(i in cur.scores)||(cur.retry&&!cur.seen.includes(i)))cur.scores[i]=r.score; // foizga faqat birinchi urinish kiradi
+ if(!cur.seen.includes(i))cur.seen.push(i);
+ cur.tries[i]=(cur.tries[i]||0)+1;
+ const given='<div class="kd-row"><small>Siz yozdingiz</small><p class="kd-ko" lang="ko">'+givenHTML(text,r)+'</p></div>';
+ if(!pass){
+  // To'g'ri matn va tarjima ko'rsatilmaydi: o'quvchi ko'chirib yozmasin.
+  input.dataset.failed=text;saveTopic(true);
+  box.innerHTML='<p class="kd-verdict bad">'+r.score+'% to‘g‘ri. Keyingi qismga o‘tish uchun kamida '+PASS+'% kerak.</p>'+given
+  +'<p class="kd-note">Qizil: xato yozilgan. ＿: tushib qolgan. Qayta eshitib, yuqorida tuzating.'+(cur.tries[i]>=5?' Qiyin bo‘lsa, “Sekin” ni bosib eshiting. Baribir chiqmasa, o‘qituvchingizga ayting.':'')+'</p>';
+  input.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});return;
+ }
+ cur.passed.push(i);saveTopic(true);
+ input.readOnly=true;$('kdAsk').hidden=true;
+ box.innerHTML='<p class="kd-verdict good">✓ '+(r.wrong?r.score+'% to‘g‘ri, qism o‘tildi':'To‘g‘ri yozdingiz!')+'</p>'+(r.wrong?given:'')
+ +'<div class="kd-row"><small>'+(r.wrong?'To‘g‘risi':'Matnda')+'</small><p class="kd-ko" lang="ko">'+answerHTML(right,r)+'</p></div>'
  +'<div class="kd-row"><small>Tarjimasi</small>'+uzHTML(i)+'</div>'
- +(!give&&r.spacing?'<p class="kd-note">Bo‘sh joy '+r.spacing+' ta joyda boshqacha: ␣ ajratib, ⌒ qo‘shib yoziladi. Bu xato hisoblanmaydi.</p>':'')
- +'<div class="kd-actions"><button type="button" id="kdAgain">Qayta yozish</button><button type="button" class="kd-main" id="kdNext">'+(last?'Natijani ko‘rish':'Keyingi qism →')+'</button></div>';
- saveTopic(true);
- $('kdAgain').addEventListener('click',()=>ask(true));
- $('kdNext').addEventListener('click',()=>{cur.pos++;if(cur.pos<cur.queue.length)ask(true);else finish();});
+ +(r.spacing?'<p class="kd-note">Bo‘sh joy '+r.spacing+' ta joyda boshqacha: ␣ ajratib, ⌒ qo‘shib yoziladi. Bu xato hisoblanmaydi.</p>':'')
+ +'<div class="kd-actions"><button type="button" class="kd-main" id="kdNext">'+(cur.passed.length>=cur.data.s.length?'Natijani ko‘rish':'Keyingi qism →')+'</button></div>';
+ $('kdNext').addEventListener('click',()=>next(true));
  $('kdNext').focus({preventScroll:true});$('kdNext').scrollIntoView({block:'nearest'});
 }
 function finish(){
  stop();const total=cur.data.s.length,score=average(cur.scores),wrong=cur.data.s.map((_,i)=>i).filter(i=>(cur.scores[i]||0)<PASS);
  if(!cur.best&&(cur.first===undefined||cur.first===null)){cur.first=score;cur.firstWrong=wrong;}
  cur.done=true;cur.pos=0;cur.best=Math.max(cur.best||0,score);saveTopic(true);sendResults();
- $('kdBody').innerHTML='<section class="kd-card"><p class="kd-score">'+score+'%</p><p class="kd-lead" style="margin-top:8px">'+(wrong.length?total+' ta qismdan '+(total-wrong.length)+' tasini yaxshi yozdingiz. Pastdagi '+wrong.length+' tasini takrorlang.':'Hamma '+total+' ta qismni yaxshi yozdingiz.')+' Natijangizni o‘qituvchingiz ham ko‘radi.</p><p class="kd-err" id="kdAudioError" role="alert" hidden></p>'
- +'<div class="kd-actions"><button type="button" id="kdRestart">Boshidan yozish</button>'+(wrong.length?'<button type="button" class="kd-main" id="kdFix">Xato qismlarni qayta yozish ('+wrong.length+')</button>':'<button type="button" class="kd-main" id="kdLeave">Tugatish</button>')+'</div>'
+ $('kdBody').innerHTML='<section class="kd-card"><p class="kd-score">'+score+'%</p><p class="kd-lead" style="margin-top:8px">'+(wrong.length?total+' ta qismdan '+(total-wrong.length)+' tasini birinchi urinishda yozdingiz. Pastdagi '+wrong.length+' tasi qiyin bo‘ldi, ularni yana bir marta yozib ko‘ring.':'Hamma '+total+' ta qismni birinchi urinishda yozdingiz.')+' Natijangizni o‘qituvchingiz ham ko‘radi.</p><p class="kd-err" id="kdAudioError" role="alert" hidden></p>'
+ +'<div class="kd-actions"><button type="button" id="kdRestart">Boshidan yozish</button>'+(wrong.length?'<button type="button" class="kd-main" id="kdFix">Qiyin qismlarni qayta yozish ('+wrong.length+')</button>':'<button type="button" class="kd-main" id="kdLeave">Tugatish</button>')+'</div>'
  +(wrong.length?'<ul class="kd-wrong">'+wrong.map(i=>'<li><button type="button" data-i="'+i+'" aria-label="Qismni eshitish">▶</button><div><p class="kd-ko" lang="ko">'+esc(cur.data.s[i])+'</p>'+uzHTML(i)+'</div></li>').join('')+'</ul>':'')+'</section>';
  $('kdBody').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.i))));
- $('kdRestart').addEventListener('click',()=>{Object.assign(cur,{scores:{},queue:cur.data.s.map((_,i)=>i),pos:0,done:false,retry:false});ask(true);});
- if($('kdFix'))$('kdFix').addEventListener('click',()=>{Object.assign(cur,{queue:wrong,pos:0,done:false,retry:true});ask(true);});
+ $('kdRestart').addEventListener('click',()=>{Object.assign(cur,{scores:{},queue:cur.data.s.map((_,i)=>i),pos:0,done:false,retry:false,passed:[],tries:{},seen:[]});ask(true);});
+ if($('kdFix'))$('kdFix').addEventListener('click',()=>{Object.assign(cur,{queue:wrong,pos:0,done:false,retry:true,passed:cur.data.s.map((_,i)=>i).filter(i=>!wrong.includes(i)),seen:[]});ask(true);});
  if($('kdLeave'))$('kdLeave').addEventListener('click',()=>$('kdClose').click());
  modal.scrollTop=0;$('kdTitle').focus({preventScroll:true});
 }
@@ -8560,7 +8578,7 @@ Object.keys(COURSES).forEach(c=>{
 (function(){
  const next=$('yonsei3ReviewCard');if(!next)return;
  const card=document.createElement('div');card.className='kibo-teacher-card';card.id='kdTeacherCard';
- card.innerHTML='<h2>Eshitib yozish mashqi natijalari</h2><p class="kibo-teacher-muted">O‘quvchini bosing: qaysi mavzuni necha foiz to‘g‘ri yozgani va xato qilgan qismlari ochiladi.</p>'
+ card.innerHTML='<h2>Eshitib yozish mashqi natijalari</h2><p class="kibo-teacher-muted">O‘quvchini bosing: qaysi mavzuni necha foiz to‘g‘ri yozgani, qiynalgan qismlari va urinishlar soni ochiladi. Foizga faqat birinchi urinish kiradi.</p>'
  +'<div class="kd-t-tools"><label for="kdTeacherCourse">Kurs</label><select id="kdTeacherCourse"><option value="yonsei3">Yonsei 3</option><option value="yonsei4">Yonsei 4</option></select><button type="button" id="kdTeacherRefresh">Yangilash ↻</button></div>'
  +'<p class="kibo-teacher-muted" id="kdTeacherStatus" role="status"></p><div id="kdTeacherList"></div>';
  next.before(card);
@@ -8568,10 +8586,11 @@ Object.keys(COURSES).forEach(c=>{
  const status=t=>{$('kdTeacherStatus').textContent=t;};
  function topicHTML(c,n,x){
   const data=DATA[c][n]||{t:'',s:[],u:[]},same=data.s.length===x.total,list=x.done&&x.firstWrong||x.wrong||[],still=new Set(x.wrong||[]);
+  const note=i=>x.stuck===i?' · <em>'+((x.tries||{})[i]||1)+' marta urindi, hali o‘tmagan</em>':(x.tries||{})[i]?' · '+x.tries[i]+'-urinishda o‘tgan':x.tries&&Object.keys(x.tries).length?'':x.done?still.has(i)?' · <em>hali xato</em>':' · keyin tuzatgan':'';
   const line=x.done?(x.first===null||x.first===undefined?'':'Birinchi yozishda '+x.first+'% · ')+'Tugatgan: '+day(x.doneAt):x.written+' / '+x.total+' qism yozilgan · Davom etmoqda · '+day(x.updatedAt);
-  const head='<span>'+n+'. '+esc(data.t)+'<small>'+esc(line)+(list.length?' · '+list.length+' ta qismda xato':'')+'</small></span><b class="'+(x.done?'kd-t-full':'')+'">'+(x.done?x.best:x.score)+'%</b>';
+  const head='<span>'+n+'. '+esc(data.t)+'<small>'+esc(line)+(list.length?' · '+list.length+' ta qism qiyin bo‘lgan':'')+'</small></span><b class="'+(x.done?'kd-t-full':'')+'">'+(x.done?x.best:x.score)+'%</b>';
   if(!list.length||!same)return '<div class="kd-t-topic">'+head+'</div>';
-  return '<details class="kd-t-topic"><summary>'+head+'</summary><ul>'+list.map(i=>'<li><p lang="ko">'+esc(data.s[i])+'</p><small>'+esc(data.u[i])+(x.done?still.has(i)?' · <em>hali xato</em>':' · keyin tuzatgan':'')+'</small></li>').join('')+'</ul></details>';
+  return '<details class="kd-t-topic"><summary>'+head+'</summary><ul>'+list.map(i=>'<li><p lang="ko">'+esc(data.s[i])+'</p><small>'+esc(data.u[i])+note(i)+'</small></li>').join('')+'</ul></details>';
  }
  let token=0;
  async function load(){
