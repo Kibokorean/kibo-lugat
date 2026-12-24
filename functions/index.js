@@ -1,4 +1,5 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { studentName, readStudentNames } = require("./student-name");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, FieldPath } = require("firebase-admin/firestore");
@@ -429,13 +430,7 @@ exports.listYonsei3Submissions = onCall(async (request) => {
     .where("course", "==", "yonsei3").where("status", "==", status)
     .orderBy("submittedAt", "desc").limit(50).get();
   // Read only the profiles belonging to the latest 50 submissions; never scan the full users collection.
-  const profileRefs = snap.docs
-    .map((doc) => String(doc.data().uid || ""))
-    .filter(Boolean)
-    .map((uid) => getFirestore().collection("users").doc(uid));
-  const profileSnaps = profileRefs.length ? await getFirestore().getAll(...profileRefs) : [];
-  const profileNames = new Map(profileSnaps.map((profile) => [profile.id,
-    String(profile.exists ? (profile.data().profileName || "") : "").trim()]));
+  const profileNames = await readStudentNames(getFirestore(), snap.docs.map((doc) => doc.data().uid));
 
   const items = await Promise.all(snap.docs.map(async (doc) => {
     const d = doc.data();
@@ -717,7 +712,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
     const ts = raw.updatedAt?.toMillis ? raw.updatedAt.toMillis() : Number(raw.clientUpdatedAt) || null;
     return {
       uid, email: String(access.email || authUser?.email || profile.accountEmail || ""),
-      displayName: String(profile.displayName || profile.name || authUser?.displayName || access.email || uid).slice(0,120),
+      displayName: String(studentName(profile, authUser) || access.email || authUser?.email || uid).slice(0,120),
       topicCount: config.topicCount,
       progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
       dictationPractice
@@ -924,6 +919,8 @@ exports.getTeacherKiboKorean1FinalExamResults = onCall(async (request) => {
   const access = await db.collection("kiboCourseAccess").get();
   const permitted = new Map(access.docs.filter(d=>d.data()?.kiboKorean1FinalExam===true).map(d=>[d.id, String(d.data()?.email || "")]));
   const snap = await db.collection("kiboKorean1FinalExamResults").orderBy("createdAt", "desc").limit(200).get();
-  const items = snap.docs.filter(d=>permitted.has(d.data().uid)).map(d=>({ uid:d.data().uid, email:permitted.get(d.data().uid), sessionId:d.data().sessionId, score:d.data().score, passed:d.data().passed, correct:d.data().correct, total:d.data().total, grammarCorrect:d.data().grammarCorrect, grammarTotal:d.data().grammarTotal, vocabCorrect:d.data().vocabCorrect, vocabTotal:d.data().vocabTotal, createdAt:d.data().createdAt?.toMillis?.() || null }));
+  const rows = snap.docs.filter(d=>permitted.has(d.data().uid));
+  const names = await readStudentNames(db, rows.map(d=>d.data().uid));
+  const items = rows.map(d=>({ uid:d.data().uid, displayName:names.get(d.data().uid) || "", email:permitted.get(d.data().uid), sessionId:d.data().sessionId, score:d.data().score, passed:d.data().passed, correct:d.data().correct, total:d.data().total, grammarCorrect:d.data().grammarCorrect, grammarTotal:d.data().grammarTotal, vocabCorrect:d.data().vocabCorrect, vocabTotal:d.data().vocabTotal, createdAt:d.data().createdAt?.toMillis?.() || null }));
   return { items };
 });

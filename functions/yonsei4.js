@@ -1,5 +1,6 @@
 // Yonsei 4: test, diktant va o'qituvchi tekshiruvi. Yonsei 3 funksiyalari bilan bir xil tartibda ishlaydi.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { readStudentNames } = require("./student-name");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
@@ -391,13 +392,7 @@ exports.listYonsei4Submissions = onCall(async (request) => {
     .where("course", "==", "yonsei4").where("status", "==", status)
     .orderBy("submittedAt", "desc").limit(50).get();
   // Read only the profiles belonging to the latest 50 submissions; never scan the full users collection.
-  const profileRefs = snap.docs
-    .map((doc) => String(doc.data().uid || ""))
-    .filter(Boolean)
-    .map((uid) => getFirestore().collection("users").doc(uid));
-  const profileSnaps = profileRefs.length ? await getFirestore().getAll(...profileRefs) : [];
-  const profileNames = new Map(profileSnaps.map((profile) => [profile.id,
-    String(profile.exists ? (profile.data().profileName || "") : "").trim()]));
+  const profileNames = await readStudentNames(getFirestore(), snap.docs.map((doc) => doc.data().uid));
 
   const items = await Promise.all(snap.docs.map(async (doc) => {
     const d = doc.data();
