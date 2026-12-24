@@ -4,6 +4,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, FieldPath } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
+const { COMPLETED_STATUSES, createDictationFunctions, readDictationPractice } = require("./diktant");
 const YONSEI3_ANSWER_KEY = require("./yonsei3-answer-key.json");
 
 initializeApp();
@@ -44,6 +45,7 @@ const TOPIC_TITLES = {
   "29": "재미있는 지명 이야기",
   "30": "옛날에 쓰던 물건들"
 };
+Object.assign(exports, createDictationFunctions({ yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES }));
 const MAX_BYTES = 2 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -349,7 +351,7 @@ exports.submitYonsei3Dictation = onCall(async (request) => {
         const previous = await tx.get(previousRef);
         const previousData = previous.exists ? previous.data() : null;
         if (!previousData || previousData.uid !== uid || previousData.course !== "yonsei3"
-          || !["submitted", "approved"].includes(previousData.status)) {
+          || !COMPLETED_STATUSES.includes(previousData.status)) {
           throw new HttpsError("failed-precondition", `${previousNumber}-mavzu diktanti hali muvaffaqiyatli topshirilmagan yoki rad etilgan. Avval shu mavzuni qayta topshiring.`);
         }
       }
@@ -392,15 +394,14 @@ exports.submitYonsei3Dictation = onCall(async (request) => {
     status: "submitted", submissionVersion: Number(latest.data()?.submissionVersion || 1), imageCount: storagePaths.length };
 });
 
-// A successful student submission completes/unlocks the topic immediately.
-// A later teacher rejection blocks that topic and every topic after it until resubmission.
+// Mavzu completeYonseiTopic orqali tugaydi. Eski rasmli topshiriqlar ham, rad etilgani ham tugagan hisoblanadi.
+// "rejected" doim bo'sh: eski ochiq sahifalar undan rasm qayta so'ramasin.
 exports.getYonsei3Progress = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
   const uid = request.auth.uid;
   const snap = await getFirestore().collection("yonsei3DictationSubmissions")
     .where("uid", "==", uid).where("course", "==", "yonsei3").get();
   const byTopic = new Map();
-  const rejected = [];
   for (const doc of snap.docs) {
     const data = doc.data();
     const n = Number(data.topicNumber);
@@ -408,20 +409,15 @@ exports.getYonsei3Progress = onCall(async (request) => {
     byTopic.set(n, { id: doc.id, status: data.status, topicNumber: n,
       topicTitle: data.topicTitle || TOPIC_TITLES[String(n)],
       teacherComment: data.teacherComment || "", reviewedAt: data.reviewedAt?.toMillis?.() || null });
-    if (data.status === "rejected") rejected.push({ topicNumber: n,
-      topicTitle: data.topicTitle || TOPIC_TITLES[String(n)],
-      teacherComment: data.teacherComment || "O'qituvchi diktantni qayta ishlashni so'radi.",
-      reviewedAt: data.reviewedAt?.toMillis?.() || null });
   }
-  // Only the continuous, non-rejected sequence counts. This automatically locks later topics.
+  // Only the continuous sequence counts. This automatically locks later topics.
   const completed = [];
   for (let n = 1; n <= 30; n++) {
     const item = byTopic.get(n);
-    if (!item || !["submitted", "approved"].includes(item.status)) break;
+    if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  rejected.sort((a, b) => a.topicNumber - b.topicNumber);
-  return { completed, dictationSubmitted: completed, rejected };
+  return { completed, dictationSubmitted: completed, rejected: [] };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.
@@ -670,15 +666,16 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
   const db = getFirestore();
   const accessSnap = await db.collection("kiboCourseAccess").get();
   const permitted = accessSnap.docs.filter(doc => doc.data()?.[courseKey] === true);
-  // Yonsei kurslarida mavzu diktant topshirilgandagina tugallangan hisoblanadi.
+  // Yonsei kurslarida tugallangan mavzular serverdagi yozuvlardan olinadi.
   const dictationCourse = { yonsei3: { collection: "yonsei3DictationSubmissions", titles: TOPIC_TITLES },
     yonsei4: { collection: "yonsei4DictationSubmissions", titles: YONSEI4_TOPIC_TITLES } }[courseKey];
   const items = await Promise.all(permitted.map(async doc => {
     const uid = doc.id, access = doc.data();
-    const [progressSnap, userSnap, yonseiSnap] = await Promise.all([
+    const [progressSnap, userSnap, yonseiSnap, dictationPractice] = await Promise.all([
       db.collection("kiboStudentCourseProgress").doc(uid).get(),
       db.collection("users").doc(uid).get(),
-      dictationCourse ? db.collection(dictationCourse.collection).where("uid", "==", uid).where("course", "==", courseKey).get() : Promise.resolve(null)
+      dictationCourse ? db.collection(dictationCourse.collection).where("uid", "==", uid).where("course", "==", courseKey).get() : Promise.resolve(null),
+      dictationCourse ? readDictationPractice(uid, courseKey) : Promise.resolve({})
     ]);
     const raw = progressSnap.exists ? (progressSnap.data()?.courses?.[courseKey] || {}) : {};
     const profile = userSnap.exists ? userSnap.data() : {};
@@ -686,7 +683,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       const statusByTopic = new Map();
       yonseiSnap.docs.forEach(d => { const n = Number(d.data().topicNumber); if (Number.isInteger(n) && n >= 1 && n <= 30) statusByTopic.set(n, d.data().status); });
       const serverCompleted = [];
-      for (let n = 1; n <= 30; n++) { if (!["submitted", "approved"].includes(statusByTopic.get(n))) break; serverCompleted.push(n); }
+      for (let n = 1; n <= 30; n++) { if (!COMPLETED_STATUSES.includes(statusByTopic.get(n))) break; serverCompleted.push(n); }
       raw.completedTopics = serverCompleted;
       raw.topicCatalog = Object.entries(dictationCourse.titles).map(([number,title]) => ({ number: Number(number), title }));
     }
@@ -699,7 +696,8 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       uid, email: String(access.email || authUser?.email || profile.accountEmail || ""),
       displayName: String(profile.displayName || profile.name || authUser?.displayName || access.email || uid).slice(0,120),
       topicCount: config.topicCount,
-      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts }
+      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts },
+      dictationPractice
     };
   }));
   items.sort((a,b) => (a.displayName || "").localeCompare(b.displayName || "", "uz"));

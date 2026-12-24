@@ -1,15 +1,31 @@
-# Eshitib yozish mashqi: saytga chiqarish
+# Yonsei 3 va 4: rasmsiz tartib va eshitib yozish natijalari
 
-Bu zip oldingi `yonsei-3-4.zip` ning o'rniga. Unda oldingi hamma o'zgarish ham bor. Eski zipdagi `index.html` ni keyin yuklamang. `kibo-diktant.zip` ni 24-dekabrda oldinroq yuklab olgan bo'lsangiz, uni ham shu yangisi bilan almashtiring.
+Bu zip oldingi `kibo-diktant.zip` va `yonsei-3-4.zip` ning o'rniga. Oldingi hamma o'zgarish shu yerda ham bor.
 
-Yonsei 3 va 4 dars matnlarida PDF dan buzilib o'tgan 48 ta joy ham tuzatildi. Hammasi eski va yangi ko'rinishi bilan `MATN-TUZATISHLAR.md` da. Siz tekshirib bergan joylar ham o'sha yerda.
+## Nima o'zgardi
+- Diktant rasmini yuborish bosqichi yo'q. Tartib: Matn, Yodlash, Test, Yakun. Test xatosiz topshirilsa, mavzu tugaydi va keyingisi ochiladi.
+- "Eshitib yozish mashqi" natijasi serverga saqlanadi. O'qituvchi bo'limida "Eshitib yozish mashqi natijalari" kartasi bor: o'quvchi, mavzu, foiz, sana va xato qilgan qismlari ko'rinadi.
+- Rasm bosqichida to'xtab qolgan o'quvchi qotib qolmaydi: testdan o'tgan bo'lsa mavzusi o'zi tugaydi, o'tmagan bo'lsa yodlashdan davom etadi.
+- Rasmi tekshirilmagan yoki rad etilgan mavzular ham tugagan hisoblanadi.
+- Eski rasmlar o'chirilmagan. Ular "Eski diktant rasmlari" da, faqat ko'rish uchun.
 
+## Chiqarish tartibi (avval server, keyin sayt)
 1. Kompyuteringizdagi `kibo-lugat` papkasidan zaxira nusxa oling.
-2. Zip ichidagi hamma narsani `kibo-lugat` papkasiga ko'chiring, almashtirishga rozi bo'ling. Yangi `audio` papkasi `index.html` bilan yonma-yon tursin.
-3. Oldingi yangilanishni serverga hali chiqarmagan bo'lsangiz, avval shuni bajaring (o'chirishni so'rasa `N`):
+2. Zip ichidagi hamma narsani `kibo-lugat` papkasiga ko'chiring, almashtirishga rozi bo'ling. `functions` ichida yangi `diktant.js` fayli paydo bo'lishi kerak.
+3. Serverni chiqaring (o'chirishni so'rasa `N`):
    `npx firebase-tools deploy --only functions --project kibo-lug-at`
-   `firestore.rules` va `storage.rules` ni ham chiqarmagan bo'lsangiz, `OQING-UZ.md` dagi tartib bo'yicha chiqaring. Diktant mashqining o'zi uchun server kerak emas.
-4. Papkani odatdagidek Vercel'ga chiqaring. `audio` papkasi ham birga chiqishi shart.
-5. Saytda Yonsei 3 ni ochib, "Eshitib yozish mashqi" ni bosing va bir-ikki qismni eshitib ko'ring.
+4. Buyruq xatosiz tugaganini va ro'yxatda `completeYonseiTopic` bilan `saveDictationPractice` borligini ko'ring. Xato chiqsa, 5-qadamga o'tmang.
+5. Papkani `audio` bilan birga odatdagidek Vercel'ga chiqaring.
+6. O'quvchi hisobi bilan bitta mavzuda 2-3 qismni yozib, mashqni yoping. Keyin o'qituvchi bo'limida natija chiqqanini ko'ring.
 
-Audio faylni keyin almashtirsangiz, gaplarning vaqtlari ham o'zgaradi. Yangi faylni menga bering, vaqtlarini qayta belgilayman.
+Teskari tartibda chiqarsangiz, o'quvchilar testdan keyin mavzuni yakunlay olmaydi.
+
+`firestore.rules`, `firestore.indexes.json` va `storage.rules` bu safar o'zgarmagan. Ularni oldin chiqarmagan bo'lsangiz, `OQING-UZ.md` dagi tartib bo'yicha 5-qadamdan oldin chiqaring.
+
+## Mashqni majburiy qilish
+Hozir mashq ixtiyoriy. Majburiy qilish uchun `functions/diktant.js` da `DICTATION_PRACTICE_REQUIRED = false` ni `true` qiling va 3-qadamni qayta bajaring. Shunda mavzu faqat mashq oxirigacha qilingandan keyin tugaydi. Oldin tugagan mavzular tugaganicha qoladi.
+
+## Eslatma
+- Mashqni bu yangilanishdan oldin qilgan o'quvchining natijasi o'sha qurilmada saytga qayta kirganda yuboriladi. "Birinchi yozishda" foizi ularda bo'lmaydi.
+- Dars matnlarida tuzatilgan 48 ta joy `MATN-TUZATISHLAR.md` da.
+- Audio faylni keyin almashtirsangiz, gaplarning vaqtlari ham o'zgaradi. Yangi faylni menga bering, vaqtlarini qayta belgilayman.

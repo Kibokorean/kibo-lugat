@@ -3,6 +3,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
+const { COMPLETED_STATUSES } = require("./diktant");
 const TOPICS = require("./yonsei4-answer-key.json");
 
 const TOPIC_TITLES = Object.fromEntries(Object.entries(TOPICS).map(([number, topic]) => [number, topic.title]));
@@ -312,7 +313,7 @@ exports.submitYonsei4Dictation = onCall(async (request) => {
         const previous = await tx.get(previousRef);
         const previousData = previous.exists ? previous.data() : null;
         if (!previousData || previousData.uid !== uid || previousData.course !== "yonsei4"
-          || !["submitted", "approved"].includes(previousData.status)) {
+          || !COMPLETED_STATUSES.includes(previousData.status)) {
           throw new HttpsError("failed-precondition", `${previousNumber}-mavzu diktanti hali muvaffaqiyatli topshirilmagan yoki rad etilgan. Avval shu mavzuni qayta topshiring.`);
         }
       }
@@ -355,15 +356,14 @@ exports.submitYonsei4Dictation = onCall(async (request) => {
     status: "submitted", submissionVersion: Number(latest.data()?.submissionVersion || 1), imageCount: storagePaths.length };
 });
 
-// A successful student submission completes/unlocks the topic immediately.
-// A later teacher rejection blocks that topic and every topic after it until resubmission.
+// Mavzu completeYonseiTopic orqali tugaydi. Eski rasmli topshiriqlar ham, rad etilgani ham tugagan hisoblanadi.
+// "rejected" doim bo'sh: eski ochiq sahifalar undan rasm qayta so'ramasin.
 exports.getYonsei4Progress = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
   const uid = request.auth.uid;
   const snap = await getFirestore().collection("yonsei4DictationSubmissions")
     .where("uid", "==", uid).where("course", "==", "yonsei4").get();
   const byTopic = new Map();
-  const rejected = [];
   for (const doc of snap.docs) {
     const data = doc.data();
     const n = Number(data.topicNumber);
@@ -371,20 +371,15 @@ exports.getYonsei4Progress = onCall(async (request) => {
     byTopic.set(n, { id: doc.id, status: data.status, topicNumber: n,
       topicTitle: data.topicTitle || TOPIC_TITLES[String(n)],
       teacherComment: data.teacherComment || "", reviewedAt: data.reviewedAt?.toMillis?.() || null });
-    if (data.status === "rejected") rejected.push({ topicNumber: n,
-      topicTitle: data.topicTitle || TOPIC_TITLES[String(n)],
-      teacherComment: data.teacherComment || "O'qituvchi diktantni qayta ishlashni so'radi.",
-      reviewedAt: data.reviewedAt?.toMillis?.() || null });
   }
-  // Only the continuous, non-rejected sequence counts. This automatically locks later topics.
+  // Only the continuous sequence counts. This automatically locks later topics.
   const completed = [];
   for (let n = 1; n <= 30; n++) {
     const item = byTopic.get(n);
-    if (!item || !["submitted", "approved"].includes(item.status)) break;
+    if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  rejected.sort((a, b) => a.topicNumber - b.topicNumber);
-  return { completed, dictationSubmitted: completed, rejected };
+  return { completed, dictationSubmitted: completed, rejected: [] };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.
