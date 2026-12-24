@@ -584,8 +584,29 @@ const COURSE_PROGRESS_CONFIG = {
   kiboKorean1: { label: "KIBO Korean 1", topicCount: 20 },
   kiboKorean2: { label: "KIBO Korean 2", topicCount: 18 },
   yonsei3: { label: "Yonsei 3", topicCount: 30 },
-  yonsei4: { label: "Yonsei 4", topicCount: 30 }
+  yonsei4: { label: "Yonsei 4", topicCount: 30 },
+  topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true }
 };
+// Test natijalari: { "1": { first, best, last, tries, done } }, foizlarda.
+function cleanScores(value, topicCount) {
+  const out = {}, percent = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+  for (let n = 1; n <= topicCount; n++) {
+    const s = value && typeof value === "object" ? value[n] : null;
+    if (!s || typeof s !== "object") continue;
+    out[n] = { first: percent(s.first), best: percent(s.best), last: percent(s.last),
+      tries: Math.max(1, Math.min(9999, Math.round(Number(s.tries) || 1))), done: s.done === true };
+  }
+  return out;
+}
+function mergeScores(saved, sent) {
+  const out = { ...saved };
+  for (const [n, s] of Object.entries(sent)) {
+    const old = saved[n];
+    out[n] = old ? { first: old.first, best: Math.max(old.best, s.best), last: s.last,
+      tries: Math.max(old.tries, s.tries), done: old.done || s.done } : s;
+  }
+  return out;
+}
 function cleanProgressPayload(value, config) {
   const p = value && typeof value === "object" ? value : {};
   const completedTopics = [...new Set((Array.isArray(p.completedTopics) ? p.completedTopics : [])
@@ -628,6 +649,7 @@ exports.saveStudentCourseProgress = onCall(async (request) => {
         [courseKey]: {
           ...progress,
           completedTopics: mergedCompleted,
+          ...(config.scores ? { scores: mergeScores(cleanScores(existing.scores, config.topicCount), cleanScores(request.data?.progress?.scores, config.topicCount)) } : {}),
           updatedAt: FieldValue.serverTimestamp()
         }
       }
@@ -653,6 +675,7 @@ exports.getStudentCourseProgress = onCall(async (request) => {
       topicCatalog: Array.isArray(course.topicCatalog) ? course.topicCatalog : [],
       activeTopic: course.activeTopic || null,
       repeatWords: Array.isArray(course.repeatWords) ? course.repeatWords : [],
+      ...(COURSE_PROGRESS_CONFIG[courseKey].scores ? { scores: cleanScores(course.scores, COURSE_PROGRESS_CONFIG[courseKey].topicCount) } : {}),
       updatedAt: course.updatedAt?.toMillis?.() || Number(course.clientUpdatedAt) || null
     }
   };
@@ -696,7 +719,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       uid, email: String(access.email || authUser?.email || profile.accountEmail || ""),
       displayName: String(profile.displayName || profile.name || authUser?.displayName || access.email || uid).slice(0,120),
       topicCount: config.topicCount,
-      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts },
+      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
       dictationPractice
     };
   }));

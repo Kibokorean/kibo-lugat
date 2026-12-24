@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIBO EFFECT - TOPIK II 읽기 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#070b17; --bg2:#101a33; --bg3:#172548;
+  --card:rgba(18,28,52,.88); --card2:rgba(27,39,71,.95);
+  --text:#f7f9ff; --muted:#a9b3c8;
+  --border:rgba(255,255,255,.10);
+  --yellow:#f6c453; --yellow2:#ffde83;
+  --green:#35d07f; --red:#ff6476; --blue:#24355d;
+  --shadow:0 14px 38px rgba(0,0,0,.30);
+  --page-bg:
+    radial-gradient(circle at 10% 0%,rgba(246,196,83,.10),transparent 24%),
+    radial-gradient(circle at 90% 100%,rgba(93,135,255,.14),transparent 25%),
+    linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:"Inter","Noto Sans KR",Arial,sans-serif;
+  background:var(--page-bg);
+}
+button{font-family:inherit}
+body.day{
+  --bg1:#f3f4f6; --bg2:#f3f4f6; --bg3:#f3f4f6;
+  --card:#fff; --card2:#fff; --text:#111; --muted:#5f6368;
+  --border:#d9d9d9; --blue:#e9ecef; --shadow:0 2px 8px rgba(0,0,0,.05);
+  --page-bg:#f3f4f6;
+}
+.page-shell{min-height:100vh}
+header{
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; gap:20px;
+  padding:15px 32px; min-height:88px;
+  border-bottom:1px solid var(--border);
+  background:rgba(7,11,23,.88); backdrop-filter:blur(14px);
+}
+body.day header{background:#fff;box-shadow:none}
+.header-left{display:flex;align-items:center;gap:14px;min-width:0}
+.header-logo{
+  width:58px;height:58px;object-fit:cover;border-radius:50%;
+  border:2px solid var(--yellow);background:#000;
+  box-shadow:0 0 15px rgba(246,196,83,.45);flex:none;
+}
+.brand h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.4px}
+.header-tools{
+  margin-left:auto;display:flex;align-items:center;justify-content:flex-end;
+  gap:12px;flex-wrap:nowrap;min-width:0;
+}
+.topik-badge{
+  color:var(--yellow);font-weight:800;font-size:15px;
+  padding:9px 16px;border:1px solid rgba(246,196,83,.25);
+  border-radius:30px;background:rgba(246,196,83,.09);
+  white-space:nowrap;
+}
+body.day .topik-badge{color:#333;background:#f5f5f5;border-color:#d7d7d7}
+.zoom-controls,.mode-button{
+  width:185px;height:56px;padding:5px;border-radius:18px;
+  display:flex;align-items:center;gap:8px;
+  flex:none;
+}
+.zoom-controls{
+  background:#111620;border:1px solid #303746;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+body.day .zoom-controls{background:#f5f5f5;border-color:#d7d7d7;box-shadow:0 2px 7px rgba(0,0,0,.05)}
+.zoom-btn{
+  width:44px;height:44px;border-radius:12px;
+  background:#202530;border:1px solid #3b4352;color:#fff;
+  font-size:24px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+body.day .zoom-btn{background:#fff;color:#222;border-color:#d5d5d5}
+.zoom-value{flex:1;text-align:center;font-size:18px;font-weight:700;color:#d8deea}
+body.day .zoom-value{color:#333}
+.mode-button{
+  width:160px;border:1px solid #303746;background:#111620;color:#fff;
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+body.day .mode-button{background:#f5f5f5;color:#333;border-color:#d7d7d7;box-shadow:0 2px 7px rgba(0,0,0,.05)}
+.mode-icon{
+  width:44px;height:44px;border-radius:12px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:#202530;border:1px solid #3b4352;font-size:21px;
+}
+body.day .mode-icon{background:#fff;color:#333;border-color:#d5d5d5}
+.mode-label{font-size:14px;font-weight:700;white-space:nowrap}
+
+.container{
+  max-width:1450px;margin:auto;padding:28px;
+  display:grid;grid-template-columns:340px 1fr;gap:25px;
+}
+.container.zoom-large{grid-template-columns:1fr!important}
+.container.zoom-large .sidebar{
+  position:relative;top:0;width:100%;grid-column:1;order:-1;
+}
+.container.zoom-large .questions{width:100%;grid-column:1;order:2}
+.sidebar{
+  position:sticky;top:100px;align-self:start;padding:24px;
+  border:1px solid var(--border);border-radius:22px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  box-shadow:var(--shadow);
+}
+.sidebar h2{margin:0 0 14px;color:var(--yellow);font-size:24px;font-weight:800}
+body.day .sidebar h2{color:#111}
+.sidebar p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.progress-box{
+  margin-top:20px;padding:16px;border-radius:16px;
+  border:1px solid rgba(246,196,83,.20);background:rgba(246,196,83,.06);
+}
+.progress-title{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px;font-weight:700}
+.progress-bar{height:11px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.10)}
+body.day .progress-bar{background:#e7e7e7}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f6c453,#ffde83);transition:.25s}
+.progress-info{margin-top:10px;color:var(--yellow2);font-size:13px;font-weight:700}
+body.day .progress-info{color:#8a6700}
+.info-box{
+  margin-top:18px;padding:14px;border:1px solid var(--border);
+  border-radius:14px;color:var(--muted);background:rgba(255,255,255,.03);
+  line-height:1.65;font-size:13px;
+}
+.questions{display:flex;flex-direction:column;gap:18px;min-width:0}
+.question-card{
+  padding:22px;border:1px solid var(--border);border-radius:22px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  box-shadow:var(--shadow);transition:.2s;
+}
+.question-card:hover{transform:translateY(-2px);border-color:rgba(246,196,83,.4)}
+.question-card.is-correct{border-color:rgba(53,208,127,.8)}
+.question-card.is-wrong,.question-card.is-unanswered{border-color:rgba(255,100,118,.8)}
+.question-card.locked .option{cursor:pointer}
+.q-top{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.q-num{
+  width:35px;height:35px;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;color:#1a1608;font-weight:800;
+  background:linear-gradient(135deg,#f6c453,#ffde83);flex:none;
+}
+.q-page{color:var(--muted);font-size:14px}
+.q-status{
+  display:none;margin-left:auto;padding:7px 10px;border-radius:99px;
+  font-size:12px;font-weight:800;white-space:nowrap;
+}
+.q-status.show{display:block}
+.q-status.correct{color:#b7ffd6;background:rgba(53,208,127,.14);border:1px solid rgba(53,208,127,.35)}
+.q-status.wrong{color:#fff;background:#e5485d;border:1px solid #ff7181}
+body.day .q-status.correct{color:#116b3b;background:#eafaf1;border-color:#73d7a2}
+body.day .q-status.wrong{color:#a61d32;background:#fff0f2;border-color:#f0a0aa}
+.q-text{
+  margin-bottom:18px;padding:22px;border:1px solid #e4dccb;
+  border-radius:16px;color:#222;
+  background:#fff;
+  font-size:21px;font-weight:700;line-height:1.7;text-align:center;word-break:keep-all;
+}
+.q-subtext{display:block;margin-top:7px;color:#666;font-size:19px;font-weight:500}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{
+  padding:14px 16px;border:1px solid var(--border);border-radius:13px;
+  color:var(--text);background:rgba(255,255,255,.035);font-size:16px;
+  cursor:pointer;transition:.2s;
+}
+.option:hover{color:#fff;border-color:rgba(246,196,83,.5);background:rgba(246,196,83,.08)}
+body.day .option{background:#fff;color:#222;border-color:#d9d9d9}
+body.day .option:hover{color:#111;background:#f8f8f8;border-color:#bdbdbd}
+.option.selected{color:#181307;font-weight:800;border-color:transparent;background:linear-gradient(135deg,#f6c453,#ffde83)}
+body.day .option.selected{color:#111;background:#e9ecef;border-color:#bfc4ca}
+.option.answer-correct{color:#04160c!important;font-weight:800;border-color:transparent!important;background:linear-gradient(135deg,#35d07f,#91f5bc)!important}
+.option.answer-wrong{color:#fff!important;font-weight:800;border-color:rgba(255,100,118,.7)!important;background:linear-gradient(135deg,#d94256,#ff7181)!important}
+.finish-area,.result-panel{padding:28px;text-align:center;border-radius:22px;box-shadow:var(--shadow)}
+.finish-area{border:1px solid rgba(246,196,83,.22);background:rgba(246,196,83,.06)}
+.finish-area h2{margin:0 0 8px;color:var(--yellow)}
+body.day .finish-area h2{color:#111}
+.finish-area p{color:var(--muted)}
+.btn{
+  padding:13px 20px;border:none;border-radius:11px;color:#1b1608;
+  font:700 16px inherit;cursor:pointer;background:linear-gradient(135deg,#f6c453,#ffde83);transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-green{color:#06160c;background:linear-gradient(135deg,#31d57f,#83f3b6)}
+.btn-blue{color:#fff;background:#24355d;border:1px solid var(--border)}
+body.day .btn-blue{background:#f0f0f0;color:#111;border-color:#d2d2d2}
+.result-panel{
+  border:1px solid rgba(53,208,127,.4);
+  background:radial-gradient(circle at top right,rgba(53,208,127,.12),transparent 28%),linear-gradient(180deg,rgba(25,47,51,.96),rgba(17,33,49,.96));
+}
+body.day .result-panel{background:#fff;border-color:#9bd9b7}
+.result-panel[hidden],.modal[hidden]{display:none}
+.result-title{margin:0 0 18px;color:#b7ffd6;font-size:26px}
+body.day .result-title{color:#176b42}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.score-card{text-align:left;padding:16px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04)}
+body.day .score-card{background:#fff}
+.score-card span{display:block;margin-bottom:7px;color:var(--muted);font-size:13px}
+.score-card strong{font-size:24px}
+.green{color:#35d07f}.red{color:#ff6476}.yellow{color:#f6c453}
+body.day .green{color:#16834d}body.day .red{color:#c52f44}body.day .yellow{color:#9a7200}
+.result-lists{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left}
+.list-card{padding:17px;border:1px solid var(--border);border-radius:16px;background:rgba(0,0,0,.14)}
+body.day .list-card{background:#fafafa}
+.list-card h3{margin:0 0 12px;font-size:15px}
+.good h3{color:var(--green)}.bad h3{color:var(--red)}
+.list-card ul{max-height:270px;overflow:auto;padding-left:20px;margin:0;color:var(--text);font-size:13px;line-height:1.7}
+.result-actions,.modal-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.modal{
+  position:fixed;inset:0;z-index:999;display:flex;justify-content:center;align-items:center;
+  padding:20px;background:rgba(3,6,14,.88);backdrop-filter:blur(8px);
+}
+.modal-content{
+  width:min(750px,100%);max-height:94vh;overflow:auto;padding:20px;
+  border:1px solid var(--border);border-radius:22px;background:#111a31;
+}
+body.day .modal-content{background:#fff;border-color:#d9d9d9}
+.modal-content h2{margin:0 0 8px;color:var(--yellow)}
+body.day .modal-content h2{color:#111}
+.modal-content p{color:var(--muted);font-size:13px;line-height:1.6}
+#resultImage{display:block;width:100%;border-radius:14px;border:1px solid var(--border)}
+body.day #resultImage{background:#fff}
+@media(max-width:1100px){
+  header{gap:12px;padding:14px 20px}
+  .header-tools{gap:8px}
+  .brand h1{font-size:23px}
+}
+@media(max-width:1050px){
+  .container{grid-template-columns:1fr}
+  .sidebar{position:relative;top:0}
+}
+@media(max-width:780px){
+  header{align-items:center;overflow-x:auto}
+  .header-left{flex:none}
+  .header-tools{margin-left:auto;flex:none}
+  .container{padding:18px}
+  .q-text{font-size:20px;padding:17px}
+  .q-subtext{font-size:16px}
+}
+@media(max-width:600px){
+  .options{grid-template-columns:1fr}
+  .score-grid,.result-lists{grid-template-columns:1fr}
+  .header-logo{width:48px;height:48px}
+  .brand h1{font-size:20px}
+}
+
+/* DAY MODE: savolning ichki matn qutisi oq */
+body.day .q-text {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border-color: #d9d9d9 !important;
+  box-shadow: none !important;
+}
+body.day .q-subtext {
+  color: #666666 !important;
+}
+
+
+/* NIGHT MODE — reference ko'rinish */
+body:not(.day) .q-text {
+  background: #202838 !important;
+  color: #f7f9ff !important;
+  border: 1px solid rgba(246, 196, 83, .22) !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+}
+body:not(.day) .q-text .q-subtext {
+  color: #dce3f1 !important;
+}
+body:not(.day) .option {
+  background: #202d4a !important;
+  color: #f7f9ff !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+}
+body:not(.day) .option:hover {
+  background: #263654 !important;
+  border-color: rgba(246,196,83,.45) !important;
+}
+body:not(.day) .option.selected {
+  background: linear-gradient(135deg,#f6c453,#ffde83) !important;
+  color: #181307 !important;
+  border-color: transparent !important;
+}
+
+
+/* MASTER RULE: once the result is shown, answer options are visible but not clickable. */
+.option.review-locked{
+  pointer-events:none !important;
+  cursor:default !important;
+}
+
+
+/* STATUS BADGES — high contrast and clearly visible */
+.q-status.correct{
+  color:#0b6b3a !important;
+  background:#d9f8e8 !important;
+  border:1px solid #48c98a !important;
+  opacity:1 !important;
+}
+.q-status.wrong,
+.q-status.unanswered{
+  color:#a3152b !important;
+  background:#ffe0e5 !important;
+  border:1px solid #ff7b8d !important;
+  opacity:1 !important;
+}
+body:not(.day) .q-status.correct{
+  color:#b9ffd9 !important;
+  background:rgba(53,208,127,.18) !important;
+  border-color:#35d07f !important;
+}
+body:not(.day) .q-status.wrong,
+body:not(.day) .q-status.unanswered{
+  color:#ffd0d7 !important;
+  background:rgba(255,100,118,.18) !important;
+  border-color:#ff6476 !important;
+}
+
+</style>
+<script>const __kiboStorage=(()=>{try{const s=window.localStorage;s.getItem('__kibo_probe__');return s}catch(e){const d={};return{getItem:k=>Object.prototype.hasOwnProperty.call(d,k)?d[k]:null,setItem:(k,v)=>d[k]=String(v),removeItem:k=>delete d[k],clear:()=>Object.keys(d).forEach(k=>delete d[k])}}})()</script><style>.kibo-home{height:56px;padding:0 15px;border:1px solid #303746;border-radius:18px;background:#111620;color:#f6c453;font:800 14px/1 Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}.kibo-home:hover{background:#202530}.day .kibo-home{background:#f5f5f5;border-color:#d7d7d7;color:#333}@media(max-width:700px){.kibo-home{height:42px;padding:0 10px;border-radius:12px;font-size:12px}}</style><style id="kibo-phone-header">.kibo-home{flex:none}.day-mode .kibo-home{background:#f5f5f5;border-color:#d7d7d7;color:#333}@media(max-width:1050px){.container{grid-template-columns:minmax(0,1fr)!important}.sidebar{position:relative!important;top:0!important}}
+@media(max-width:780px){html:not(#z) body header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:9px 10px!important;min-height:0!important;overflow:visible!important}
+html:not(#z) body header .header-left{display:none!important}
+html:not(#z) body header .header-tools,html:not(#z) body header .header-right{display:contents!important}
+html:not(#z) body header .kibo-home{order:1;height:42px!important;padding:0 11px!important;border-radius:12px!important;font-size:13px!important}
+html:not(#z) body header .topik-badge{order:2;display:block!important;flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;padding:0 2px!important;border:0!important;background:none!important;font-size:12px!important;line-height:1.25!important;text-align:center!important;white-space:normal!important}
+html:not(#z) body header .zoom-controls,html:not(#z) body header .zoom-control{order:3;flex:none!important;width:112px!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;position:static!important;height:42px!important;padding:3px!important;margin:0!important;border-radius:12px!important;gap:0!important}
+html:not(#z) body header .zoom-btn{flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;border-radius:9px!important;font-size:19px!important}
+html:not(#z) body header .zoom-value{padding:0!important;letter-spacing:0!important;margin:0!important;flex:1!important;text-align:center!important;white-space:nowrap!important;font-size:12px!important;min-width:0!important;width:auto!important}
+html:not(#z) body header .mode-button,html:not(#z) body header .mode-control{order:4;flex:none!important;width:42px!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;position:static!important;height:42px!important;padding:0!important;margin:0!important;border-radius:12px!important;justify-content:center!important}
+html:not(#z) body header .mode-label{display:none!important}
+html:not(#z) body header .mode-icon{width:34px!important;height:34px!important;border-radius:9px!important}}</style><meta name="robots" content="noindex"><script>if(window.parent===window)location.replace("/");</script></head>
+<body>
+<div class="page-shell">
+
+<header>
+  <div class="header-left">
+    <img class="header-logo" src="topik34/header-logo.png" alt="KIBO Korean Logo" loading="eager" decoding="async">
+    <div class="brand"><h1>KIBO EFFECT</h1></div>
+  </div>
+  <div class="header-tools">
+    <button type="button" class="kibo-home" onclick="parent.postMessage({type:'kibo-home'},'*')">← Testlar</button><div class="topik-badge">TOPIK II 읽기 7</div>
+    <div class="zoom-controls" aria-label="Matn o‘lchami">
+      <button type="button" class="zoom-btn" id="zoomOut" aria-label="Kichraytirish" title="Kichraytirish">−</button>
+      <span class="zoom-value" id="zoomValue">100%</span>
+      <button type="button" class="zoom-btn" id="zoomIn" aria-label="Yaqinlashtirish" title="Yaqinlashtirish">+</button>
+    </div>
+    <button type="button" id="themeToggle" class="mode-button" aria-label="Day mode'ga o'tish" title="Day/Night mode">
+      <span class="mode-icon" id="themeIcon">🌙</span>
+      <span class="mode-label" id="themeLabel">Night mode</span>
+    </button>
+  </div>
+</header>
+
+<div class="container" id="mainContainer">
+  <aside class="sidebar">
+    <h2>Topic Challenge</h2>
+    <p>Berilgan reklama yoki e’lon nimaga oid ekanini toping. Har bir savol uchun eng mos keluvchi javobni tanlang.</p>
+
+    <div class="progress-box">
+      <div class="progress-title">
+        <span>Test bajarilishi</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-info" id="progressInfo">Belgilangan: 0 / 10</div>
+    </div>
+  </aside>
+
+  <main class="questions">
+    <div id="questionsContainer"></div>
+
+    <section class="finish-area">
+      <h2>Test tugadimi?</h2>
+      <p>Javoblarni tekshirish uchun tugmani bosing.</p>
+      <button type="button" class="btn" id="checkBtn">✓ Natijani tekshirish</button>
+    </section>
+
+    <section class="result-panel" id="resultPanel" hidden>
+      <h2 class="result-title">Test natijasi</h2>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <span>To‘g‘ri javoblar</span>
+          <strong class="green" id="correctScore">0 / 10</strong>
+        </div>
+        <div class="score-card">
+          <span>Xato / bo‘sh javoblar</span>
+          <strong class="red" id="wrongScore">0 / 10</strong>
+        </div>
+        <div class="score-card">
+          <span>Natija foizi</span>
+          <strong class="yellow" id="resultPercent">0%</strong>
+        </div>
+      </div>
+
+      <div class="result-lists" id="resultLists"></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-green" id="saveResultBtn">🖼 Natijani rasmga saqlash</button>
+        <button type="button" class="btn btn-blue" id="scrollTopBtn">↑ Tepaga qaytish</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="imageModal" hidden>
+  <div class="modal-content">
+    <h2>Natija rasmi tayyor</h2>
+    <p>PNG rasmni ko‘rib chiqing. Telefoningizda ulashish orqali Galereya/Photos yoki boshqa ilovaga yuborishingiz mumkin.</p>
+    <img id="resultImage" alt="KIBO EFFECT test natijasi">
+    <div class="modal-actions">
+      <button type="button" class="btn btn-green" id="shareBtn">↗ Ulashish</button>
+      <button type="button" class="btn btn-blue" id="downloadBtn">⬇ Yuklab olish</button>
+      <button type="button" class="btn btn-blue" id="closeModalBtn">✕ Yopish</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+
+const letters = ["①","②","③","④"];
+const questionData = [
+      {
+        title: "숲에서 부는 시원한 바람",
+        subtitle: "숲에서 사는 귀여운 동물<br>숲이 없어지면 이 모든 것이 없어집니다.",
+        options: ["환경 보호", "공원 소개", "날씨 정보", "여행 계획"],
+        answer: 0
+      },
+      {
+        title: "쉿!",
+        subtitle: "상대방 목소리까지 들립니다.<br>공공장소에서는 작은 소리도 소음일 수 있습니다.",
+        options: ["전화 예절", "식사 예절", "건강 관리", "안전 관리"],
+        answer: 0
+      },
+      {
+        title: "여러분의 시간과 능력을 이웃에게!",
+        subtitle: "재능이 모이면 꿈이 됩니다.",
+        options: ["봉사 활동", "직업 활동", "체육 활동", "경제 활동"],
+        answer: 0
+      },
+      {
+        title: "“엄마, 잘 다녀왔습니다.”",
+        subtitle: "참 반가운 한마디!<br>우리 아이 학교 다니는 길을 지켜 주세요.",
+        options: ["교통 안전", "전기 절약", "예절 교육", "환경 보호"],
+        answer: 0
+      },
+      {
+        title: "살펴봐요. 숨은 불씨!",
+        subtitle: "다시 봐요. 꺼진 불씨!",
+        options: ["전기 절약", "날씨 정보", "건강 관리", "화재 예방"],
+        answer: 3
+      },
+      {
+        title: "푸른 숲, 맑은 강",
+        subtitle: "다 함께 지켜 가요!",
+        options: ["자연 보호", "시간 절약", "자리 양보", "안전 관리"],
+        answer: 0
+      },
+      {
+        title: "등산할 때 담배와 라이터는 두고 가세요.",
+        subtitle: "작은 실천이 아름다운 산을 지킵니다.",
+        options: ["건강 관리", "전기 절약", "화재 예방", "교통 안전"],
+        answer: 2
+      },
+      {
+        title: "추억은 마음속에, 쓰레기는 가방 안에",
+        subtitle: "건강한 산, 함께 만들어요.",
+        options: ["건강 관리", "화재 예방", "이웃 사랑", "환경 보호"],
+        answer: 3
+      },
+      {
+        title: "웃는 얼굴, 밝은 인사",
+        subtitle: "모두가 기분 좋은 하루의 시작입니다.",
+        options: ["환경 보호", "생활 예절", "건강 관리", "봉사 활동"],
+        answer: 1
+      },
+      {
+        title: "계단으로 다니기! 하루 30분 운동하기!",
+        subtitle: "우리 몸을 위해 실천하세요.",
+        options: ["건강 관리", "안전 운전", "전화 예절", "절약 습관"],
+        answer: 0
+      }
+    ];
+
+const questionsContainer = document.getElementById("questionsContainer");
+const mainContainer = document.getElementById("mainContainer");
+let reviewed = false;
+let resultData = null;
+let resultBlob = null;
+let imageURL = null;
+let zoom = Number(__kiboStorage.getItem("kibo-zoom") || 100);
+
+function answerLabel(question,index){
+  return `${letters[index]} ${question.options[index]}`;
+}
+
+function renderQuestions(){
+  questionsContainer.innerHTML = questionData.map((question,index)=>`
+    <article class="question-card" data-index="${index}">
+      <div class="q-top">
+        <div class="q-num">${index+1}</div>
+        <div class="q-page">Question 7 · Page ${index+1}</div>
+        <div class="q-status" aria-live="polite"></div>
+      </div>
+      <div class="q-text">
+        ${question.title}
+        <span class="q-subtext">${question.subtitle}</span>
+      </div>
+      <div class="options">
+        ${question.options.map((option,optionIndex)=>`
+          <button type="button" class="option" data-choice="${optionIndex}" aria-label="${letters[optionIndex]} ${option}">
+            ${letters[optionIndex]} ${option}
+          </button>
+        `).join("")}
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".option").forEach(option=>{
+    option.addEventListener("click",()=>{
+      const card = option.closest(".question-card");
+      const group = option.parentElement;
+      group.querySelectorAll(".option").forEach(item=>item.classList.remove("selected"));
+      option.classList.add("selected");
+      if(reviewed) resetReview();
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress(){
+  const answered = document.querySelectorAll(".option.selected").length;
+  const total = questionData.length;
+  const percent = total ? Math.round(answered/total*100) : 0;
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("progressInfo").textContent = `Belgilangan: ${answered} / ${total}`;
+}
+
+function resetReview(){
+  reviewed=false;
+  document.querySelectorAll(".option").forEach(option=>{
+    option.classList.remove("review-locked");
+    option.removeAttribute("aria-disabled");
+  });
+  resultData=null;
+  document.querySelectorAll(".question-card").forEach(card=>{
+    card.classList.remove("is-correct","is-wrong","is-unanswered","locked");
+    const status=card.querySelector(".q-status");
+    status.className="q-status";
+    status.textContent="";
+    card.querySelectorAll(".option").forEach(option=>option.classList.remove("answer-correct","answer-wrong"));
+  });
+  document.getElementById("resultPanel").hidden=true;
+  const checkButton=document.getElementById("checkBtn");
+  checkButton.disabled=false;
+  checkButton.textContent="✓ Natijani tekshirish";
+  checkButton.style.opacity="";
+}
+
+function checkResults(){
+  let correct=0, answered=0;
+  const rows=[];
+
+  questionData.forEach((question,index)=>{
+    const card=document.querySelector(`[data-index="${index}"]`);
+    const selected=card.querySelector(".option.selected");
+    const correctOption=card.querySelector(`.option[data-choice="${question.answer}"]`);
+    const status=card.querySelector(".q-status");
+    const selectedIndex=selected ? Number(selected.dataset.choice) : null;
+    if(selected) answered++;
+    const isCorrect=selectedIndex===question.answer;
+
+    correctOption.classList.add("answer-correct");
+
+    if(isCorrect){
+      correct++;
+      card.classList.add("is-correct");
+      status.className="q-status show correct";
+      status.textContent="✓ To‘g‘ri";
+    }else{
+      card.classList.add(selected ? "is-wrong" : "is-unanswered");
+      if(selected) selected.classList.add("answer-wrong");
+      status.className="q-status show wrong";
+      status.textContent=selected
+        ? `✗ Xato · ${letters[selectedIndex]}`
+        : `! Javob berilmadi · ${letters[question.answer]}`;
+    }
+    rows.push({number:index+1,question,selectedIndex,isCorrect});
+  });
+
+  const total=questionData.length;
+  const wrong=total-correct;
+  const percent=total ? Math.round(correct/total*100) : 0;
+  resultData={correct,wrong,total,answered,percent,rows};
+
+  document.getElementById("correctScore").textContent=`${correct} / ${total}`;
+  document.getElementById("wrongScore").textContent=`${wrong} / ${total}`;
+  document.getElementById("resultPercent").textContent=percent+"%";
+
+  const good=rows.filter(row=>row.isCorrect);
+  const bad=rows.filter(row=>!row.isCorrect);
+
+  document.getElementById("resultLists").innerHTML=`
+    <div class="list-card good">
+      <h3>✓ To‘g‘ri savollar (${good.length})</h3>
+      <ul>${good.length ? good.map(row=>`<li><b>${row.number}-savol</b> — ${answerLabel(row.question,row.question.answer)}</li>`).join("") : "<li>To‘g‘ri javob yo‘q.</li>"}</ul>
+    </div>
+    <div class="list-card bad">
+      <h3>✗ Xato yoki bo‘sh savollar (${bad.length})</h3>
+      <ul>${bad.length ? bad.map(row=>`
+        <li><b>${row.number}-savol</b><br>
+        Siz: ${row.selectedIndex===null ? "Javob berilmagan" : answerLabel(row.question,row.selectedIndex)}<br>
+        To‘g‘ri: ${answerLabel(row.question,row.question.answer)}</li>`).join("") : "<li>Barcha javoblar to‘g‘ri. Ajoyib! 🎉</li>"}</ul>
+    </div>`;
+
+  reviewed=true;
+  document.querySelectorAll(".option").forEach(option=>{
+    option.classList.add("review-locked");
+    option.setAttribute("aria-disabled","true");
+  });
+  const checkButton=document.getElementById("checkBtn");
+  checkButton.textContent="✓ Natija tekshirildi";
+  checkButton.disabled=true;
+  document.getElementById("resultPanel").hidden=false;
+
+  setTimeout(()=>document.getElementById("resultPanel").scrollIntoView({behavior:"smooth",block:"start"}),100);
+}
+
+function rounded(ctx,x,y,width,height,radius){
+  ctx.beginPath();
+  ctx.roundRect(x,y,width,height,radius);
+  ctx.fill();
+}
+
+async function createResultImage(){
+  if(!resultData){ alert("Avval natijani tekshiring."); return; }
+  const wrongRows=resultData.rows.filter(row=>!row.isCorrect);
+  const width=1080;
+  const height=760 + wrongRows.length*78;
+  const canvas=document.createElement("canvas");
+  canvas.width=width; canvas.height=height;
+  const ctx=canvas.getContext("2d");
+
+  const bg=ctx.createLinearGradient(0,0,width,height);
+  bg.addColorStop(0,"#091223"); bg.addColorStop(.55,"#15264a"); bg.addColorStop(1,"#10233c");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,width,height);
+
+  ctx.fillStyle="#f6c453"; ctx.font="800 28px Arial";
+  ctx.fillText("KIBO EFFECT • TOPIK II 읽기 7",60,55);
+  ctx.fillStyle="#fff"; ctx.font="800 48px Arial"; ctx.fillText("Test natijasi",60,115);
+  ctx.fillStyle="#aebbd4"; ctx.font="24px Arial";
+  ctx.fillText(`Javob berilgan: ${resultData.answered}/${resultData.total}   •   Natija: ${resultData.percent}%`,60,160);
+
+  ctx.fillStyle="rgba(53,208,127,.18)"; rounded(ctx,60,205,290,100,18);
+  ctx.fillStyle="#b7ffd6"; ctx.font="700 20px Arial"; ctx.fillText("TO‘G‘RI JAVOBLAR",82,225);
+  ctx.fillStyle="#35d07f"; ctx.font="800 34px Arial"; ctx.fillText(`${resultData.correct}/${resultData.total}`,82,265);
+
+  ctx.fillStyle="rgba(255,100,118,.18)"; rounded(ctx,390,205,290,100,18);
+  ctx.fillStyle="#ffd2d8"; ctx.font="700 20px Arial"; ctx.fillText("XATO / BO‘SH",412,225);
+  ctx.fillStyle="#ff6476"; ctx.font="800 34px Arial"; ctx.fillText(`${resultData.wrong}/${resultData.total}`,412,265);
+
+  ctx.fillStyle="rgba(246,196,83,.18)"; rounded(ctx,720,205,290,100,18);
+  ctx.fillStyle="#ffe5a1"; ctx.font="700 20px Arial"; ctx.fillText("NATIJA FOIZI",742,225);
+  ctx.fillStyle="#f6c453"; ctx.font="800 34px Arial"; ctx.fillText(`${resultData.percent}%`,742,265);
+
+  let y=370;
+  ctx.fillStyle="#55e995"; ctx.font="800 27px Arial";
+  ctx.fillText(`✓ TO‘G‘RI SAVOLLAR (${resultData.correct} ta)`,60,y);
+  y+=44;
+  const goodNumbers=resultData.rows.filter(row=>row.isCorrect).map(row=>`Q${row.number}`).join(" • ");
+  ctx.fillStyle="#e4fff0"; ctx.font="23px Arial"; ctx.fillText(goodNumbers || "To‘g‘ri javob yo‘q.",60,y);
+  y+=84;
+  ctx.fillStyle="#ff8492"; ctx.font="800 27px Arial";
+  ctx.fillText(`✗ XATO YOKI BO‘SH SAVOLLAR (${resultData.wrong} ta)`,60,y);
+  y+=48;
+
+  wrongRows.forEach(row=>{
+    const selectedText=row.selectedIndex===null ? "Javob berilmagan" : answerLabel(row.question,row.selectedIndex);
+    const correctText=answerLabel(row.question,row.question.answer);
+    ctx.fillStyle="#ffdce0"; ctx.font="21px Arial"; ctx.fillText(`Q${row.number} — Siz: ${selectedText}`,60,y);
+    y+=30;
+    ctx.fillStyle="#aaffd0"; ctx.fillText(`To‘g‘ri javob: ${correctText}`,85,y);
+    y+=45;
+  });
+
+  ctx.fillStyle="#90a1c4"; ctx.font="18px Arial";
+  ctx.fillText("KIBO EFFECT • Natija avtomatik yaratilgan",60,height-42);
+
+  resultBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(imageURL) URL.revokeObjectURL(imageURL);
+  imageURL=URL.createObjectURL(resultBlob);
+  document.getElementById("resultImage").src=imageURL;
+  document.getElementById("imageModal").hidden=false;
+}
+
+async function downloadImage(){
+  try {
+    let blob = resultBlob;
+    if (!blob && imageURL) { const response = await fetch(imageURL); blob = await response.blob(); }
+    if (!blob) { alert("Avval natija rasmini tayyorlang."); return; }
+    const pngBlob = blob.type === "image/png" ? blob : new Blob([blob], {type:"image/png"});
+    const url = URL.createObjectURL(pngBlob);
+    const a = document.createElement("a"); a.href = url; a.download = "kibo-effect-test-natijasi.png"; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (error) { console.error("PNG yuklashda xatolik:", error); if (imageURL) window.open(imageURL, "_blank"); }
+}
+async function shareImage(){
+  if(!resultBlob) return;
+  const file=new File([resultBlob],"kibo-effect-test-natijasi.png",{type:"image/png"});
+  try{
+    if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+      await navigator.share({title:"KIBO EFFECT natijasi",text:"TOPIK II 읽기 7 test natijasi",files:[file]});
+    }else downloadImage();
+  }catch(error){
+    if(error.name!=="AbortError") downloadImage();
+  }
+}
+
+function applyTheme(){
+  const mode=__kiboStorage.getItem("kibo-theme") || "night";
+  const isDay=mode==="day";
+  document.body.classList.toggle("day",isDay);
+  document.getElementById("themeIcon").textContent=isDay ? "☀️" : "🌙";
+  document.getElementById("themeLabel").textContent=isDay ? "Day mode" : "Night mode";
+  document.getElementById("themeToggle").setAttribute("aria-label",isDay ? "Night mode'ga o'tish" : "Day mode'ga o'tish");
+}
+
+function applyZoom(){
+  zoom=Math.max(80,Math.min(200,Math.round(zoom/10)*10));
+  document.getElementById("zoomValue").textContent=zoom+"%";
+  __kiboStorage.setItem("kibo-zoom",String(zoom));
+  mainContainer.classList.toggle("zoom-large",zoom>=150);
+  document.documentElement.style.setProperty("--kibo-zoom",zoom/100);
+  // CSS zoom makes the complete test area visually scale while preserving sticky header controls.
+  mainContainer.style.zoom=(zoom/100);
+}
+
+document.getElementById("checkBtn").addEventListener("click",checkResults);
+document.getElementById("saveResultBtn").addEventListener("click",createResultImage);
+document.getElementById("downloadBtn").addEventListener("click",downloadImage);
+document.getElementById("shareBtn").addEventListener("click",shareImage);
+document.getElementById("closeModalBtn").addEventListener("click",()=>document.getElementById("imageModal").hidden=true);
+document.getElementById("scrollTopBtn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.getElementById("imageModal").addEventListener("click",event=>{
+  if(event.target.id==="imageModal") document.getElementById("imageModal").hidden=true;
+});
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  const next=document.body.classList.contains("day") ? "night" : "day";
+  __kiboStorage.setItem("kibo-theme",next);
+  applyTheme();
+});
+document.getElementById("zoomOut").addEventListener("click",()=>{zoom-=10;applyZoom();});
+document.getElementById("zoomIn").addEventListener("click",()=>{zoom+=10;applyZoom();});
+
+renderQuestions();
+applyTheme();
+applyZoom();
+updateProgress();
+
+</script>
+<style id="kibo-mobile-iframe-fix">@media (max-width:600px){html,body{min-height:0 !important;}.container{padding-bottom:24px !important;}}</style>
+<script>(function(){function reportHeight(){try{var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);if(window.parent!==window){window.parent.postMessage({type:"kibo-test-height",height:h},"*");}}catch(e){}}window.addEventListener("load",reportHeight);window.addEventListener("resize",reportHeight);if(window.ResizeObserver){new ResizeObserver(reportHeight).observe(document.body);}setTimeout(reportHeight,300);setTimeout(reportHeight,1000);})();</script>
+</body>
+</html>

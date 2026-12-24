@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KIBO EFFECT - TOPIK II 읽기 3-4</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+
+<style>
+    :root{
+      --bg1:#070b17;
+      --bg2:#101a33;
+      --bg3:#172548;
+      --card:rgba(18,28,52,.88);
+      --card2:rgba(27,39,71,.95);
+      --text:#f7f9ff;
+      --muted:#a9b3c8;
+      --border:rgba(255,255,255,.10);
+      --yellow:#f6c453;
+      --yellow2:#ffde83;
+      --green:#35d07f;
+      --red:#ff6476;
+      --blue:#24355d;
+      --shadow:0 14px 38px rgba(0,0,0,.30);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family:"Inter","Noto Sans KR",sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%,rgba(246,196,83,.10),transparent 24%),
+        radial-gradient(circle at 90% 100%,rgba(93,135,255,.14),transparent 25%),
+        linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      padding:15px 32px;
+      border-bottom:1px solid var(--border);
+      background:rgba(7,11,23,.88);
+      backdrop-filter:blur(14px);
+    }
+
+    .header-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .header-logo{
+      width:58px;
+      height:58px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid var(--yellow);
+      background:#000;
+      box-shadow:0 0 15px rgba(246,196,83,.45);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:27px;
+      font-weight:800;
+      letter-spacing:-.4px;
+    }
+
+    .topik-badge{
+      color:var(--yellow);
+      font-weight:800;
+      font-size:15px;
+      padding:9px 16px;
+      border:1px solid rgba(246,196,83,.25);
+      border-radius:30px;
+      background:rgba(246,196,83,.09);
+    }
+
+    .container{
+      max-width:1450px;
+      margin:auto;
+      padding:28px;
+      display:grid;
+      grid-template-columns:340px 1fr;
+      gap:25px;
+    }
+
+    .sidebar{
+      position:sticky;
+      top:100px;
+      align-self:start;
+      padding:24px;
+      border:1px solid var(--border);
+      border-radius:22px;
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      box-shadow:var(--shadow);
+    }
+
+    .sidebar h2{
+      margin:0 0 14px;
+      color:var(--yellow);
+      font-size:24px;
+    }
+
+    .sidebar p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .progress-box{
+      margin-top:20px;
+      padding:16px;
+      border-radius:16px;
+      border:1px solid rgba(246,196,83,.20);
+      background:rgba(246,196,83,.06);
+    }
+
+    .progress-title{
+      display:flex;
+      justify-content:space-between;
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .progress-bar{
+      height:11px;
+      border-radius:99px;
+      overflow:hidden;
+      background:rgba(255,255,255,.10);
+    }
+
+    .progress-fill{
+      width:0%;
+      height:100%;
+      border-radius:inherit;
+      background:linear-gradient(90deg,var(--yellow),var(--yellow2));
+      transition:.25s;
+    }
+
+    .progress-info{
+      margin-top:10px;
+      color:var(--yellow2);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .info-box{
+      margin-top:18px;
+      padding:14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      color:#c9d3e9;
+      background:rgba(255,255,255,.03);
+      line-height:1.65;
+      font-size:13px;
+    }
+
+    .questions{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .question-card{
+      padding:22px;
+      border:1px solid var(--border);
+      border-radius:22px;
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      box-shadow:var(--shadow);
+      transition:.2s;
+    }
+
+    .question-card:hover{
+      transform:translateY(-2px);
+      border-color:rgba(246,196,83,.4);
+    }
+
+    .question-card.is-correct{
+      border-color:rgba(53,208,127,.8);
+    }
+
+    .question-card.is-wrong,
+    .question-card.is-unanswered{
+      border-color:rgba(255,100,118,.8);
+    }
+
+    .q-top{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      margin-bottom:15px;
+    }
+
+    .q-num{
+      width:35px;
+      height:35px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:10px;
+      color:#1a1608;
+      font-weight:800;
+      background:linear-gradient(135deg,var(--yellow),var(--yellow2));
+    }
+
+    .q-page{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .q-status{
+      display:none;
+      margin-left:auto;
+      padding:7px 10px;
+      border-radius:99px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .q-status.show{display:block}
+    .q-status.correct{
+      display:block;
+      color:#087a42;
+      background:#e8fff2;
+      border:1px solid #79dfaa;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 3px 10px rgba(53,208,127,.14);
+      white-space:nowrap;
+    }
+
+    .q-status.wrong{
+      display:block;
+      color:#a81f34;
+      background:#fff0f2;
+      border:1px solid #f08b99;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 3px 10px rgba(255,100,118,.14);
+      white-space:nowrap;
+    }
+
+    body:not(.day-mode) .q-status.correct{
+      color:#b7ffd6;
+      background:rgba(53,208,127,.18);
+      border-color:rgba(53,208,127,.65);
+    }
+
+    body:not(.day-mode) .q-status.wrong{
+      color:#ffd2d8;
+      background:rgba(255,100,118,.18);
+      border-color:rgba(255,100,118,.65);
+    }
+
+    /* Unanswered: clearly visible status badge */
+    .q-status.unanswered{
+      display:block;
+      color:#ffffff;
+      background:#e5485d;
+      border:1px solid #ff7181;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 3px 10px rgba(229,72,93,.22);
+      white-space:nowrap;
+    }
+
+    body.day-mode .q-status.unanswered{
+      color:#a61d32;
+      background:#fff0f2;
+      border:1px solid #f0a0aa;
+      box-shadow:none;
+    }
+
+    .q-text{
+      margin-bottom:18px;
+      font-size:21px;
+      line-height:1.7;
+      word-break:keep-all;
+    }
+
+    .underline{
+      color:var(--yellow2);
+      font-weight:700;
+      text-decoration:underline;
+      text-decoration-thickness:2px;
+      text-underline-offset:6px;
+    }
+
+    .blank{
+      color:var(--yellow);
+      font-weight:800;
+    }
+
+    .options{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .option{
+      padding:14px 16px;
+      border:1px solid var(--border);
+      border-radius:13px;
+      color:#dce4f4;
+      background:rgba(255,255,255,.035);
+      font-size:16px;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .option:hover{
+      color:#fff;
+      border-color:rgba(246,196,83,.5);
+      background:rgba(246,196,83,.08);
+    }
+
+    .option.selected{
+      color:#181307;
+      font-weight:800;
+      border-color:transparent;
+      background:linear-gradient(135deg,var(--yellow),var(--yellow2));
+    }
+
+    .option.answer-correct{
+      color:#04160c!important;
+      font-weight:800;
+      border-color:transparent!important;
+      background:linear-gradient(135deg,#35d07f,#91f5bc)!important;
+    }
+
+    .option.answer-wrong{
+      color:#fff4f5!important;
+      font-weight:800;
+      border-color:rgba(255,100,118,.7)!important;
+      background:linear-gradient(135deg,#d94256,#ff7181)!important;
+    }
+
+    .finish-area,
+    .result-panel{
+      padding:28px;
+      text-align:center;
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .finish-area{
+      border:1px solid rgba(246,196,83,.22);
+      background:rgba(246,196,83,.06);
+    }
+
+    .finish-area h2{
+      margin:0 0 8px;
+      color:var(--yellow);
+    }
+
+    .finish-area p{color:var(--muted)}
+
+    .btn{
+      padding:13px 20px;
+      border:none;
+      border-radius:11px;
+      color:#1b1608;
+      font:700 16px inherit;
+      cursor:pointer;
+      background:linear-gradient(135deg,var(--yellow),var(--yellow2));
+      transition:.2s;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .btn-green{
+      color:#06160c;
+      background:linear-gradient(135deg,#31d57f,#83f3b6);
+    }
+
+    .btn-blue{
+      color:#fff;
+      background:var(--blue);
+      border:1px solid var(--border);
+    }
+
+    .result-panel{
+      border:1px solid rgba(53,208,127,.4);
+      background:
+        radial-gradient(circle at top right,rgba(53,208,127,.12),transparent 28%),
+        linear-gradient(180deg,rgba(25,47,51,.96),rgba(17,33,49,.96));
+    }
+
+    .result-panel[hidden]{display:none}
+
+    .result-title{
+      margin:0 0 18px;
+      color:#b7ffd6;
+      font-size:26px;
+    }
+
+    .score-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .score-card{
+      text-align:left;
+      padding:16px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
+    }
+
+    .score-card span{
+      display:block;
+      margin-bottom:7px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .score-card strong{font-size:24px}
+    .green{color:var(--green)}
+    .red{color:var(--red)}
+    .yellow{color:var(--yellow)}
+
+    .result-lists{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+      text-align:left;
+    }
+
+    .list-card{
+      padding:17px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:rgba(0,0,0,.14);
+    }
+
+    .list-card h3{
+      margin:0 0 12px;
+      font-size:15px;
+    }
+
+    .good h3{color:var(--green)}
+    .bad h3{color:var(--red)}
+
+    .list-card ul{
+      max-height:270px;
+      overflow:auto;
+      padding-left:20px;
+      margin:0;
+      color:#d5ddec;
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    .result-actions,
+    .modal-actions{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:999;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:rgba(3,6,14,.88);
+      backdrop-filter:blur(8px);
+    }
+
+    .modal[hidden]{display:none}
+
+    .modal-content{
+      width:min(750px,100%);
+      max-height:94vh;
+      overflow:auto;
+      padding:20px;
+      border:1px solid var(--border);
+      border-radius:22px;
+      background:#111a31;
+    }
+
+    .modal-content h2{
+      margin:0 0 8px;
+      color:var(--yellow);
+    }
+
+    .modal-content p{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    #resultImage{
+      display:block;
+      width:100%;
+      border-radius:14px;
+      border:1px solid var(--border);
+    }
+
+
+    /* DAY MODE — IELTS-style clean white interface */
+    body.day-mode{
+      --bg1:#f3f4f6;
+      --bg2:#f3f4f6;
+      --bg3:#f3f4f6;
+      --card:#ffffff;
+      --card2:#ffffff;
+      --text:#111111;
+      --muted:#5f6368;
+      --border:#d9d9d9;
+      --blue:#e9ecef;
+      --shadow:0 2px 8px rgba(0,0,0,.05);
+    }
+
+    body.day-mode{
+      background:#f3f4f6;
+      color:#111;
+    }
+
+    body.day-mode header{
+      background:#fff;
+      border-bottom:1px solid #d4d4d4;
+      box-shadow:none;
+    }
+
+    body.day-mode .header-logo{
+      background:#fff;
+      box-shadow:none;
+    }
+
+    body.day-mode .brand h1{
+      color:#111;
+    }
+
+    body.day-mode .topik-badge{
+      color:#333;
+      background:#f5f5f5;
+      border-color:#d7d7d7;
+    }
+
+    body.day-mode .sidebar,
+    body.day-mode .question-card{
+      background:#fff;
+      border:1px solid #d9d9d9;
+      box-shadow:0 2px 7px rgba(0,0,0,.04);
+    }
+
+    body.day-mode .sidebar h2,
+    body.day-mode .finish-area h2{
+      color:#111;
+    }
+
+    body.day-mode .sidebar p,
+    body.day-mode .q-page,
+    body.day-mode .finish-area p,
+    body.day-mode .modal-content p{
+      color:#555;
+    }
+
+    body.day-mode .progress-box{
+      background:#f7f7f7;
+      border:1px solid #dedede;
+    }
+
+    body.day-mode .progress-bar{
+      background:#e5e5e5;
+    }
+
+    body.day-mode .progress-info{
+      color:#555;
+    }
+
+    body.day-mode .info-box{
+      color:#333;
+      background:#f7f7f7;
+      border:1px solid #dedede;
+    }
+
+    body.day-mode .underline{
+      color:#111111;
+    }
+
+    body.day-mode .q-text{
+      color:#111;
+    }
+
+    body.day-mode .blank{
+      color:#111;
+    }
+
+    body.day-mode .option{
+      color:#111;
+      background:#fff;
+      border:1px solid #d5d5d5;
+    }
+
+    body.day-mode .option:hover{
+      color:#111;
+      background:#f5f5f5;
+      border-color:#aaa;
+    }
+
+    body.day-mode .option.selected{
+      color:#111;
+      background:#e9ecef;
+      border-color:#bfc3c7;
+    }
+
+    body.day-mode .finish-area{
+      background:#fff;
+      border:1px solid #d9d9d9;
+    }
+
+    body.day-mode .result-panel{
+      background:#fff;
+      border:1px solid #cfcfcf;
+      color:#111;
+    }
+
+    body.day-mode .result-title{
+      color:#111;
+    }
+
+    body.day-mode .score-card,
+    body.day-mode .list-card{
+      background:#fff;
+      border:1px solid #d9d9d9;
+    }
+
+    body.day-mode .list-card ul{
+      color:#333;
+    }
+
+    body.day-mode .modal{
+      background:rgba(0,0,0,.35);
+    }
+
+    body.day-mode .modal-content{
+      background:#fff;
+      border:1px solid #d9d9d9;
+      box-shadow:0 10px 35px rgba(0,0,0,.15);
+    }
+
+    body.day-mode .btn-blue{
+      color:#111;
+      background:#f0f0f0;
+      border:1px solid #d2d2d2;
+    }
+
+    body.day-mode .theme-toggle{
+      color:#111;
+      background:#fff;
+      border:1px solid #d2d2d2;
+    }
+
+    body.day-mode .theme-toggle:hover{
+      background:#f1f1f1;
+      border-color:#aaa;
+    }
+
+    /* Keep answer feedback visible and high-contrast */
+    body.day-mode .option.answer-correct{
+      color:#04160c!important;
+    }
+
+    body.day-mode .option.answer-wrong{
+      color:#fff!important;
+    }
+
+    @media(max-width:700px){
+      /* Clean rounded Day/Night button */
+    /* Reference-style Day / Night toggle */
+    /* =========================================================
+       HORIZONTAL DAY / NIGHT PILL
+       One active mode at a time — never stacked.
+       ========================================================= */
+
+    /* FORCE: wide horizontal pill, never vertical */
+    .theme-toggle{
+      width:280px !important;
+      height:90px !important;
+      min-width:280px !important;
+      max-width:280px !important;
+      min-height:90px !important;
+      max-height:90px !important;
+      display:flex !important;
+      flex-direction:row !important;
+      flex-wrap:nowrap !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      box-sizing:border-box !important;
+      position:relative !important;
+      padding:5px !important;
+      border-radius:999px !important;
+      border:2px solid rgba(255,255,255,.95) !important;
+      overflow:visible !important;
+      outline:none !important;
+      cursor:pointer !important;
+      appearance:none !important;
+      -webkit-appearance:none !important;
+      font-family:Arial,"Inter",sans-serif !important;
+      box-shadow:0 7px 18px rgba(0,0,0,.18),
+                 inset 0 1px 1px rgba(255,255,255,.32) !important;
+    }
+
+    .theme-toggle-label{
+      position:static !important;
+      flex:1 1 auto !important;
+      width:auto !important;
+      height:auto !important;
+      margin:0 !important;
+      padding:0 18px !important;
+      display:flex !important;
+      flex-direction:row !important;
+      align-items:center !important;
+      white-space:nowrap !important;
+      font-size:23px !important;
+      line-height:1 !important;
+      font-weight:900 !important;
+      letter-spacing:.4px !important;
+      text-transform:uppercase !important;
+      z-index:2 !important;
+    }
+
+    .theme-icon-circle{
+      position:static !important;
+      flex:0 0 70px !important;
+      width:70px !important;
+      min-width:70px !important;
+      max-width:70px !important;
+      height:70px !important;
+      min-height:70px !important;
+      max-height:70px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      margin:0 !important;
+      padding:0 !important;
+      border-radius:50% !important;
+      box-sizing:border-box !important;
+      background:#f8f9fb !important;
+      box-shadow:0 4px 10px rgba(0,0,0,.24),
+                 inset 0 1px 2px rgba(255,255,255,.98) !important;
+      z-index:4 !important;
+    }
+
+    .theme-sun,.theme-moon{
+      width:46px !important;
+      height:46px !important;
+      flex:0 0 46px !important;
+    }
+
+    /* NIGHT: moon LEFT, text RIGHT */
+    .theme-toggle{
+      background:linear-gradient(100deg,#1c2d8e,#3047aa 48%,#59a8df) !important;
+    }
+    .theme-toggle .theme-icon-circle{
+      order:1 !important;
+      color:#416ac5 !important;
+    }
+    .theme-toggle .theme-toggle-label{
+      order:2 !important;
+      justify-content:flex-end !important;
+      color:#eaf4ff !important;
+      text-align:right !important;
+    }
+    .theme-toggle .theme-sun{display:none !important}
+    .theme-toggle .theme-moon{display:block !important}
+
+    /* DAY: text LEFT, sun RIGHT */
+    body.day-mode .theme-toggle{
+      background:linear-gradient(100deg,#f39a00,#ffc000 48%,#ffe21a) !important;
+    }
+    body.day-mode .theme-toggle .theme-toggle-label{
+      order:1 !important;
+      justify-content:flex-start !important;
+      color:#9c5b00 !important;
+      text-align:left !important;
+    }
+    body.day-mode .theme-toggle .theme-icon-circle{
+      order:2 !important;
+      color:#e8ad00 !important;
+    }
+    body.day-mode .theme-toggle .theme-sun{display:block !important}
+    body.day-mode .theme-toggle .theme-moon{display:none !important}
+
+    .theme-toggle *{
+      writing-mode:horizontal-tb !important;
+    }
+
+
+
+    @media(max-width:700px){
+      .theme-toggle{
+        width:52px;
+        height:44px;
+        padding:2px;
+      }
+
+      .theme-toggle-label{
+        display:none;
+      }
+
+      .theme-icon-circle{
+        top:3px;
+        left:3px!important;
+        right:auto!important;
+        width:36px;
+        height:36px;
+      }
+
+      .theme-sun,
+      .theme-moon{
+        width:23px;
+        height:23px;
+      }
+
+      body.day-mode .theme-icon-circle{
+        left:13px!important;
+      }
+    }
+
+    @media(max-width:700px){
+      .theme-toggle{
+        width:46px;
+        height:42px;
+        padding:0;
+        gap:0;
+        border-radius:9999px;
+      }
+
+      .theme-toggle-label{
+        display:none;
+      }
+
+      .theme-toggle-icon{
+        width:22px;
+        height:22px;
+      }
+    }
+
+    @media(max-width:700px){
+      .theme-toggle{min-width:48px;width:48px;height:42px;padding:0;border-radius:13px;}
+      .theme-toggle #themeLabel{display:none;}
+    }
+
+
+    @media(max-width:700px){
+      .theme-toggle{
+        width:280px !important;
+        height:90px !important;
+        min-width:280px !important;
+        max-width:280px !important;
+        min-height:90px !important;
+        max-height:90px !important;
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        justify-content:space-between !important;
+      }
+    }
+
+
+    .zoom-controls{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      padding:4px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:rgba(255,255,255,.04);
+    }
+
+    .zoom-btn{
+      width:34px;
+      height:34px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--border);
+      border-radius:10px;
+      color:var(--text);
+      background:rgba(255,255,255,.06);
+      font:800 22px/1 Arial,sans-serif;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .zoom-btn:hover{
+      background:rgba(246,196,83,.12);
+      border-color:rgba(246,196,83,.45);
+      transform:translateY(-1px);
+    }
+
+    .zoom-value{
+      min-width:52px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    body.day-mode .zoom-controls{
+      background:#fff;
+      border-color:#d5d8db;
+    }
+
+    body.day-mode .zoom-btn{
+      color:#111;
+      background:#f7f8f9;
+      border-color:#d5d8db;
+    }
+
+    body.day-mode .zoom-btn:hover{
+      background:#f1f3f5;
+      border-color:#aeb4b9;
+    }
+
+    @media(max-width:700px){
+      .zoom-controls{
+        gap:4px;
+        padding:3px;
+      }
+      .zoom-btn{
+        width:32px;
+        height:32px;
+      }
+      .zoom-value{
+        min-width:46px;
+        font-size:11px;
+      }
+    }
+
+  
+    /* Large zoom layout: move the instruction/sidebar above the test */
+    .container.zoom-large{
+      grid-template-columns:1fr !important;
+      gap:18px !important;
+    }
+
+    .container.zoom-large .sidebar{
+      position:relative !important;
+      top:0 !important;
+      width:100% !important;
+    }
+
+    .container.zoom-large .questions{
+      width:100% !important;
+    }
+
+    .container.zoom-large .sidebar .info-box{
+      margin-top:12px;
+    }
+
+    @media(max-width:700px){
+      .container.zoom-large{
+        grid-template-columns:1fr !important;
+      }
+    }
+
+  \n/* ===== KIBO MOBILE PHONE MODE ===== */\n@media (max-width:600px){\n html,body{width:100%;max-width:100%;overflow-x:hidden}\n body{font-size:14px}\n header{padding:10px 12px;gap:8px;min-height:64px}\n .header-left{gap:9px;min-width:0;flex:1}\n .header-logo{width:42px;height:42px;flex:none}\n .brand-title{font-size:17px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n .header-tools{gap:5px;flex:none;overflow:visible}\n .topik-badge{display:none}\n .zoom-controls{width:104px;height:42px;padding:3px;border-radius:13px}\n .zoom-btn{width:34px;height:34px;border-radius:9px;font-size:19px}\n .zoom-value{font-size:13px}\n .mode-button{width:42px;height:42px;padding:3px;border-radius:13px;justify-content:center}\n .mode-icon{width:34px;height:34px;border-radius:9px;font-size:17px}\n .mode-label{display:none}\n .container{display:block;width:100%;max-width:none;padding:10px}\n .sidebar{position:relative;top:auto;width:100%;margin-bottom:12px;padding:15px;border-radius:17px}\n .sidebar h2{font-size:19px;margin-bottom:7px}\n .sidebar p{font-size:12px;line-height:1.55}\n .progress-box{margin-top:12px;padding:11px}\n .progress-title{font-size:12px;margin-bottom:7px}\n .progress-bar{height:8px}\n .progress-info{margin-top:7px;font-size:11px}\n .info-box{margin-top:10px;padding:10px;font-size:11px}\n .questions{gap:10px}\n .question-card{width:100%;padding:13px;border-radius:17px}\n .q-top{gap:7px;margin-bottom:9px}\n .q-num{width:29px;height:29px;border-radius:8px;font-size:13px}\n .q-page{font-size:11px}\n .q-status{padding:5px 8px;font-size:10px}\n .q-text{padding:14px 10px;margin-bottom:10px;border-radius:12px;font-size:17px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}\n .q-subtext{margin-top:5px;font-size:13px;line-height:1.45}\n .options{grid-template-columns:1fr;gap:7px}\n .option{width:100%;min-height:44px;padding:11px 12px;border-radius:10px;font-size:14px;line-height:1.4}\n .finish-area{padding:17px 12px;border-radius:17px}\n .finish-area h2{font-size:19px}.finish-area p{font-size:12px;line-height:1.5}.btn{padding:11px 15px;font-size:14px}\n .result-panel{padding:16px 12px;border-radius:17px}\n .result-title{font-size:21px;margin-bottom:12px}\n .score-grid,.result-lists{grid-template-columns:1fr;gap:8px}\n .score-card{padding:12px}.score-card span{font-size:11px}.score-card strong{font-size:20px}\n .list-card{padding:12px}.list-card h3{font-size:13px}.list-card ul{font-size:11px;max-height:220px}\n .modal{padding:10px}.modal-content{width:100%;max-height:94vh;padding:13px;border-radius:17px}\n .modal-content h2{font-size:18px}.modal-content p{font-size:11px}\n #resultImage{max-width:100%;height:auto}\n}\n@media (max-width:380px){\n header{padding:8px 9px}.brand-title{font-size:15px}.header-logo{width:38px;height:38px}\n .zoom-controls{width:94px}.zoom-btn{width:30px;height:30px;font-size:17px}.zoom-value{font-size:12px}\n .mode-button,.mode-icon{width:38px;height:38px}.container{padding:8px}.question-card{padding:11px}\n .q-text{font-size:16px;padding:12px 8px}.option{font-size:13px;padding:10px}\n}\n</style><style id="final-mode-button-fix">
+/* FINAL: ONLY Day/Night button styling */
+.theme-toggle.mode-button,
+body .theme-toggle.mode-button {
+  width: 140px !important;
+  min-width: 140px !important;
+  max-width: 140px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+
+  padding: 0 14px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+
+  background: #171b27 !important;
+  color: #f5f7fb !important;
+  border: 1px solid #343b4b !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.14) !important;
+
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  cursor: pointer !important;
+}
+
+.theme-toggle.mode-button:hover {
+  background: #1d2230 !important;
+}
+
+.theme-toggle.mode-button .mode-icon,
+.theme-toggle.mode-button .mode-label {
+  position: static !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+  white-space: nowrap !important;
+}
+
+.theme-toggle.mode-button .mode-icon {
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+.theme-toggle.mode-button .mode-label {
+  align-items: center !important;
+  justify-content: center !important;
+  font: 700 14px/1 Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #f5f7fb !important;
+}
+
+@media (max-width:700px) {
+  .theme-toggle.mode-button,
+  body .theme-toggle.mode-button {
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+</style>
+<style id="kibo-premium-controls-final">
+/* Matching premium Zoom + Day/Night controls */
+header{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+}
+
+.theme-toggle.mode-button{
+  order:3 !important;
+  width:160px !important;
+  min-width:160px !important;
+  max-width:160px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  padding:5px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  border:1px solid #303746 !important;
+  border-radius:18px !important;
+  background:#111620 !important;
+  color:#f5f7fb !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.22) !important;
+}
+
+.theme-toggle.mode-button .mode-icon{
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  flex:0 0 44px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  border:1px solid #3b4352 !important;
+  border-radius:12px !important;
+  background:#202530 !important;
+  font-size:20px !important;
+  line-height:1 !important;
+}
+
+.theme-toggle.mode-button .mode-label{
+  flex:1 !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:#d8deea !important;
+  font:700 14px/1 Arial,sans-serif !important;
+  white-space:nowrap !important;
+  text-align:left !important;
+}
+
+.zoom-controls{
+  order:4 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:185px !important;
+  min-width:185px !important;
+  max-width:185px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  padding:5px !important;
+  box-sizing:border-box !important;
+  gap:0 !important;
+  border:1px solid #303746 !important;
+  border-radius:18px !important;
+  background:#111620 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.22) !important;
+}
+
+.zoom-btn{
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  flex:0 0 44px !important;
+  padding:0 !important;
+  margin:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  border:1px solid #3b4352 !important;
+  border-radius:12px !important;
+  background:#202530 !important;
+  color:#fff !important;
+  font:800 24px/1 Arial,sans-serif !important;
+}
+
+.zoom-value{
+  flex:1 !important;
+  min-width:0 !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  color:#d8deea !important;
+  font-size:18px !important;
+  font-weight:700 !important;
+}
+
+/* Day mode: same light palette as the TOPIK badge */
+body.day-mode .theme-toggle.mode-button,
+body.day-mode .zoom-controls{
+  background:#f5f5f5 !important;
+  border-color:#d7d7d7 !important;
+  box-shadow:0 2px 7px rgba(0,0,0,.05) !important;
+}
+
+body.day-mode .theme-toggle.mode-button .mode-icon,
+body.day-mode .zoom-btn{
+  background:#fff !important;
+  border-color:#d5d5d5 !important;
+  color:#222 !important;
+}
+
+body.day-mode .theme-toggle.mode-button .mode-label,
+body.day-mode .zoom-value{
+  color:#333 !important;
+}
+
+@media(max-width:700px){
+  header{
+    gap:8px !important;
+  }
+  .theme-toggle.mode-button,
+  .zoom-controls{
+    height:56px !important;
+    min-height:56px !important;
+  }
+}
+</style>
+
+
+<style id="kibo-controls-correct-final">
+/* FINAL CORRECTION: both controls are a matching horizontal pair */
+header{
+  justify-content:flex-start !important;
+  align-items:center !important;
+  gap:12px !important;
+}
+
+/* Day/Night */
+header > .theme-toggle.mode-button{
+  order:3 !important;
+  flex:0 0 160px !important;
+  width:160px !important;
+  min-width:160px !important;
+  max-width:160px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  padding:5px !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  box-sizing:border-box !important;
+  border:1px solid #303746 !important;
+  border-radius:18px !important;
+  background:#111620 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.22) !important;
+  overflow:hidden !important;
+}
+
+header > .theme-toggle.mode-button > .mode-icon{
+  position:static !important;
+  flex:0 0 44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  border:1px solid #3b4352 !important;
+  border-radius:12px !important;
+  background:#202530 !important;
+  color:#fff !important;
+  font-size:20px !important;
+  line-height:1 !important;
+}
+
+header > .theme-toggle.mode-button > .mode-label{
+  position:static !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:block !important;
+  color:#d8deea !important;
+  font:700 14px/44px Arial,sans-serif !important;
+  text-align:left !important;
+  white-space:nowrap !important;
+}
+
+/* Zoom */
+header > .zoom-controls{
+  order:4 !important;
+  flex:0 0 185px !important;
+  width:185px !important;
+  min-width:185px !important;
+  max-width:185px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  padding:5px !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  box-sizing:border-box !important;
+  gap:0 !important;
+  border:1px solid #303746 !important;
+  border-radius:18px !important;
+  background:#111620 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.22) !important;
+}
+
+header > .zoom-controls > .zoom-btn{
+  flex:0 0 44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  border:1px solid #3b4352 !important;
+  border-radius:12px !important;
+  background:#202530 !important;
+  color:#fff !important;
+  font:800 24px/1 Arial,sans-serif !important;
+}
+
+header > .zoom-controls > .zoom-value{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  color:#d8deea !important;
+  font-size:18px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+}
+
+/* Day mode: same soft light-gray language as TOPIK badge */
+body.day-mode header > .theme-toggle.mode-button,
+body.day-mode header > .zoom-controls{
+  background:#f5f5f5 !important;
+  border-color:#d7d7d7 !important;
+  box-shadow:0 2px 7px rgba(0,0,0,.05) !important;
+}
+
+body.day-mode header > .theme-toggle.mode-button > .mode-icon,
+body.day-mode header > .zoom-controls > .zoom-btn{
+  background:#fff !important;
+  border-color:#d5d5d5 !important;
+  color:#222 !important;
+}
+
+body.day-mode header > .theme-toggle.mode-button > .mode-label,
+body.day-mode header > .zoom-controls > .zoom-value{
+  color:#333 !important;
+}
+
+@media(max-width:700px){
+  header{
+    justify-content:flex-start !important;
+    gap:8px !important;
+  }
+  header > .theme-toggle.mode-button{
+    flex-basis:160px !important;
+    width:160px !important;
+    min-width:160px !important;
+    height:56px !important;
+  }
+  header > .zoom-controls{
+    flex-basis:185px !important;
+    width:185px !important;
+    min-width:185px !important;
+    height:56px !important;
+  }
+}
+</style>
+
+
+<style id="kibo-header-layout-final">
+/* HEADER LAYOUT — match the reference:
+   Logo left | TOPIK centered | Zoom right | Day/Night far right */
+header{
+  position:sticky !important;
+  top:0 !important;
+  z-index:100 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  padding:11px 32px !important;
+  box-sizing:border-box !important;
+}
+
+/* KIBO EFFECT stays at the far left */
+header > .header-left{
+  order:1 !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+}
+
+/* TOPIK pill is centered in the header */
+header > .topik-badge{
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  z-index:2 !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+
+/* Zoom sits on the right, immediately before Day/Night */
+header > .zoom-controls{
+  order:3 !important;
+  flex:0 0 185px !important;
+  width:185px !important;
+  min-width:185px !important;
+  max-width:185px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  margin-left:auto !important;
+  margin-right:0 !important;
+}
+
+/* Day/Night is the far-right control */
+header > .theme-toggle.mode-button{
+  order:4 !important;
+  flex:0 0 160px !important;
+  width:160px !important;
+  min-width:160px !important;
+  max-width:160px !important;
+  height:56px !important;
+  min-height:56px !important;
+  max-height:56px !important;
+  margin:0 !important;
+}
+
+/* Keep the two controls separated like the reference */
+header > .zoom-controls + .theme-toggle.mode-button{
+  margin-left:0 !important;
+}
+
+/* Preserve the premium horizontal controls */
+header > .zoom-controls,
+header > .theme-toggle.mode-button{
+  box-sizing:border-box !important;
+}
+
+/* Responsive: keep controls horizontal and allow wrapping only when necessary */
+@media(max-width:900px){
+  header{
+    flex-wrap:wrap !important;
+  }
+
+  header > .topik-badge{
+    position:static !important;
+    transform:none !important;
+    order:2 !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+
+  header > .zoom-controls{
+    margin-left:auto !important;
+  }
+}
+
+@media(max-width:700px){
+  header{
+    padding:10px 14px !important;
+    gap:8px !important;
+  }
+
+  header > .header-left{
+    flex:1 1 auto !important;
+  }
+
+  header > .topik-badge{
+    order:2 !important;
+    flex:0 0 auto !important;
+  }
+
+  header > .zoom-controls{
+    order:3 !important;
+    flex:0 0 185px !important;
+    width:185px !important;
+    min-width:185px !important;
+  }
+
+  header > .theme-toggle.mode-button{
+    order:4 !important;
+    flex:0 0 160px !important;
+    width:160px !important;
+    min-width:160px !important;
+  }
+}
+</style>
+
+<style>
+
+/* ===== KIBO MOBILE PHONE RESPONSIVE FIX ===== */
+@media screen and (max-width: 700px) {
+  * { box-sizing: border-box; }
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+  }
+
+  header, .header, .topbar, .navbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 7px !important;
+  }
+
+  .container, .main-container, .content, .page-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+  }
+
+  /* Main two-column layout -> one column */
+  .container,
+  .main-container,
+  .layout,
+  .content-grid {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .sidebar,
+  aside {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 10px !important;
+  }
+
+  .questions,
+  .question-area,
+  .main-content,
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .question-card,
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 12px !important;
+  }
+
+  .q-text,
+  .question-text,
+  .passage,
+  .reading-text {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    word-break: keep-all !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  .options,
+  .answers,
+  .option-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    gap: 7px !important;
+  }
+
+  .option,
+  .answer-option {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 10px 11px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  img, svg, canvas, video {
+    max-width: 100% !important;
+  }
+
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    word-break: keep-all !important;
+  }
+
+  td, th {
+    overflow-wrap: anywhere !important;
+  }
+
+  .finish-area, .result-panel, .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .score-grid, .result-lists {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Prevent desktop zoom script from forcing a wide layout */
+  .zoom-large,
+  .zoom-large .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .container, .main-container, .content, .page-container {
+    padding: 7px !important;
+  }
+
+  .question-card, .card {
+    padding: 10px !important;
+    border-radius: 14px !important;
+  }
+
+  .q-text,
+  .question-text,
+  .passage,
+  .reading-text {
+    font-size: 15px !important;
+  }
+
+  .option,
+  .answer-option {
+    font-size: 13px !important;
+  }
+}
+
+</style>
+<script>const __kiboStorage=(()=>{try{const s=window.localStorage;s.getItem('__kibo_probe__');return s}catch(e){const d={};return{getItem:k=>Object.prototype.hasOwnProperty.call(d,k)?d[k]:null,setItem:(k,v)=>d[k]=String(v),removeItem:k=>delete d[k],clear:()=>Object.keys(d).forEach(k=>delete d[k])}}})()</script><style>.kibo-home{height:56px;padding:0 15px;border:1px solid #303746;border-radius:18px;background:#111620;color:#f6c453;font:800 14px/1 Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}.kibo-home:hover{background:#202530}.day .kibo-home{background:#f5f5f5;border-color:#d7d7d7;color:#333}@media(max-width:700px){.kibo-home{height:42px;padding:0 10px;border-radius:12px;font-size:12px}}</style><style id="kibo-phone-header">.kibo-home{flex:none}.day-mode .kibo-home{background:#f5f5f5;border-color:#d7d7d7;color:#333}@media(max-width:1050px){.container{grid-template-columns:minmax(0,1fr)!important}.sidebar{position:relative!important;top:0!important}}
+@media(max-width:780px){html:not(#z) body header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:9px 10px!important;min-height:0!important;overflow:visible!important}
+html:not(#z) body header .header-left{display:none!important}
+html:not(#z) body header .header-tools,html:not(#z) body header .header-right{display:contents!important}
+html:not(#z) body header .kibo-home{order:1;height:42px!important;padding:0 11px!important;border-radius:12px!important;font-size:13px!important}
+html:not(#z) body header .topik-badge{order:2;display:block!important;flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;padding:0 2px!important;border:0!important;background:none!important;font-size:12px!important;line-height:1.25!important;text-align:center!important;white-space:normal!important}
+html:not(#z) body header .zoom-controls,html:not(#z) body header .zoom-control{order:3;flex:none!important;width:112px!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;position:static!important;height:42px!important;padding:3px!important;margin:0!important;border-radius:12px!important;gap:0!important}
+html:not(#z) body header .zoom-btn{flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;border-radius:9px!important;font-size:19px!important}
+html:not(#z) body header .zoom-value{padding:0!important;letter-spacing:0!important;margin:0!important;flex:1!important;text-align:center!important;white-space:nowrap!important;font-size:12px!important;min-width:0!important;width:auto!important}
+html:not(#z) body header .mode-button,html:not(#z) body header .mode-control{order:4;flex:none!important;width:42px!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;position:static!important;height:42px!important;padding:0!important;margin:0!important;border-radius:12px!important;justify-content:center!important}
+html:not(#z) body header .mode-label{display:none!important}
+html:not(#z) body header .mode-icon{width:34px!important;height:34px!important;border-radius:9px!important}}</style><meta name="robots" content="noindex"><script>if(window.parent===window)location.replace("/");</script></head>
+<body>
+<header>
+<div class="header-left">
+<!-- PASTE_BASE64_LOGO_HERE o'rniga Base64 logoni qo'ying -->
+<img alt="KIBO Korean Logo" class="header-logo" src="topik34/header-logo.png"/>
+<div class="brand">
+<h1>KIBO EFFECT</h1>
+</div>
+</div>
+<button type="button" class="kibo-home" onclick="parent.postMessage({type:'kibo-home'},'*')">← Testlar</button><div class="topik-badge">TOPIK II 읽기 3-4</div>
+<button aria-label="Switch to day mode" class="theme-toggle mode-button" id="themeToggle" type="button">
+<span class="mode-icon" id="themeIcon">☀️</span>
+<span class="mode-label" id="themeLabel">Day mode</span>
+</button>
+
+      <div class="zoom-controls" aria-label="Matn o‘lchami">
+        <button type="button" class="zoom-btn" id="zoomOut" title="Uzoqlashtirish" aria-label="Uzoqlashtirish">−</button>
+        <span class="zoom-value" id="zoomValue">100%</span>
+        <button type="button" class="zoom-btn" id="zoomIn" title="Yaqinlashtirish" aria-label="Yaqinlashtirish">+</button>
+      </div>
+
+  </header>
+<div class="container">
+<aside class="sidebar">
+<h2>Meaning Challenge</h2>
+<p>
+        Quyidagi tagi chizilgan qism bilan ma’nosi eng yaqin bo‘lgan variantni tanlang.
+      </p>
+<p>Har bir savol 2 ball. Jami 24 ta savol.</p>
+<div class="progress-box">
+<div class="progress-title">
+<span>Test bajarilishi</span>
+<span id="progressPercent">0%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="progress-info" id="progressInfo">
+          Belgilangan: 0 / 24
+        </div>
+</div>
+</aside>
+<main class="questions">
+<div id="questionsContainer"></div>
+<section class="finish-area">
+<h2>Test tugadimi?</h2>
+<p>Javoblaringizni tekshirish uchun tugmani bosing.</p>
+<button class="btn" id="checkBtn">✓ Natijani tekshirish</button>
+</section>
+<section class="result-panel" hidden="" id="resultPanel">
+<h2 class="result-title">Test natijasi</h2>
+<div class="score-grid">
+<div class="score-card">
+<span>To‘g‘ri javoblar</span>
+<strong class="green" id="correctScore">0 / 24</strong>
+</div>
+<div class="score-card">
+<span>Xato / bo‘sh javoblar</span>
+<strong class="red" id="wrongScore">0 / 24</strong>
+</div>
+<div class="score-card">
+<span>Natija foizi</span>
+<strong class="yellow" id="resultPercent">0%</strong>
+</div>
+</div>
+<div class="result-lists" id="resultLists"></div>
+<div class="result-actions">
+<button class="btn btn-green" id="saveResultBtn">
+            🖼 Natijani rasmga saqlash
+          </button>
+<button class="btn btn-blue" id="scrollTopBtn">
+            ↑ Tepaga qaytish
+          </button>
+</div>
+</section>
+</main>
+</div>
+<div class="modal" hidden="" id="imageModal">
+<div class="modal-content">
+<h2>Natija rasmi tayyor</h2>
+<p>
+        Telefonda <b>Share / Galereyaga saqlash</b> tugmasi orqali rasmni
+        Gallery yoki Photos ilovasiga saqlashingiz mumkin.
+      </p>
+<img alt="Test natijasi" id="resultImage"/>
+<div class="modal-actions">
+<button class="btn btn-green" id="shareBtn">
+          📲 Share / Galereyaga saqlash
+        </button>
+<button class="btn" id="downloadBtn">
+          ⬇ Rasmni yuklab olish
+        </button>
+<button class="btn btn-blue" id="closeModalBtn">
+          Yopish
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const letters = ["①","②","③","④"];
+
+    const questionData = [
+      ["어제 본 공연은 눈물이 날 정도로 감동적이었다.","날 정도로",["날 만큼","날까 봐","나는 대로","나는 대신에"],0,1],
+      ["두 사람은 오랫동안 알고 지냈지만 직장 동료 사이일 뿐이다.","사이일 뿐이다",["사이에 불과하다","사이라면 좋겠다","사이일지도 모른다","사이라고 볼 수 없다"],0,1],
+      ["먹구름이 몰려오는 걸 보니 비가 올 모양이다.","올 모양이다",["오기도 한다","올 것만 같다","올 리가 없다","온 적이 없다"],1,2],
+      ["다른 옷가게에 가 봐야 값은 여기와 비슷할 것이다.","가 봐야",["간다고 해도","간다고 치고","갈지도 몰라서","가기는 하지만"],0,2],
+      ["서둘러 나온 탓에 책상 위에 있는 지갑을 안 가지고 나왔다.","서둘러 나온 탓에",["나오는 김에","나오는 사이에","나오는 바람에","나오는 대신에"],2,3],
+      ["후배가 한 잘못을 알고 있었지만 미안해할까 봐 모르는 척했다.","모르는 척했다",["모르는 체했다","모르는 듯했다","모르는 편이다","모르기 마련이다"],0,3],
+      ["아기가 자고 있어서 깨지 않게 조용히 방 안으로 들어갔다.","깨지 않게",["깨지 않는지","깨지 않도록","깨지 않더니","깨지 않느라"],1,4],
+      ["한국어 실력을 늘리고자 한국 신문과 방송을 자주 봤다.","늘리고자",["늘리기 위해서","늘리기 무섭게","늘리는 대신에","늘리는 반면에"],0,4],
+      ["아침에 늦게 일어나는 바람에 기차를 놓쳤다.","일어나는 바람에",["일어난 탓에","일어난 김에","일어나는 대신","일어나는 대로"],0,5],
+      ["경기에서 이기고 지는 것은 연습하기에 달려 있다.","연습하기에 달려 있다",["연습할 따름이다","연습할 모양이다","연습하기 나름이다","연습하기 십상이다"],2,5],
+      ["계속 웃고 다니는 걸 보니 좋은 일이 있나 보다.","있나 보다",["있는 척한다","있을 뿐이다","있을 지경이다","있는 모양이다"],3,6],
+      ["다음 주가 개강이니 방학도 다 끝난 거나 마찬가지이다.","끝난 거나 마찬가지이다",["끝난 셈이다","끝난 탓이다","끝나기 마련이다","끝나기 나름이다"],0,6],
+      ["동생은 차를 타기만 하면 멀미를 한다.","타기만 하면",["탈 만해서","타는 탓에","탈 때마다","타는 동안"],2,7],
+      ["이 컴퓨터는 낡아서 수리해 봐야 오래 쓰기 어렵다.","수리해 봐야",["수리해 보니까","수리하는 대로","수리하는 바람에","수리한다고 해도"],3,7],
+      ["정부는 일자리를 늘리고자 새로운 정책을 수립했다.","늘리고자",["늘리자마자","늘리더라도","늘리는 대신","늘리기 위해"],3,8],
+      ["태어난 지 얼마 안 되어 서울로 왔으니 서울이 고향인 셈이다.","고향인 셈이다",["고향일 뿐이다","고향이면 좋겠다","고향일 리가 없다","고향이나 마찬가지이다"],3,8],
+      ["시험이 시작되자 교실은 숨소리가 들릴 만큼 조용해졌다.","들릴 만큼",["들리다가","들리더라도","들릴 정도로","들릴 때까지"],2,9],
+      ["집의 분위기는 꾸미기 나름이다.","꾸미기 나름이다",["꾸밀 만하다","꾸미기가 쉽다","꾸밀 수도 있다","꾸미기에 달려 있다"],3,9],
+      ["어려운 이웃을 돕고자 매년 봉사 활동에 참여하고 있다.","돕고자",["돕기 위해서","돕는 대신에","돕기 무섭게","돕는 바람에"],0,10],
+      ["지난 3년 동안 영화를 한 편 봤으니 거의 안 본 셈이다.","본 셈이다",["본 척했다","보기 나름이다","볼 수밖에 없었다","본 거나 마찬가지이다"],3,10],
+      ["버스를 잘못 타는 바람에 수업에 늦었다.","타는 바람에",["탄 탓에","타는 김에","탄 반면에","타는 대신에"],0,11],
+      ["회의가 길어져서 약속 시간을 미뤄야만 했다.","미뤄야만 했다",["미루기만 했다","미룰 줄 몰랐다","미루기가 어려웠다","미룰 수밖에 없었다"],3,11],
+      ["지금 출발하지 않으면 약속 시간에 늦을지도 모른다.","늦을지도 모른다",["늦는 셈이다","늦어도 된다","늦을 리가 없다","늦을 수도 있다"],3,12],
+      ["전문가들이 예상한 대로 농산물 가격이 떨어지고 있다.","예상한 대로",["예상한 탓에","예상하는 동안에","예상하기만 하면","예상한 것과 같이"],3,12]
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    let reviewed = false;
+    let resultData = null;
+    let resultBlob = null;
+    let imageURL = null;
+
+    function renderQuestions(){
+      questionsContainer.innerHTML = questionData.map((q,i)=>{
+        const text = q[0].replace(q[1], `<span class="underline">${q[1]}</span>`);
+
+        return `
+          <article class="question-card" data-index="${i}">
+            <div class="q-top">
+              <div class="q-num">${i+1}</div>
+              <div class="q-page">Page ${q[4]} · Question ${i % 2 === 0 ? 3 : 4}</div>
+              <div class="q-status"></div>
+            </div>
+
+            <div class="q-text">${text}</div>
+
+            <div class="options">
+              ${q[2].map((option,n)=>`
+                <div class="option" data-choice="${n}">
+                  ${letters[n]} ${option}
+                </div>
+              `).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".option").forEach(option=>{
+        option.addEventListener("click",()=>{
+          /* Natija chiqgandan keyin variant ishlamaydi */
+          if(reviewed) return;
+
+          const group = option.parentElement;
+          group.querySelectorAll(".option").forEach(item=>{
+            item.classList.remove("selected");
+          });
+
+          option.classList.add("selected");
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress(){
+      const answered = document.querySelectorAll(".option.selected").length;
+      const percent = Math.round(answered / questionData.length * 100);
+
+      document.getElementById("progressFill").style.width = percent + "%";
+      document.getElementById("progressPercent").textContent = percent + "%";
+      document.getElementById("progressInfo").textContent =
+        `Belgilangan: ${answered} / ${questionData.length}`;
+    }
+
+    function answerLabel(question,index){
+      return `${letters[index]} ${question[2][index]}`;
+    }
+
+    function checkResults(){
+      /* Bir marta tekshirilgandan keyin tugma qayta ishlamaydi */
+      if(reviewed) return;
+
+      let correct = 0;
+      let answered = 0;
+      const rows = [];
+
+      questionData.forEach((q,i)=>{
+        const card = document.querySelector(`[data-index="${i}"]`);
+        const selected = card.querySelector(".option.selected");
+        const correctOption = card.querySelector(`[data-choice="${q[3]}"]`);
+        const status = card.querySelector(".q-status");
+
+        let selectedIndex = null;
+
+        if(selected){
+          selectedIndex = Number(selected.dataset.choice);
+          answered++;
+        }
+
+        const isCorrect = selectedIndex === q[3];
+
+        correctOption.classList.add("answer-correct");
+
+        if(isCorrect){
+          correct++;
+          card.classList.add("is-correct");
+
+          status.className = "q-status show correct";
+          status.textContent = "✓ To‘g‘ri";
+        }else{
+          card.classList.add(selected ? "is-wrong" : "is-unanswered");
+
+          if(selected){
+            selected.classList.add("answer-wrong");
+          }
+
+          if(selected){
+            status.className = "q-status show wrong";
+            status.textContent = `✗ Xato · ${letters[selectedIndex]}`;
+          }else{
+            status.className = "q-status show unanswered";
+            status.textContent = `! Javob berilmadi · ${letters[q[3]]}`;
+          }
+        }
+
+        /* Savolni bloklash */
+        card.classList.add("locked");
+
+        rows.push({
+          number:i+1,
+          question:q,
+          selectedIndex,
+          isCorrect
+        });
+      });
+
+      const total = questionData.length;
+      const wrong = total - correct;
+      const percent = Math.round(correct / total * 100);
+
+      resultData = {correct,wrong,total,answered,percent,rows};
+
+      document.getElementById("correctScore").textContent = `${correct} / ${total}`;
+      document.getElementById("wrongScore").textContent = `${wrong} / ${total}`;
+      document.getElementById("resultPercent").textContent = percent + "%";
+
+      const good = rows.filter(row=>row.isCorrect);
+      const bad = rows.filter(row=>!row.isCorrect);
+
+      document.getElementById("resultLists").innerHTML = `
+        <div class="list-card good">
+          <h3>✓ To‘g‘ri savollar (${good.length})</h3>
+          <ul>
+            ${
+              good.length
+              ? good.map(row=>`
+                <li>
+                  <b>${row.number}-savol</b> —
+                  ${answerLabel(row.question,row.question[3])}
+                </li>
+              `).join("")
+              : "<li>To‘g‘ri javob yo‘q.</li>"
+            }
+          </ul>
+        </div>
+
+        <div class="list-card bad">
+          <h3>✗ Xato yoki bo‘sh savollar (${bad.length})</h3>
+          <ul>
+            ${
+              bad.length
+              ? bad.map(row=>`
+                <li>
+                  <b>${row.number}-savol</b><br>
+                  Siz: ${
+                    row.selectedIndex === null
+                    ? "Javob berilmagan"
+                    : answerLabel(row.question,row.selectedIndex)
+                  }<br>
+                  To‘g‘ri: ${answerLabel(row.question,row.question[3])}
+                </li>
+              `).join("")
+              : "<li>Barcha javoblar to‘g‘ri. Ajoyib! 🎉</li>"
+            }
+          </ul>
+        </div>
+      `;
+
+      reviewed = true;
+      document.getElementById("checkBtn").textContent = "✓ Natija tekshirildi";
+      document.getElementById("checkBtn").style.opacity = ".6";
+      document.getElementById("checkBtn").style.cursor = "not-allowed";
+
+      document.getElementById("resultPanel").hidden = false;
+
+      setTimeout(()=>{
+        document.getElementById("resultPanel").scrollIntoView({
+          behavior:"smooth",
+          block:"start"
+        });
+      },100);
+    }
+
+    function rounded(ctx,x,y,w,h,r){
+      ctx.beginPath();
+      ctx.roundRect(x,y,w,h,r);
+      ctx.fill();
+    }
+
+    async function createResultImage(){
+      if(!resultData){
+        alert("Avval natijani tekshiring.");
+        return;
+      }
+
+      const wrongRows = resultData.rows.filter(row=>!row.isCorrect);
+      const width = 1080;
+      const height = 760 + wrongRows.length * 78;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0,0,width,height);
+      bg.addColorStop(0,"#091223");
+      bg.addColorStop(.55,"#15264a");
+      bg.addColorStop(1,"#10233c");
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0,0,width,height);
+
+      ctx.fillStyle = "#f6c453";
+      ctx.font = "800 28px Arial";
+      ctx.fillText("KIBO EFFECT • TOPIK II 읽기 3-4",60,55);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 48px Arial";
+      ctx.fillText("Test natijasi",60,115);
+
+      ctx.fillStyle = "#aebbd4";
+      ctx.font = "24px Arial";
+      ctx.fillText(
+        `Javob berilgan: ${resultData.answered}/${resultData.total}   •   Natija: ${resultData.percent}%`,
+        60,160
+      );
+
+      ctx.fillStyle = "rgba(53,208,127,.18)";
+      rounded(ctx,60,205,290,100,18);
+
+      ctx.fillStyle = "#b7ffd6";
+      ctx.font = "700 20px Arial";
+      ctx.fillText("TO‘G‘RI JAVOBLAR",82,225);
+
+      ctx.fillStyle = "#35d07f";
+      ctx.font = "800 34px Arial";
+      ctx.fillText(`${resultData.correct}/${resultData.total}`,82,265);
+
+      ctx.fillStyle = "rgba(255,100,118,.18)";
+      rounded(ctx,390,205,290,100,18);
+
+      ctx.fillStyle = "#ffd2d8";
+      ctx.font = "700 20px Arial";
+      ctx.fillText("XATO / BO‘SH",412,225);
+
+      ctx.fillStyle = "#ff6476";
+      ctx.font = "800 34px Arial";
+      ctx.fillText(`${resultData.wrong}/${resultData.total}`,412,265);
+
+      ctx.fillStyle = "rgba(246,196,83,.18)";
+      rounded(ctx,720,205,290,100,18);
+
+      ctx.fillStyle = "#ffe5a1";
+      ctx.font = "700 20px Arial";
+      ctx.fillText("NATIJA FOIZI",742,225);
+
+      ctx.fillStyle = "#f6c453";
+      ctx.font = "800 34px Arial";
+      ctx.fillText(`${resultData.percent}%`,742,265);
+
+      let y = 370;
+
+      ctx.fillStyle = "#55e995";
+      ctx.font = "800 27px Arial";
+      ctx.fillText(`✓ TO‘G‘RI SAVOLLAR (${resultData.correct} ta)`,60,y);
+
+      y += 44;
+
+      const goodNumbers = resultData.rows
+        .filter(row=>row.isCorrect)
+        .map(row=>`Q${row.number}`)
+        .join(" • ");
+
+      ctx.fillStyle = "#e4fff0";
+      ctx.font = "23px Arial";
+      ctx.fillText(goodNumbers || "To‘g‘ri javob yo‘q.",60,y);
+
+      y += 84;
+
+      ctx.fillStyle = "#ff8492";
+      ctx.font = "800 27px Arial";
+      ctx.fillText(`✗ XATO YOKI BO‘SH SAVOLLAR (${resultData.wrong} ta)`,60,y);
+
+      y += 48;
+
+      wrongRows.forEach(row=>{
+        const selectedText = row.selectedIndex === null
+          ? "Javob berilmagan"
+          : answerLabel(row.question,row.selectedIndex);
+
+        const correctText = answerLabel(row.question,row.question[3]);
+
+        ctx.fillStyle = "#ffdce0";
+        ctx.font = "21px Arial";
+        ctx.fillText(`Q${row.number} — Siz: ${selectedText}`,60,y);
+
+        y += 30;
+
+        ctx.fillStyle = "#aaffd0";
+        ctx.fillText(`To‘g‘ri javob: ${correctText}`,85,y);
+
+        y += 45;
+      });
+
+      ctx.fillStyle = "#90a1c4";
+      ctx.font = "18px Arial";
+      ctx.fillText("KIBO EFFECT • Natija avtomatik yaratilgan",60,height-42);
+
+      resultBlob = await new Promise(resolve=>{
+        canvas.toBlob(resolve,"image/png");
+      });
+
+      if(imageURL) URL.revokeObjectURL(imageURL);
+
+      imageURL = URL.createObjectURL(resultBlob);
+      document.getElementById("resultImage").src = imageURL;
+      document.getElementById("imageModal").hidden = false;
+    }
+
+    function downloadImage(){
+      if(!imageURL) return;
+
+      const link = document.createElement("a");
+      link.href = imageURL;
+      link.download = "kibo-effect-topik-3-4-natijasi.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    async function shareImage(){
+      if(!resultBlob) return;
+
+      const file = new File(
+        [resultBlob],
+        "kibo-effect-topik-3-4-natijasi.png",
+        {type:"image/png"}
+      );
+
+      try{
+        if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+          await navigator.share({
+            title:"KIBO EFFECT natijasi",
+            text:"TOPIK II 읽기 3-4 test natijasi",
+            files:[file]
+          });
+        }else{
+          downloadImage();
+        }
+      }catch(error){
+        if(error.name !== "AbortError"){
+          downloadImage();
+        }
+      }
+    }
+
+    document.getElementById("checkBtn").addEventListener("click",checkResults);
+    document.getElementById("saveResultBtn").addEventListener("click",createResultImage);
+    document.getElementById("downloadBtn").addEventListener("click",downloadImage);
+    document.getElementById("shareBtn").addEventListener("click",shareImage);
+
+    document.getElementById("closeModalBtn").addEventListener("click",()=>{
+      document.getElementById("imageModal").hidden = true;
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click",()=>{
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    document.getElementById("imageModal").addEventListener("click",event=>{
+      if(event.target.id === "imageModal"){
+        document.getElementById("imageModal").hidden = true;
+      }
+    });
+
+
+    // Day/Night mode
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(mode){
+      const isDay = mode === "day";
+      document.body.classList.toggle("day-mode", isDay);
+      themeIcon.textContent = isDay ? "☀️" : "🌙";
+      themeLabel.textContent = isDay ? "Day mode" : "Night mode";
+      themeToggle.setAttribute(
+        "aria-label",
+        isDay ? "Switch to night mode" : "Switch to day mode"
+      );
+      __kiboStorage.setItem("kibo-theme", mode);
+    }
+
+    themeToggle.addEventListener("click",()=>{
+      applyTheme(document.body.classList.contains("day-mode") ? "night" : "day");
+    });
+
+    applyTheme(__kiboStorage.getItem("kibo-theme") || "night");
+
+    renderQuestions();
+    updateProgress();
+  </script>
+
+  <script>
+    (() => {
+      const zoomIn = document.getElementById('zoomIn');
+      const zoomOut = document.getElementById('zoomOut');
+      const zoomValue = document.getElementById('zoomValue');
+
+      if (!zoomIn || !zoomOut || !zoomValue) return;
+
+      const MIN_ZOOM = 80;
+      const MAX_ZOOM = 200;
+      const STEP = 10;
+      let zoom = 100;
+
+      const container = document.querySelector('.container');
+
+      function applyZoom(){
+        document.body.style.zoom = `${zoom}%`;
+        zoomValue.textContent = `${zoom}%`;
+
+        // At 150% and above, move the instruction/sidebar to the top
+        // so the question/test area gets the main vertical space.
+        if(container){
+          const large = zoom >= 150;
+          container.classList.toggle('zoom-large', large);
+
+          if(large){
+            container.style.gridTemplateColumns = '1fr';
+            container.style.display = 'grid';
+
+            const sidebar = container.querySelector('.sidebar');
+            const questions = container.querySelector('.questions');
+
+            if(sidebar){
+              sidebar.style.position = 'relative';
+              sidebar.style.top = '0';
+              sidebar.style.width = '100%';
+              sidebar.style.gridColumn = '1';
+              sidebar.style.order = '-1';
+            }
+
+            if(questions){
+              questions.style.width = '100%';
+              questions.style.gridColumn = '1';
+              questions.style.order = '2';
+            }
+          }else{
+            container.style.gridTemplateColumns = '';
+            container.style.display = '';
+
+            const sidebar = container.querySelector('.sidebar');
+            const questions = container.querySelector('.questions');
+
+            if(sidebar){
+              sidebar.style.position = '';
+              sidebar.style.top = '';
+              sidebar.style.width = '';
+              sidebar.style.gridColumn = '';
+              sidebar.style.order = '';
+            }
+
+            if(questions){
+              questions.style.width = '';
+              questions.style.gridColumn = '';
+              questions.style.order = '';
+            }
+          }
+        }
+
+        zoomIn.disabled = zoom >= MAX_ZOOM;
+        zoomOut.disabled = zoom <= MIN_ZOOM;
+        zoomIn.style.opacity = zoom >= MAX_ZOOM ? '.45' : '1';
+        zoomOut.style.opacity = zoom <= MIN_ZOOM ? '.45' : '1';
+      }
+
+      zoomIn.addEventListener('click', () => {
+        zoom = Math.min(MAX_ZOOM, zoom + STEP);
+        applyZoom();
+      });
+
+      zoomOut.addEventListener('click', () => {
+        zoom = Math.max(MIN_ZOOM, zoom - STEP);
+        applyZoom();
+      });
+
+      applyZoom();
+    })();
+  </script>
+
+</body>
+</html>
