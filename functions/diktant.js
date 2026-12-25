@@ -2,7 +2,7 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldPath, FieldValue } = require("firebase-admin/firestore");
 
-// true qilinsa, mavzu faqat "Eshitib yozish mashqi" oxirigacha qilingandan keyin tugaydi.
+// Mavzu faqat diktant ("Eshitib yozish mashqi") oxirigacha yozilgandan keyin tugaydi. Oldin tugagan mavzularga ta'sir qilmaydi.
 const DICTATION_PRACTICE_REQUIRED = true;
 
 const TOPIC_COUNT = 30;
@@ -56,6 +56,11 @@ function mergePractice(previous, input) {
   const result = { total, written, score, done, wrong: toPartIndexes(input.wrong, total),
     tries: toTries(input.tries, total), updatedAt: Date.now() };
   if (!done) {
+    // Chala diktant boshqa qurilmada davom etishi uchun: birinchi urinish foizlari va o'tilgan qismlar.
+    const scores = input.scores && typeof input.scores === "object" ? input.scores : {};
+    result.scores = { ...Object.fromEntries(toPartIndexes(Object.keys(scores), total).map((i) => [i, toInteger(scores[i], 100)])), ...(old?.scores || {}) };
+    result.passed = toPartIndexes([...toPartIndexes(input.passed, total), ...(old?.passed || [])], total);
+    result.written = Math.max(written, result.passed.length);
     result.stuck = Number.isInteger(input.stuck) && input.stuck >= 0 && input.stuck < total ? input.stuck : null;
     return result;
   }
@@ -77,7 +82,47 @@ function mergePractice(previous, input) {
 // topics: o'quvchining o'z natijalari; teacherDone: o'qituvchi bajarilgan deb belgilagan mavzular (foizsiz).
 async function readDictationPractice(uid, courseKey) {
   const data = (await practiceRef(uid, courseKey).get()).data() || {};
-  return { topics: data.topics || {}, teacherDone: Array.isArray(data.teacherDone) ? data.teacherDone : [] };
+  const topics = data.topics || {};
+  const drafts = Object.fromEntries(Object.entries(topics).filter(([, x]) => x?.done !== true && x?.passed?.length)
+    .map(([n, x]) => [n, { total: x.total, scores: x.scores || {}, passed: x.passed, tries: x.tries || {} }]));
+  return { topics, drafts, done: Object.keys(topics).filter((n) => topics[n]?.done === true).map(Number),
+    teacherDone: Array.isArray(data.teacherDone) ? data.teacherDone : [] };
+}
+
+// Test xatosiz yozilganmi? Oxirgi javobdan keyin "Natijani ko'rish" bosilmagan bo'lsa ham hisobga olinadi.
+function isTestPassed(test) {
+  if (test.completed === true) return test.passed === true;
+  return Array.isArray(test.indices) && test.indices.length > 0 && test.position === test.indices.length
+    && Array.isArray(test.wrongIndices) && test.wrongIndices.length === 0;
+}
+
+// Testdan o'tgan, lekin "yakunlash" so'rovi serverga yetib kelmagan mavzuni (internet uzilgan, sahifa yopilgan,
+// boshqa qurilmadan kirilgan) tugatadi. completed ro'yxatini joyida to'ldiradi.
+async function completePassedTopics(uid, courseKey, completed, titles) {
+  const db = getFirestore();
+  try {
+    for (let n = completed.length + 1; n <= TOPIC_COUNT; n++) {
+      const tests = await db.collection(`${courseKey}WrittenTestSessions`)
+        .where("uid", "==", uid).where("topicNumber", "==", n).get();
+      const passed = tests.docs.find((doc) => isTestPassed(doc.data()));
+      if (!passed) return;
+      if (DICTATION_PRACTICE_REQUIRED) {
+        const practice = await readDictationPractice(uid, courseKey);
+        if (practice.topics[n]?.done !== true && !practice.teacherDone.includes(n)) return;
+      }
+      const ref = db.collection(`${courseKey}DictationSubmissions`).doc(`${uid}_${courseKey}_${n}`);
+      await db.runTransaction(async (tx) => {
+        const topic = await tx.get(ref);
+        if (topic.exists && COMPLETED_STATUSES.includes(topic.data().status)) return;
+        tx.update(passed.ref, { completed: true, passed: true, consumed: true, consumedAt: FieldValue.serverTimestamp() });
+        tx.set(ref, { uid, topicNumber: n, topicTitle: titles[String(n)] || "", course: courseKey,
+          status: "completed", completedAt: FieldValue.serverTimestamp() }, { merge: true });
+      });
+      completed.push(n);
+    }
+  } catch (error) {
+    console.error("O'tilgan mavzuni yakunlab bo'lmadi", courseKey, uid, error); // progress baribir qaytariladi
+  }
 }
 
 function createDictationFunctions(topicTitles) {
@@ -112,7 +157,7 @@ function createDictationFunctions(topicTitles) {
         if (DICTATION_PRACTICE_REQUIRED) {
           const practice = await tx.get(practiceRef(uid, courseKey));
           if (practice.data()?.topics?.[topicNumber]?.done !== true && !(practice.data()?.teacherDone || []).includes(topicNumber)) {
-            throw new HttpsError("failed-precondition", "Mavzuni yakunlash uchun avval \"Eshitib yozish mashqi\"ni oxirigacha bajaring.", { reason: "practice" });
+            throw new HttpsError("failed-precondition", "Mavzuni yakunlash uchun avval diktantni oxirigacha yozing.", { reason: "practice" });
           }
         }
         tx.update(testRef, { consumed: true, consumedAt: FieldValue.serverTimestamp() });
@@ -141,4 +186,4 @@ function createDictationFunctions(topicTitles) {
   };
 }
 
-module.exports = { COMPLETED_STATUSES, createDictationFunctions, practiceRef, readDictationPractice };
+module.exports = { COMPLETED_STATUSES, completePassedTopics, createDictationFunctions, practiceRef, readDictationPractice };

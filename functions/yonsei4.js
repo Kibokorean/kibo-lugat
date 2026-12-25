@@ -4,7 +4,7 @@ const { readStudentNames } = require("./student-name");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
-const { COMPLETED_STATUSES, readDictationPractice } = require("./diktant");
+const { COMPLETED_STATUSES, completePassedTopics, readDictationPractice } = require("./diktant");
 const TOPICS = require("./yonsei4-answer-key.json");
 
 const TOPIC_TITLES = Object.fromEntries(Object.entries(TOPICS).map(([number, topic]) => [number, topic.title]));
@@ -89,7 +89,7 @@ exports.startYonsei4WrittenTest = onCall(async (request) => {
       if (!snap.exists) throw new HttpsError("not-found", "Saqlangan test sessiyasi topilmadi. Testni qayta boshlang.");
       const d = snap.data();
       if (d.uid !== uid || Number(d.topicNumber) !== topicNumber) throw new HttpsError("permission-denied", "Bu test sessiyasini davom ettirishga ruxsat yo'q.");
-      if (d.completed === true) throw new HttpsError("failed-precondition", "Bu test allaqachon yakunlangan.");
+      if (d.completed === true) throw new HttpsError("failed-precondition", "Bu test allaqachon yakunlangan.", { reason: "finished" });
       if (!Array.isArray(d.indices) || !Number.isInteger(d.position) || d.position < 0 || d.position > d.indices.length) throw new HttpsError("failed-precondition", "Saqlangan test holati noto'g'ri.");
       const renewedExpiry = Date.now() + 7 * 24 * 60 * 60 * 1000;
       tx.update(resumeRef, { expiresAt: renewedExpiry, lastResumedAt: FieldValue.serverTimestamp() });
@@ -380,7 +380,8 @@ exports.getYonsei4Progress = onCall(async (request) => {
     if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  return { completed, dictationSubmitted: completed, rejected: [], dictationTeacherDone: practice.teacherDone };
+  await completePassedTopics(uid, "yonsei4", completed, TOPIC_TITLES);
+  return { completed, dictationSubmitted: completed, rejected: [], dictationDone: practice.done, dictationDrafts: practice.drafts, dictationTeacherDone: practice.teacherDone };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.

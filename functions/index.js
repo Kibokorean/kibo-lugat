@@ -6,7 +6,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, FieldPath } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
-const { COMPLETED_STATUSES, createDictationFunctions, readDictationPractice } = require("./diktant");
+const { COMPLETED_STATUSES, completePassedTopics, createDictationFunctions, readDictationPractice } = require("./diktant");
 const YONSEI3_ANSWER_KEY = require("./yonsei3-answer-key.json");
 
 initializeApp();
@@ -128,7 +128,7 @@ exports.startYonsei3WrittenTest = onCall(async (request) => {
       if (!snap.exists) throw new HttpsError("not-found", "Saqlangan test sessiyasi topilmadi. Testni qayta boshlang.");
       const d = snap.data();
       if (d.uid !== uid || Number(d.topicNumber) !== topicNumber) throw new HttpsError("permission-denied", "Bu test sessiyasini davom ettirishga ruxsat yo'q.");
-      if (d.completed === true) throw new HttpsError("failed-precondition", "Bu test allaqachon yakunlangan.");
+      if (d.completed === true) throw new HttpsError("failed-precondition", "Bu test allaqachon yakunlangan.", { reason: "finished" });
       if (!Array.isArray(d.indices) || !Number.isInteger(d.position) || d.position < 0 || d.position > d.indices.length) throw new HttpsError("failed-precondition", "Saqlangan test holati noto'g'ri.");
       const renewedExpiry = Date.now() + 7 * 24 * 60 * 60 * 1000;
       tx.update(resumeRef, { expiresAt: renewedExpiry, lastResumedAt: FieldValue.serverTimestamp() });
@@ -419,7 +419,8 @@ exports.getYonsei3Progress = onCall(async (request) => {
     if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  return { completed, dictationSubmitted: completed, rejected: [], dictationTeacherDone: practice.teacherDone };
+  await completePassedTopics(uid, "yonsei3", completed, TOPIC_TITLES);
+  return { completed, dictationSubmitted: completed, rejected: [], dictationDone: practice.done, dictationDrafts: practice.drafts, dictationTeacherDone: practice.teacherDone };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.
@@ -613,7 +614,8 @@ function cleanProgressPayload(value, config) {
   if (p.activeTopic && typeof p.activeTopic === "object") {
     const number = Number(p.activeTopic.number);
     if (Number.isInteger(number) && number >= 1 && number <= config.topicCount) {
-      activeTopic = { number, title: String(p.activeTopic.title || "").slice(0,160), status: "in_progress" };
+      const status = ["read", "listen", "memorize", "recall", "test", "finish"].includes(p.activeTopic.status) ? p.activeTopic.status : "in_progress";
+      activeTopic = { number, title: String(p.activeTopic.title || "").slice(0,160), status };
     }
   }
   const topicCatalog = (Array.isArray(p.topicCatalog) ? p.topicCatalog : []).slice(0, config.topicCount).map(t => ({
@@ -731,7 +733,7 @@ const KIBO1_FINAL_QUESTIONS = [
   {id:"g01",type:"grammar",q:"받침이 있는 명사 뒤에 알맞은 표현을 고르세요. 책___",o:["이에요","예요","에요","이예요"],a:0},
   {id:"g02",type:"grammar",q:"받침이 없는 명사 뒤에 알맞은 표현을 고르세요. 시계___",o:["이에요","예요","이예요","에요요"],a:1},
   {id:"g03",type:"grammar",q:"빈칸에 알맞은 조사를 고르세요. 저___ 수잔이에요.",o:["은","는","이","을"],a:1},
-  {id:"g04",type:"grammar",q:"빈칸에 알맞은 표현을 고르세요. 저는 필리핀 사람___.",o:["이에요","예요","입니다","있어요"],a:2},
+  {id:"g04",type:"grammar",q:"빈칸에 알맞은 표현을 고르세요. 저는 필리핀 사람___.",o:["이예요","예요","입니다","있어요"],a:2},
   {id:"g05",type:"grammar",q:"질문 표현으로 알맞은 것을 고르세요. 학생___?",o:["입니다","입니까","아닙니다","있습니다"],a:1},
   {id:"g06",type:"grammar",q:"‘Men mo‘g‘ul emasman’ jumlasiga mos ifodani tanlang.",o:["몽골 사람입니다","몽골 사람이 아닙니다","몽골 사람이 있습니다","몽골 사람입니까"],a:1},
   {id:"g07",type:"grammar",q:"‘있다’ fe’lining rasmiy darak shaklini tanlang.",o:["있습니다","있어요요","있으세요","있습니까?"],a:0},
@@ -762,7 +764,7 @@ const KIBO1_FINAL_QUESTIONS = [
   {id:"g32",type:"grammar",q:"‘-아/어 주세요’ ifodasini tanlang.",o:["Iltimos, qilib bering","Qila olmayman","Qilmoqchiman","Qildim"],a:0},
   {id:"g33",type:"grammar",q:"‘먹다’ fe’lining -을게요 shaklini tanlang.",o:["먹을게요","먹게요","먹으게요","먹을 거예요요"],a:0},
   {id:"g34",type:"grammar",q:"‘-(으)니까’ qo‘shimchasi ushbu misolda qanday ma’noni beradi? 비가 오니까 우산을 쓰세요.",o:["Sabab","Maqsad","Kelasi zamon","Taqqoslash"],a:0},
-  {id:"g35",type:"grammar",q:"‘보다’ fe’lining -아/어서 shaklini tanlang.",o:["보아서","봐서","보고서","보어서"],a:1},
+  {id:"g35",type:"grammar",q:"‘보다’ fe’lining -아/어서 shaklini tanlang.",o:["봐어서","봐서","보고서","보어서"],a:1},
   {id:"g36",type:"grammar",q:"‘-(으)러 가요’ qanday ma’noni bildiradi?",o:["Biror ish qilish uchun bormoq","Biror ishni tugatmoq","Biror ishni qila olmoq","Biror ishni inkor qilmoq"],a:0},
   {id:"g37",type:"grammar",q:"‘먹으러 가요’ tarjimasini tanlang.",o:["Ovqat yeb bo‘ldim","Ovqat yeyish uchun boraman","Ovqat yey olmayman","Ovqat yegim kelmaydi"],a:1},
   {id:"g38",type:"grammar",q:"‘-고 싶어요’ qanday ma’noni bildiradi?",o:["Xohlamoq","Majbur bo‘lmoq","Qila olmoq","O‘tgan zamon"],a:0},
@@ -804,7 +806,7 @@ const KIBO1_FINAL_QUESTIONS = [
   {id:"g52",type:"grammar",q:"‘한국에서 필리핀까지 비행기로 4시간쯤 걸려요’ jumlasida ‘쯤’ nimani anglatadi?",o:["Taxminan","Aniq","Darhol","Hech qachon"],a:0},
   {id:"v21",type:"vocab",q:"‘저고리’ so‘zining ma’nosini toping.",o:["Hanbokning ustki kiyimi","Etik","Sharf","Shim"],a:0},
   {id:"v22",type:"vocab",q:"‘설날’ qaysi bayram?",o:["Koreys yangi yili","Tug‘ilgan kun","Mustaqillik kuni","Hosil bayrami"],a:0},
-  {id:"v23",type:"vocab",q:"‘소포’ so‘zining ma’nosi qaysi?",o:["Posilka","Konvert","Pochta indeksi","Pochta markasi"],a:0},
+  {id:"v23",type:"vocab",q:"‘우표’ so‘zining ma’nosi qaysi?",o:["Posilka","Konvert","Pochta indeksi","Pochta markasi"],a:3},
   {id:"v24",type:"vocab",q:"‘주소’ so‘zining tarjimasini tanlang.",o:["Telefon raqami","Manzil","Ism","Sana"],a:1},
   {id:"v25",type:"vocab",q:"‘치마’ nima?",o:["Ko‘ylak yubka","Yubka","Kurtka","Paypoq"],a:1},
   {id:"v26",type:"vocab",q:"‘청바지’ so‘zining ma’nosi nima?",o:["Kal shorti","Jinsi shim","Ko‘ylak","Poyabzal"],a:1},
