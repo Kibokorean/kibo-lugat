@@ -18,3 +18,4 @@ Faqat `index.html` o'zgardi. `kibo-tartib.zip` serverini (Firebase functions) ch
 ## Qaytarish
 Yoqmasa, oldingi `kibo-tartib.zip` ichidagi faylni qayta chiqarsangiz, sayt avvalgi ko'rinishiga qaytadi.
 Yoki `index.html` oxiridagi `KIBO ZAMONAVIY KO'RINISH` izohlari orasidagi qismni o'chirish kifoya.
+- Qishki bezak: qor, manzara, qorbobo, chiroqlar. 1-dekabrdan fevral oxirigacha o'zi yoqiladi. Har kim Sozlamalardan o'chira oladi.
