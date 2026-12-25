@@ -6330,7 +6330,7 @@ function registerApprovedYonseiWords(){if(typeof window.kiboRegisterLearnedWord!
 function hideServerNotice(){const box=$('kcServerNotice');if(box)box.hidden=true;}
 async function refreshServerProgress(){
  if(!window.firebase||!firebase.auth||!firebase.auth().currentUser||!firebase.functions){renderProgress();return false;}
- try{const getProgress=firebase.app().functions('us-east1').httpsCallable('getYonsei3Progress',{timeout:20000});const result=await getProgress({});const server=result.data||{};progress.completed=Array.isArray(server.completed)?server.completed.map(Number):[];progress.dictationSubmitted=Array.isArray(server.dictationSubmitted)?server.dictationSubmitted.map(Number):[];progress.completed.sort((a,b)=>a-b);progress.dictationSubmitted.sort((a,b)=>a-b);registerApprovedYonseiWords();save();renderProgress();
+ try{const getProgress=firebase.app().functions('us-east1').httpsCallable('getYonsei3Progress',{timeout:20000});const result=await getProgress({});const server=result.data||{};progress.completed=Array.isArray(server.completed)?server.completed.map(Number):[];progress.dictationSubmitted=Array.isArray(server.dictationSubmitted)?server.dictationSubmitted.map(Number):[];progress.dictationTeacherDone=Array.isArray(server.dictationTeacherDone)?server.dictationTeacherDone.map(Number):[];progress.completed.sort((a,b)=>a-b);progress.dictationSubmitted.sort((a,b)=>a-b);registerApprovedYonseiWords();save();renderProgress();
   if(currentTopic && modal && !modal.hidden){
    if(currentTopic.n>1 && !isTopicComplete(currentTopic.n-1) && !isTopicComplete(currentTopic.n)){
     closeLesson();
@@ -7089,7 +7089,7 @@ function registerApprovedYonseiWords(){if(typeof window.kiboRegisterLearnedWord!
 function hideServerNotice(){const box=$('y4ServerNotice');if(box)box.hidden=true;}
 async function refreshServerProgress(){
  if(!window.firebase||!firebase.auth||!firebase.auth().currentUser||!firebase.functions){renderProgress();return false;}
- try{const getProgress=firebase.app().functions('us-east1').httpsCallable('getYonsei4Progress',{timeout:20000});const result=await getProgress({});const server=result.data||{};progress.completed=Array.isArray(server.completed)?server.completed.map(Number):[];progress.dictationSubmitted=Array.isArray(server.dictationSubmitted)?server.dictationSubmitted.map(Number):[];progress.completed.sort((a,b)=>a-b);progress.dictationSubmitted.sort((a,b)=>a-b);registerApprovedYonseiWords();save();renderProgress();
+ try{const getProgress=firebase.app().functions('us-east1').httpsCallable('getYonsei4Progress',{timeout:20000});const result=await getProgress({});const server=result.data||{};progress.completed=Array.isArray(server.completed)?server.completed.map(Number):[];progress.dictationSubmitted=Array.isArray(server.dictationSubmitted)?server.dictationSubmitted.map(Number):[];progress.dictationTeacherDone=Array.isArray(server.dictationTeacherDone)?server.dictationTeacherDone.map(Number):[];progress.completed.sort((a,b)=>a-b);progress.dictationSubmitted.sort((a,b)=>a-b);registerApprovedYonseiWords();save();renderProgress();
   if(currentTopic && modal && !modal.hidden){
    if(currentTopic.n>1 && !isTopicComplete(currentTopic.n-1) && !isTopicComplete(currentTopic.n)){
     closeLesson();
@@ -8387,6 +8387,13 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
 .kt-main{border:0;background:var(--kt-btn);color:#fff}.kt-main:hover{filter:brightness(1.1)}
 .kt-danger{border:1px solid color-mix(in srgb,var(--kt-bad) 50%,transparent);background:none;color:var(--kt-bad)}.kt-danger:hover{background:color-mix(in srgb,var(--kt-bad) 10%,transparent)}
 
+/* bajarilgan qilish: nima belgilanadi */
+.kt-what{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;border:0}#kiboTeacherView .kt-what legend{margin:0 0 8px}
+.kt-what label{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;font-weight:700;cursor:pointer}
+.kt-what label:has(:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--panel2))}
+.kt-what input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--kt-btn)}
+#kiboTeacherView .kd-t-mark{margin:4px 8px 12px 22px}#kiboTeacherView .kd-t-mark button{min-height:42px;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}#kiboTeacherView .kd-t-mark button:hover{border-color:var(--blue)}
+
 /* diktant natijalari va arxiv */
 #kiboTeacherView .kibo-teacher-card{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 #kiboTeacherView .kd-t-tools>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -8472,42 +8479,76 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
   +'<ol class="kt-map">'+topics.map(t=>'<li class="'+t.cls+'" title="'+esc(t.k+'. '+t.title+' · '+t.text)+'"><span aria-hidden="true">'+t.k+'</span><span class="kt-sr">'+t.k+'-'+unit()+': '+t.text+'</span></li>').join('')+'</ol>'
   +'<p class="kt-key"><span class="kt-kok">Tugatilgan</span>'+(by.size?'<span class="kt-kby">O‘qituvchi ochgan</span>':'')+'<span class="kt-know">Jarayonda</span><span>Qolgan</span></p>'
   +(active?'<p><b>Oxirgi faol '+unit()+':</b> '+esc(active.number)+'-'+unit()+' · '+esc(active.title||'')+'</p>':'<p class="kibo-teacher-muted">Hozir faol '+unit()+' qayd etilmagan.</p>')
+  +dictationHTML(x)
   +'<details'+(isTest()?' open':'')+'><summary>'+(isTest()?'Test natijalari':'Mavzular nomi bilan')+'</summary><ul class="kt-names"'+(isTest()?' style="columns:1"':'')+'>'+topics.map(t=>'<li><span>'+t.k+'. '+esc(t.title)+'</span><small class="'+t.cls+'">'+t.text+'</small></li>').join('')+'</ul></details>'
   +(isTest()?'':'<h3>Takrorlashi kerak bo‘lgan so‘zlar: '+rep.length+'</h3>')
   +(isTest()?'':rep.length?'<ul class="kt-words">'+rep.slice(0,10).map(word).join('')+'</ul>'+(rep.length>10?'<details><summary>Yana '+(rep.length-10)+' ta so‘z</summary><ul class="kt-words">'+rep.slice(10).map(word).join('')+'</ul></details>':''):'<p class="kibo-teacher-muted">Hozircha takrorlash kerak bo‘lgan so‘z yo‘q.</p>')
   +'<p class="kibo-teacher-muted">Oxirgi sinxronlash: '+(seen(x)?date(seen(x)):'hali sinxronlanmagan')+'</p>'
-  +(named(x)&&x.email?'<p class="kibo-teacher-muted">Email: '+esc(x.email)+'</p>':'')+'<div class="kt-links">'+(canOpen(x)?'<button type="button" data-go="open" aria-expanded="false" aria-controls="ktOpenBox">Mavzularni bajarilgan qilish</button>':'')+(x.email?'<button type="button" data-go="access">Ruxsatlarini o‘zgartirish</button>':'')+(/^yonsei/.test(course)?'<button type="button" data-go="dictation">Diktant natijalari</button>':'')+'</div>'+(canOpen(x)?openHTML(x):'');
+  +(named(x)&&x.email?'<p class="kibo-teacher-muted">Email: '+esc(x.email)+'</p>':'')+'<div class="kt-links">'+(canOpen(x)?'<button type="button" data-go="open" aria-expanded="false" aria-controls="ktOpenBox">Bajarilgan qilish</button>':'')+(x.email?'<button type="button" data-go="access">Ruxsatlarini o‘zgartirish</button>':'')+(/^yonsei/.test(course)?'<button type="button" data-go="dictation">Diktant natijalari</button>':'')+'</div>'+(canOpen(x)?openHTML(x):'');
  }
- /* mavzularni bajarilgan qilish: tanlangan mavzugacha hammasi, orada bo'sh joy qolmaydi */
- const canOpen=x=>!isTest()&&done(x)<total(x);
+ /* bajarilgan qilish: tanlangan mavzugacha hammasi. Yonsei kurslarida mavzular, diktantlar yoki ikkalasi */
+ const isYonsei=()=>/^yonsei/.test(course);
+ const topicsDone=x=>new Set((x.progress?.completedTopics||[]).map(Number));
+ const written=x=>new Set(Object.entries(x.dictationPractice||{}).filter(e=>e[1]?.done).map(e=>Number(e[0])));
+ const dictDone=x=>new Set([...written(x),...(x.dictationTeacherDone||[]).map(Number)]);
+ const canOpen=x=>!isTest()&&(done(x)<total(x)||isYonsei()&&dictDone(x).size<total(x));
+ function dictationHTML(x){
+  if(!isYonsei())return '';const w=written(x).size,m=dictDone(x).size-w;
+  return '<p><b>Diktantlar:</b> '+w+' ta yozilgan'+(m?', '+m+' ta o‘qituvchi belgilagan':'')+', '+Math.max(0,total(x)-w-m)+' ta qolgan</p>';
+ }
  function openHTML(x){
-  const ok=new Set((x.progress?.completedTopics||[]).map(Number)),n=total(x),title=k=>(x.progress?.topicCatalog||[]).find(c=>Number(c.number)===k)?.title||'';
-  return '<div class="kt-open" id="ktOpenBox" hidden><label class="kt-label" for="ktOpenTo">Qaysi mavzugacha bajarilgan bo‘lsin?</label><select id="ktOpenTo"><option value="">Mavzuni tanlang</option><option value="'+n+'">Butun kurs ('+n+' ta mavzu)</option>'
-  +Array.from({length:n-1},(_,i)=>i+1).filter(k=>!ok.has(k)).map(k=>'<option value="'+k+'">'+k+'-mavzugacha'+(title(k)?' · '+esc(title(k)):'')+'</option>').join('')+'</select>'
-  +'<p id="ktOpenInfo" role="status">Tanlangan mavzu va undan oldingi hamma bajarilmagan mavzu bajarilgan bo‘ladi.</p><button type="button" class="kt-main" id="ktOpenSave" disabled>Bajarilgan qilish</button></div>';
+  const topics=done(x)<total(x),dict=isYonsei()&&dictDone(x).size<total(x);
+  const what=(v,t,on)=>'<label><input type="radio" name="ktOpenWhat" value="'+v+'"'+(on?' checked':'')+'> '+t+'</label>';
+  return '<div class="kt-open" id="ktOpenBox" hidden>'+(isYonsei()?'<fieldset class="kt-what"><legend class="kt-label">Nima bajarilgan bo‘lsin?</legend>'+(topics?what('topics','Mavzular',true):'')+(dict?what('dictation','Diktantlar',!topics):'')+(topics&&dict?what('both','Ikkalasi',false):'')+'</fieldset>':'')
+  +'<label class="kt-label" for="ktOpenTo">Qaysi mavzugacha?</label><select id="ktOpenTo"></select><p id="ktOpenInfo" role="status"></p><button type="button" class="kt-main" id="ktOpenSave" disabled>Bajarilgan qilish</button></div>';
  }
  function bindOpen(x,box){
   const go=box.querySelector('[data-go=open]');if(!go)return;
-  const area=$('ktOpenBox'),to=$('ktOpenTo'),save=$('ktOpenSave'),info=(t,bad)=>setStatus('ktOpenInfo',t,bad);
-  const ok=new Set((x.progress?.completedTopics||[]).map(Number)),key=course;
-  go.addEventListener('click',()=>{area.hidden=!area.hidden;go.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)to.focus();});
-  to.addEventListener('change',()=>{
-   const n=Number(to.value),count=Array.from({length:n},(_,i)=>i+1).filter(k=>!ok.has(k)).length;save.disabled=!n;
-   info(n?name(x)+': '+count+' ta mavzu bajarilgan bo‘ladi'+(n<total(x)?', '+(n+1)+'-mavzu ochiladi':', kurs to‘liq tugaydi')+'. Buni ortga qaytarib bo‘lmaydi.':'Tanlangan mavzu va undan oldingi hamma bajarilmagan mavzu bajarilgan bo‘ladi.');
-  });
+  const area=$('ktOpenBox'),to=$('ktOpenTo'),save=$('ktOpenSave'),info=(t,bad)=>setStatus('ktOpenInfo',t,bad),radios=[...area.querySelectorAll('[name=ktOpenWhat]')];
+  const key=course,n=total(x),title=k=>(x.progress?.topicCatalog||[]).find(c=>Number(c.number)===k)?.title||'';
+  const what=()=>radios.find(r=>r.checked)?.value||'topics',sets=()=>[what()!=='dictation'&&['mavzu',topicsDone(x)],what()!=='topics'&&['diktant',dictDone(x)]].filter(Boolean);
+  const left=(set,upTo)=>Array.from({length:upTo},(_,i)=>i+1).filter(k=>!set.has(k)).length;
+  function fill(){
+   const keep=to.value,list=sets();
+   to.innerHTML='<option value="">Mavzuni tanlang</option><option value="'+n+'">Butun kurs ('+n+' ta mavzu)</option>'+Array.from({length:n-1},(_,i)=>i+1).filter(k=>list.some(s=>!s[1].has(k))).map(k=>'<option value="'+k+'">'+k+'-mavzugacha'+(title(k)?' · '+esc(title(k)):'')+'</option>').join('');
+   to.value=keep;if(to.selectedIndex<0)to.value='';describe();
+  }
+  function describe(){
+   const k=Number(to.value);save.disabled=!k;
+   if(!k){info('Tanlangan mavzu va undan oldingi hamma bajarilmagani bajarilgan bo‘ladi.');return;}
+   info(name(x)+': '+sets().map(s=>left(s[1],k)+' ta '+s[0]).join(' va ')+' bajarilgan bo‘ladi'+(what()==='dictation'?'':k<n?', '+(k+1)+'-mavzu ochiladi':', kurs to‘liq tugaydi')+'. Buni ortga qaytarib bo‘lmaydi.');
+  }
+  go.addEventListener('click',()=>{area.hidden=!area.hidden;go.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)(radios.find(r=>r.checked)||to).focus();});
+  radios.forEach(r=>r.addEventListener('change',fill));to.addEventListener('change',describe);fill();
   save.addEventListener('click',async()=>{
-   const n=Number(to.value),mine=token;if(!n)return;save.disabled=to.disabled=true;info('Saqlanmoqda…');
+   const k=Number(to.value),mode=what(),mine=token,data={studentUid:x.uid,courseKey:key,throughTopic:k},saved=[];if(!k)return;
+   const lock=v=>{save.disabled=to.disabled=v;radios.forEach(r=>{r.disabled=v;});};lock(true);info('Saqlanmoqda…');
    try{
-    const res=await callable('completeStudentTopics')({studentUid:x.uid,courseKey:key,throughTopic:n}),added=res.data?.added||[];
-    x.progress={...x.progress,completedTopics:[...new Set([...ok,...added])].sort((a,b)=>a-b),teacherCompleted:res.data?.teacherCompleted||added};
-    if(mine!==token)return;drawStats();draw();setStatus('kiboCourseProgressStatus','Saqlandi: '+name(x)+', '+added.length+' ta mavzu bajarilgan qilindi. O‘quvchi sahifani yangilasa, ko‘rinadi.');
+    if(mode!=='dictation'){const r=(await callable('completeStudentTopics')(data)).data||{};x.progress={...x.progress,completedTopics:[...new Set([...topicsDone(x),...(r.added||[])])].sort((a,b)=>a-b),teacherCompleted:r.teacherCompleted||[]};saved.push((r.added||[]).length+' ta mavzu');}
+    if(mode!=='topics'){const r=(await callable('completeStudentDictations')(data)).data||{};x.dictationTeacherDone=r.teacherDone||[];saved.push((r.added||[]).length+' ta diktant');window.kiboReloadDictationResults?.();}
+    if(mine!==token)return;drawStats();draw();setStatus('kiboCourseProgressStatus','Saqlandi: '+name(x)+', '+saved.join(' va ')+' bajarilgan qilindi. O‘quvchi sahifani yangilasa, ko‘rinadi.');
     if(opened===x.uid)$('kiboCourseProgressStatus').scrollIntoView({block:'center'});
    }catch(e){
-    console.error('Mavzularni ochish',e);if(mine!==token||!save.isConnected)return;save.disabled=to.disabled=false;
-    info(/not-found|internal/.test(String(e.code||''))?'Saqlanmadi: serverdagi yangi funksiya hali chiqarilmagan yoki javob bermadi. Birozdan keyin qayta urinib ko‘ring.':'Saqlanmadi: '+(e.message||'server javob bermadi'),true);
+    console.error('Bajarilgan qilish',e);if(mine!==token||!save.isConnected)return;lock(false);
+    info((saved.length?'Faqat '+saved[0]+' saqlandi, diktantlar saqlanmadi. ':'Saqlanmadi: ')+(/not-found|internal/.test(String(e.code||''))?'serverdagi yangi funksiya hali chiqarilmagan yoki javob bermadi. Birozdan keyin qayta urinib ko‘ring.':(e.message||'server javob bermadi')),true);
    }
   });
  }
+ /* Diktant bo'limidagi tugma shu o'quvchini O'quvchilar bo'limida ochadi */
+ let pending='';
+ function openPending(){
+  const id=pending;pending='';if(!id)return;const list=[...$('kiboCourseProgressStudents').children].filter(e=>e.classList.contains('kt-row')),row=list.find(e=>e.dataset.uid===id);if(!row)return;
+  if(opened!==id)row.click();const area=$('ktOpenBox');if(!area)return;
+  if(area.hidden)$('kiboCourseProgressDetail').querySelector('[data-go=open]').click();
+  const r=area.querySelector('[value=dictation]');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'));}
+  r?.focus({preventScroll:true});area.scrollIntoView({block:'center'});
+ }
+ $('ktDictation').addEventListener('click',e=>{
+  const b=e.target.closest('[data-kd-mark]');if(!b)return;pending=b.dataset.kdMark;$('ktSearch').value='';
+  const c=$('kdTeacherCourse').value,s=$('kiboProgressCourseSelect'),ready=s.value===c&&course===c&&items.length&&loaded.get($('ktStudents'))===uid();
+  loaded.set($('ktStudents'),uid());show('ktStudents');
+  if(s.value!==c)pick(s,c);else if(ready){draw();openPending();}else load();
+ });
  function toggle(x,row){
   const box=$('kiboCourseProgressDetail'),same=opened===x.uid;
   $('kiboCourseProgressStudents').querySelectorAll('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
@@ -8523,7 +8564,7 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
   const list=items.filter(x=>!q||(name(x)+' '+(x.email||'')).toLowerCase().includes(q));
   if(sort==='most')list.sort((a,b)=>share(b)-share(a));else if(sort==='least')list.sort((a,b)=>share(a)-share(b));else if(sort==='idle')list.sort((a,b)=>seen(a)-seen(b));
   setStatus('kiboCourseProgressStatus',!items.length?'Bu kursga hozircha hech bir o‘quvchiga ruxsat berilmagan.':!list.length?'Bunday o‘quvchi topilmadi.':q?list.length+' ta o‘quvchi topildi.':isTest()?'Har bir test natijasini ko‘rish uchun o‘quvchini bosing.':'Mavzulari va takrorlash so‘zlarini ko‘rish uchun o‘quvchini bosing.');
-  list.forEach(x=>{const b=document.createElement('button'),r=repeats(x).length,full=share(x)>=1;b.type='button';b.className='kt-row'+(full?' kt-full':'');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','kiboCourseProgressDetail');
+  list.forEach(x=>{const b=document.createElement('button'),r=repeats(x).length,full=share(x)>=1;b.type='button';b.className='kt-row'+(full?' kt-full':'');b.dataset.uid=x.uid;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','kiboCourseProgressDetail');
    b.innerHTML='<span class="kt-ava" aria-hidden="true">'+esc(initials(name(x)))+'</span><span><b>'+esc(name(x))+'</b>'+(named(x)?'':'<small>Ismi kiritilmagan</small>')+'</span>'
    +'<span class="kt-prog"><b>'+done(x)+' / '+total(x)+' '+unit()+'</b><span class="kt-meter"><i style="width:'+Math.min(100,share(x)*100)+'%"></i></span></span>'
    +'<span class="kt-when"><small class="'+(late(seen(x))?'kt-late':'')+'">'+ago(seen(x))+'</small><small>'+(isTest()?(average(x)===null?'Natija hali yo‘q':'O‘rtacha natija '+average(x)+'%'):r?r+' ta so‘z takrorlashda':'Takrorlash yo‘q')+'</small></span><span class="kt-arrow" aria-hidden="true"></span>';
@@ -8541,8 +8582,8 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
    const res=await callable('getTeacherCourseProgress')({courseKey:course});if(mine!==token)return;
    items=res.data?.items||[];
    drawStats();
-   draw();
-  }catch(e){if(mine===token){console.error('Teacher course progress error',e);setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.',true);}}
+   draw();openPending();
+  }catch(e){if(mine===token){pending='';console.error('Teacher course progress error',e);setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.',true);}}
  }
  $('kiboProgressRefresh').addEventListener('click',load);$('kiboProgressCourseSelect').addEventListener('change',load);
  $('ktSearch').addEventListener('input',draw);$('ktSort').addEventListener('change',draw);
@@ -9129,16 +9170,18 @@ function unlocked(c){
  let done=new Set();try{const p=window[COURSES[c].progress].get();done=new Set(p.completed.filter(n=>p.dictationSubmitted.includes(n)).map(Number));}catch(e){}
  return n=>n===1||done.has(n)||done.has(n-1);
 }
+// O'qituvchi bajarilgan deb belgilagan mashqlar (serverdan keladi). O'quvchi xohlasa, baribir yozishi mumkin.
+function marked(c){try{return new Set((window[COURSES[c].progress].get().dictationTeacherDone||[]).map(Number));}catch(e){return new Set();}}
 function saved(c,n){const x=store()[c+'-'+n];return x&&x.len===DATA[c][n].s.length?x:null;}
 function showList(c){
- course=c;from='list';open();const ok=unlocked(c);
+ course=c;from='list';open();const ok=unlocked(c),byTeacher=marked(c);
  $('kdSub').textContent=COURSES[c].label;$('kdTitle').textContent='Eshitib yozish mashqi';
  $('kdBody').innerHTML='<p class="kd-lead">Mavzuni tanlang. Matn qisqa qismlarga bo‘lib o‘qiladi, siz eshitganingizni koreyscha yozasiz, sayt xatolaringizni ko‘rsatadi.</p><div class="kd-list"></div>';
  const list=$('kdBody').querySelector('.kd-list');
  Object.keys(DATA[c]).map(Number).sort((a,b)=>a-b).forEach(n=>{
   const t=DATA[c][n],x=saved(c,n),open=ok(n),count=x?passedOf(x).length:0;
-  const b=document.createElement('button');b.type='button';b.className='kd-topic'+(x&&x.done?' done':'');b.disabled=!open;
-  b.innerHTML='<b>'+(open?n:'🔒')+'</b><span>'+esc(t.t)+'<small>'+(!open?'Oldingi mavzuni tugating':x&&x.done?'Tugatilgan · '+x.best+'%':count?count+' / '+t.s.length+' qism yozildi':t.s.length+' ta qism')+'</small></span>';
+  const b=document.createElement('button');b.type='button';b.className='kd-topic'+(x&&x.done||byTeacher.has(n)?' done':'');b.disabled=!open;
+  b.innerHTML='<b>'+(open?n:'🔒')+'</b><span>'+esc(t.t)+'<small>'+(x&&x.done&&open?'Tugatilgan · '+x.best+'%':byTeacher.has(n)?'Bajarilgan · o‘qituvchi belgilagan':!open?'Oldingi mavzuni tugating':count?count+' / '+t.s.length+' qism yozildi':t.s.length+' ta qism')+'</small></span>';
   b.addEventListener('click',()=>start(c,n,'list'));list.appendChild(b);
  });
  modal.scrollTop=0;$('kdTitle').focus({preventScroll:true});
@@ -9232,10 +9275,11 @@ Object.keys(COURSES).forEach(c=>{
  next.before(card);
  const day=ms=>{const d=new Date(ms||0),two=v=>String(v).padStart(2,'0');return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear();}; // uz-UZ oy nomlari hamma brauzerda ham yo'q
  const status=t=>{$('kdTeacherStatus').textContent=t;};
- function topicHTML(c,n,x){
+ const markHTML=(c,n)=>'<div class="kd-t-topic"><span>'+n+'. '+esc((DATA[c][n]||{t:''}).t)+'<small>O‘qituvchi bajarilgan deb belgilagan</small></span><b class="kd-t-full">✓</b></div>';
+ function topicHTML(c,n,x,mark){
   const data=DATA[c][n]||{t:'',s:[],u:[]},same=data.s.length===x.total,list=x.done&&x.firstWrong||x.wrong||[],still=new Set(x.wrong||[]);
   const note=i=>x.stuck===i?' · <em>'+((x.tries||{})[i]||1)+' marta urindi, hali o‘tmagan</em>':(x.tries||{})[i]?' · '+x.tries[i]+'-urinishda o‘tgan':x.tries&&Object.keys(x.tries).length?'':x.done?still.has(i)?' · <em>hali xato</em>':' · keyin tuzatgan':'';
-  const line=x.done?(x.first===null||x.first===undefined?'':'Birinchi yozishda '+x.first+'% · ')+'Tugatgan: '+day(x.doneAt):x.written+' / '+x.total+' qism yozilgan · Davom etmoqda · '+day(x.updatedAt);
+  const line=x.done?(x.first===null||x.first===undefined?'':'Birinchi yozishda '+x.first+'% · ')+'Tugatgan: '+day(x.doneAt):x.written+' / '+x.total+' qism yozilgan · '+(mark?'O‘qituvchi bajarilgan deb belgilagan':'Davom etmoqda')+' · '+day(x.updatedAt);
   const head='<span>'+n+'. '+esc(data.t)+'<small>'+esc(line)+(list.length?' · '+list.length+' ta qism qiyin bo‘lgan':'')+'</small></span><b class="'+(x.done?'kd-t-full':'')+'">'+(x.done?x.best:x.score)+'%</b>';
   if(!list.length||!same)return '<div class="kd-t-topic">'+head+'</div>';
   return '<details class="kd-t-topic"><summary>'+head+'</summary><ul>'+list.map(i=>'<li><p lang="ko">'+esc(data.s[i])+'</p><small>'+esc(data.u[i])+note(i)+'</small></li>').join('')+'</ul></details>';
@@ -9247,16 +9291,20 @@ Object.keys(COURSES).forEach(c=>{
    const res=await callable('getTeacherCourseProgress')({courseKey:c});if(mine!==token)return;
    const items=(res.data&&res.data.items||[]).map(item=>{
     const topics=Object.entries(item.dictationPractice||{}).map(([n,x])=>[Number(n),x]).sort((a,b)=>a[0]-b[0]),done=topics.filter(t=>t[1].done);
-    return {item,topics,done,mean:done.length?Math.round(done.reduce((s,t)=>s+t[1].best,0)/done.length):0};
-   }).sort((a,b)=>b.done.length-a.done.length||b.topics.length-a.topics.length);
+    const marks=new Set((item.dictationTeacherDone||[]).map(Number).filter(n=>!done.some(t=>t[0]===n)));
+    return {item,topics,done,marks,mean:done.length?Math.round(done.reduce((s,t)=>s+t[1].best,0)/done.length):0};
+   }).sort((a,b)=>b.done.length-a.done.length||b.topics.length-a.topics.length||b.marks.size-a.marks.size);
    if(!items.length){status('Bu kursga hali hech bir o‘quvchiga ruxsat berilmagan.');return;}
    status(items.filter(x=>x.topics.length).length+' / '+items.length+' o‘quvchi mashq qilgan.');
-   host.innerHTML=items.map(({item,topics,done,mean})=>{
-    const name=item.displayName||item.email||item.uid,head='<span>'+esc(name)+(item.email&&item.email!==name?'<small>'+esc(item.email)+'</small>':'')+'</span><span class="kd-t-sum">'+(done.length?'<b>'+done.length+' mavzu</b><small>o‘rtacha '+mean+'%</small>':topics.length?'<small>Boshlagan</small>':'<small>Hali mashq qilmagan</small>')+'</span>';
-    return topics.length?'<details class="kd-t-student"><summary>'+head+'</summary>'+topics.map(([n,x])=>topicHTML(c,n,x)).join('')+'</details>':'<div class="kd-t-student">'+head+'</div>';
+   host.innerHTML=items.map(({item,topics,done,marks,mean})=>{
+    const name=item.displayName||item.email||item.uid,head='<span>'+esc(name)+(item.email&&item.email!==name?'<small>'+esc(item.email)+'</small>':'')+'</span><span class="kd-t-sum">'+(done.length?'<b>'+done.length+' mavzu</b><small>o‘rtacha '+mean+'%</small>':topics.length?'<small>Boshlagan</small>':marks.size?'':'<small>Hali mashq qilmagan</small>')+(marks.size?'<small>'+marks.size+' ta belgilangan</small>':'')+'</span>';
+    const rows=topics.map(([n,x])=>[n,topicHTML(c,n,x,marks.has(n))]).concat([...marks].filter(n=>!topics.some(t=>t[0]===n)).map(n=>[n,markHTML(c,n)])).sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('');
+    const button=Object.keys(DATA[c]).length>done.length+marks.size?'<p class="kd-t-mark"><button type="button" data-kd-mark="'+esc(item.uid)+'">Diktantlarini bajarilgan qilish</button></p>':'';
+    return rows||button?'<details class="kd-t-student"><summary>'+head+'</summary>'+button+rows+'</details>':'<div class="kd-t-student">'+head+'</div>';
    }).join('');
   }catch(e){if(mine===token){console.error('Diktant natijalari',e);status('Natijalar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.');}}
  }
+ window.kiboReloadDictationResults=()=>{if(loadedFor===userKey())load();};
  $('kdTeacherRefresh').addEventListener('click',load);$('kdTeacherCourse').addEventListener('change',load);
  // Karta ekranda birinchi marta ko'ringanda yuklanadi; hisob almashsa, eski ro'yxat tozalanadi.
  let loadedFor='';

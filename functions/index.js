@@ -401,8 +401,8 @@ exports.submitYonsei3Dictation = onCall(async (request) => {
 exports.getYonsei3Progress = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
   const uid = request.auth.uid;
-  const snap = await getFirestore().collection("yonsei3DictationSubmissions")
-    .where("uid", "==", uid).where("course", "==", "yonsei3").get();
+  const [snap, practice] = await Promise.all([getFirestore().collection("yonsei3DictationSubmissions")
+    .where("uid", "==", uid).where("course", "==", "yonsei3").get(), readDictationPractice(uid, "yonsei3")]);
   const byTopic = new Map();
   for (const doc of snap.docs) {
     const data = doc.data();
@@ -419,7 +419,7 @@ exports.getYonsei3Progress = onCall(async (request) => {
     if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  return { completed, dictationSubmitted: completed, rejected: [] };
+  return { completed, dictationSubmitted: completed, rejected: [], dictationTeacherDone: practice.teacherDone };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.
@@ -696,7 +696,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       db.collection("kiboStudentCourseProgress").doc(uid).get(),
       db.collection("users").doc(uid).get(),
       dictationCourse ? db.collection(dictationCourse.collection).where("uid", "==", uid).where("course", "==", courseKey).get() : Promise.resolve(null),
-      dictationCourse ? readDictationPractice(uid, courseKey) : Promise.resolve({})
+      dictationCourse ? readDictationPractice(uid, courseKey) : Promise.resolve({ topics: {}, teacherDone: [] })
     ]);
     const raw = progressSnap.exists ? (progressSnap.data()?.courses?.[courseKey] || {}) : {};
     const profile = userSnap.exists ? userSnap.data() : {};
@@ -718,7 +718,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       displayName: String(studentName(profile, authUser) || access.email || authUser?.email || uid).slice(0,120),
       topicCount: config.topicCount,
       progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, teacherCompleted: Array.isArray(raw.teacherCompleted) ? raw.teacherCompleted : [], ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
-      dictationPractice
+      dictationPractice: dictationPractice.topics, dictationTeacherDone: dictationPractice.teacherDone
     };
   }));
   items.sort((a,b) => (a.displayName || "").localeCompare(b.displayName || "", "uz"));

@@ -74,9 +74,10 @@ function mergePractice(previous, input) {
   return result;
 }
 
+// topics: o'quvchining o'z natijalari; teacherDone: o'qituvchi bajarilgan deb belgilagan mavzular (foizsiz).
 async function readDictationPractice(uid, courseKey) {
-  const snap = await practiceRef(uid, courseKey).get();
-  return snap.exists ? snap.data().topics || {} : {};
+  const data = (await practiceRef(uid, courseKey).get()).data() || {};
+  return { topics: data.topics || {}, teacherDone: Array.isArray(data.teacherDone) ? data.teacherDone : [] };
 }
 
 function createDictationFunctions(topicTitles) {
@@ -110,7 +111,7 @@ function createDictationFunctions(topicTitles) {
         }
         if (DICTATION_PRACTICE_REQUIRED) {
           const practice = await tx.get(practiceRef(uid, courseKey));
-          if (practice.data()?.topics?.[topicNumber]?.done !== true) {
+          if (practice.data()?.topics?.[topicNumber]?.done !== true && !(practice.data()?.teacherDone || []).includes(topicNumber)) {
             throw new HttpsError("failed-precondition", "Mavzuni yakunlash uchun avval \"Eshitib yozish mashqi\"ni oxirigacha bajaring.", { reason: "practice" });
           }
         }
@@ -140,4 +141,4 @@ function createDictationFunctions(topicTitles) {
   };
 }
 
-module.exports = { COMPLETED_STATUSES, createDictationFunctions, readDictationPractice };
+module.exports = { COMPLETED_STATUSES, createDictationFunctions, practiceRef, readDictationPractice };

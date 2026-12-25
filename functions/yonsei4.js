@@ -4,7 +4,7 @@ const { readStudentNames } = require("./student-name");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { randomUUID } = require("crypto");
-const { COMPLETED_STATUSES } = require("./diktant");
+const { COMPLETED_STATUSES, readDictationPractice } = require("./diktant");
 const TOPICS = require("./yonsei4-answer-key.json");
 
 const TOPIC_TITLES = Object.fromEntries(Object.entries(TOPICS).map(([number, topic]) => [number, topic.title]));
@@ -362,8 +362,8 @@ exports.submitYonsei4Dictation = onCall(async (request) => {
 exports.getYonsei4Progress = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
   const uid = request.auth.uid;
-  const snap = await getFirestore().collection("yonsei4DictationSubmissions")
-    .where("uid", "==", uid).where("course", "==", "yonsei4").get();
+  const [snap, practice] = await Promise.all([getFirestore().collection("yonsei4DictationSubmissions")
+    .where("uid", "==", uid).where("course", "==", "yonsei4").get(), readDictationPractice(uid, "yonsei4")]);
   const byTopic = new Map();
   for (const doc of snap.docs) {
     const data = doc.data();
@@ -380,7 +380,7 @@ exports.getYonsei4Progress = onCall(async (request) => {
     if (!item || !COMPLETED_STATUSES.includes(item.status)) break;
     completed.push(n);
   }
-  return { completed, dictationSubmitted: completed, rejected: [] };
+  return { completed, dictationSubmitted: completed, rejected: [], dictationTeacherDone: practice.teacherDone };
 });
 
 // Teacher-only queue. The server independently checks the teacher profile.
