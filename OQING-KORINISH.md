@@ -11,7 +11,8 @@ Faqat `index.html` o'zgardi. `kibo-tartib.zip` serverini (Firebase functions) ch
 ## Nima o'zgardi
 - Bosh sahifa, Bo'limlar, Kurslar, mavzular, dars, takrorlash, statistika va sozlamalar yangi ko'rinishda.
 - So'z kartochkasining o'rtasi oldingidek qoldi.
-- Tungi rejim: TOPIK sahifasidagi to'q ko'k gradient, tugmalar ko'k.
+- Tungi rejim: to'q ko'k gradient, sariq raqamlar, ko'k tugmalar (reklama rasmi ranglari).
+- Chap menyu: yonidagi dumaloq tugma bilan yig'iladi va ochiladi (kompyuterda).
 - O'quvchilarning natijalari va so'zlariga tegilmagan.
 
 ## Qaytarish

@@ -8112,6 +8112,22 @@ body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-error{
 @media(max-width:760px){:is(#kz#kz#kz#kz,body) .review-calendar-grid>.review-day{height:58px!important}:is(#kz#kz#kz#kz,body) .kc-step.active{background:none!important}}
 :is(#kz#kz#kz#kz,body) #kiboKorean1FinalExamIntro.kibo-exam-intro *:has(>#kiboFinalExamStart),:is(#kz#kz#kz#kz,body) #kiboKorean1FinalExamIntro.kibo-exam-intro>*{max-width:1000px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
 :is(#kz#kz#kz#kz,body).night #wordApp .top{background:none!important;backdrop-filter:none!important}
+/* chap menyu: yig'iladi va ochiladi (kompyuterda) */
+.kz-menu-btn{display:none}
+@media(min-width:901px){
+:is(#kz#kz#kz#kz,body) .kz-menu-btn{display:grid!important;place-items:center;position:fixed!important;top:36px;left:233px;width:30px!important;height:30px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:0 2px 8px rgba(10,25,60,.16)!important;cursor:pointer;z-index:5}
+:is(#kz#kz#kz#kz,body) .kz-menu-btn:hover{border-color:var(--blue)!important;color:var(--blue)!important}
+:is(#kz#kz#kz#kz,body) .kz-menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.kz-menu-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html.kz-yigiq .kz-menu-btn svg{transform:rotate(180deg)}
+:is(#kz#kz#kz#kz,html).kz-yigiq body{padding-left:76px!important}
+:is(#kz#kz#kz#kz,html).kz-yigiq #kiboSideNav{width:76px!important;padding-left:12px!important;padding-right:12px!important}
+:is(#kz#kz#kz#kz,html).kz-yigiq .kz-menu-btn{left:61px;top:86px}
+:is(#kz#kz#kz#kz#kz#kz,body).night .kz-menu-btn{background:#1d66e2!important;border-color:#1d66e2!important;color:#fff!important}
+:is(#kz#kz#kz#kz,html).kz-yigiq #kiboSideNav .nav-link{font-size:0!important;gap:0!important;padding:0!important;justify-content:center!important}
+:is(#kz#kz#kz#kz,html).kz-yigiq #kiboSideNav .side-logo{justify-content:center!important;padding-left:0!important;padding-right:0!important}
+:is(#kz#kz#kz#kz,html).kz-yigiq #kiboSideNav :is(.side-logo>span,.side-foot){display:none!important}
+}
 /* Kurslar A: kitob javoni */
 :is(#kz#kz#kz#kz,body) #kiboCourseView .kc-course-list:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
 :is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book{--c:#2a7bf5;position:relative!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0!important;padding:0!important;overflow:hidden!important;background:var(--panel)!important;transition:transform .2s,border-color .2s}
@@ -8140,63 +8156,84 @@ body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-error{
  :is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book>.kc-book-copy{padding:14px 14px 10px!important}:is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book h2{font-size:17px!important}:is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book p{font-size:13px!important}
  :is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book>button{margin:0 14px 14px!important;padding:0 6px!important;font-size:14px!important}}
 :is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book h2{color:var(--text)!important}:is(#kz#kz#kz#kz,body) #kiboCourseView .kc-book p{color:var(--muted)!important}
-/* tungi rejim: to'q ko'k gradient, ko'k tugmalar */
-:is(#kz#kz#kz#kz#kz,body).night{--blue:#6aa9ff;--kz-tint:#1b3352;--line:#294462;--muted:#a3aec5;--panel:#101f35;--card:#101f35;--surface:#172b47;--bg:#091220;--text:#f2f5fc;--kz-track:rgba(255,255,255,.12);background:radial-gradient(ellipse at 12% 0%,rgba(48,126,255,.12),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(93,156,255,.09),transparent 32%),#091220 fixed!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(#kiboCourseView,.kc-modal){background:radial-gradient(ellipse at 12% 0%,rgba(48,126,255,.12),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(93,156,255,.09),transparent 32%),#091220!important;background-attachment:fixed!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboSideNav{background:#0a1628!important;border-right:1px solid rgba(255,255,255,.06)!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboMobileNav{background:#0a1628!important;border-top:1px solid #294462!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboSideNav .nav-link.active{background:rgba(59,140,255,.16)!important;color:#8cc0ff!important}
+/* tungi rejim: reklama rasmi ranglari: to'q ko'k, sariq raqam, ko'k tugma */
+:is(#kz#kz#kz#kz#kz,body).night{--blue:#ffdb21;--kz-tint:#173674;--line:#1e3a72;--muted:#b4c1de;--panel:#0c1d47;--card:#0c1d47;--surface:#15306a;--bg:#081633;--text:#f2f5fc;--kz-track:rgba(255,255,255,.12);background:linear-gradient(160deg,#0c1d45 0%,#0a1a3e 55%,#081736 100%),#081633 fixed!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(#kiboCourseView,.kc-modal){background:linear-gradient(160deg,#0c1d45 0%,#0a1a3e 55%,#081736 100%),#081633!important;background-attachment:fixed!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboSideNav{background:#07132f!important;border-right:1px solid rgba(255,255,255,.06)!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboMobileNav{background:#050f26!important;border-top:1px solid #1e3a72!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboSideNav .nav-link.active{background:rgba(64,120,230,.26)!important;color:#ffdb21!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboSideNav .nav-link.active .nav-icon{color:#f5f8ff!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(#homeDueWordsPanel,.kz-mast,.kibo-flashcard-home,#startDueReview,.review-date-details,.study,.right-panel,.kc-reading,.kc-test-card,.kibo-stats-card),:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView :is(.kc-section-head,.kc-overall-progress,.kd-entry:not(.kc-next-step),.kc-book,.kc-topic),:is(#kz#kz#kz#kz#kz,body).night #kiboSectionsView:not(.kibo-book-detail) :is(.kibo-book-holo-button,.book1a-holo-category,#topik30CategoryToggle){background:linear-gradient(145deg,#142943,#102139)!important;border:1px solid #294462!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(.review-calendar-head,.review-calendar-weekdays,.review-calendar-grid){background:linear-gradient(145deg,#142943,#102139)!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(#homeDueWordsPanel,.kz-mast,.kibo-flashcard-home,#startDueReview,.review-date-details,.study,.right-panel,.kc-reading,.kc-test-card,.kibo-stats-card),:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView :is(.kc-section-head,.kc-overall-progress,.kd-entry:not(.kc-next-step),.kc-book,.kc-topic),:is(#kz#kz#kz#kz#kz,body).night #kiboSectionsView:not(.kibo-book-detail) :is(.kibo-book-holo-button,.book1a-holo-category,#topik30CategoryToggle){background:linear-gradient(145deg,#10265a,#0c1d47)!important;border:1px solid #1e3a72!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(.review-calendar-head,.review-calendar-weekdays,.review-calendar-grid){background:linear-gradient(145deg,#10265a,#0c1d47)!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head:before,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head:after{color:rgba(255,255,255,.05)!important}
-:is(#kz#kz#kz#kz#kz,body).night #homeDueWordsCount,:is(#kz#kz#kz#kz#kz,body).night .kz-mast #homeMasteredCount{background:linear-gradient(135deg,#1f6be0,#3d86f0)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night #homeDueWordsCount,:is(#kz#kz#kz#kz#kz,body).night .kz-mast #homeMasteredCount{background:linear-gradient(135deg,#1f6cf0,#277bff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important}
 :is(#kz#kz#kz#kz#kz,body).night .home-due-head p{color:var(--muted)!important}
 :is(#kz#kz#kz#kz#kz,body).night .home-due-item,:is(#kz#kz#kz#kz#kz,body).night .review-section-row{background:rgba(0,0,0,.18)!important}
-:is(#kz#kz#kz#kz#kz,body).night .home-due-item button,:is(#kz#kz#kz#kz#kz,body).night .kibo-flashcard-home button:not(:first-of-type),:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head button,:is(#kz#kz#kz#kz#kz,body).night :is(.nav-btn,.ring-card,.review-calendar-controls button,.review-section-row button){background:rgba(255,255,255,.08)!important;border:1px solid #294462!important;color:#fff!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night .home-due-start,:is(#kz#kz#kz#kz#kz,body).night .kibo-flashcard-home button:first-of-type,:is(#kz#kz#kz#kz#kz,body).night #startDueReview:after,:is(#kz#kz#kz#kz#kz,body).night :is(.kc-primary,.current-stage-info strong){background:linear-gradient(135deg,#1f6be0,#3d86f0)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night .kc-progress-track i{background:linear-gradient(135deg,#1f6be0,#3d86f0)!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kd-entry.kc-next-step,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic.is-open{background:linear-gradient(145deg,#1b3352,#142943)!important;border:1px solid #6aa9ff!important}
+:is(#kz#kz#kz#kz#kz,body).night .home-due-item button,:is(#kz#kz#kz#kz#kz,body).night .kibo-flashcard-home button:not(:first-of-type),:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head button,:is(#kz#kz#kz#kz#kz,body).night :is(.nav-btn,.ring-card,.review-calendar-controls button,.review-section-row button){background:rgba(255,255,255,.08)!important;border:1px solid #1e3a72!important;color:#fff!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night .home-due-start,:is(#kz#kz#kz#kz#kz,body).night .kibo-flashcard-home button:first-of-type,:is(#kz#kz#kz#kz#kz,body).night #startDueReview:after,:is(#kz#kz#kz#kz#kz,body).night :is(.kc-primary,.current-stage-info strong){background:linear-gradient(135deg,#1f6cf0,#277bff)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night .kc-progress-track i{background:linear-gradient(135deg,#1f6cf0,#277bff)!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kd-entry.kc-next-step,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic.is-open{background:linear-gradient(145deg,#173674,#10265a)!important;border:1px solid #ffdb21!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic:not(:disabled):not(.is-open) .kc-topic-num{background:rgba(70,200,140,.16)!important;color:#7be0b0!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic.is-open .kc-topic-num,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kd-entry.kc-next-step>i,:is(#kz#kz#kz#kz#kz,body).night .kc-step.active b,:is(#kz#kz#kz#kz#kz,body).night .review-calendar-grid>.review-day.selected{background:linear-gradient(135deg,#1f6be0,#3d86f0)!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic.is-open .kc-topic-num,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kd-entry.kc-next-step>i,:is(#kz#kz#kz#kz#kz,body).night .kc-step.active b,:is(#kz#kz#kz#kz#kz,body).night .review-calendar-grid>.review-day.selected{background:linear-gradient(135deg,#1f6cf0,#277bff)!important;color:#fff!important}
 :is(#kz#kz#kz#kz#kz,body).night .flash-front,:is(#kz#kz#kz#kz#kz,body).night .flash-back{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 24px 60px rgba(0,0,0,.25)!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-book>.kc-book-icon{background:rgba(255,255,255,.04)!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-book-icon:before{box-shadow:0 12px 24px rgba(0,0,0,.35)!important;filter:saturate(.85)!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-book>button{background:rgba(255,255,255,.08)!important;color:#fff!important}
 :is(#kz#kz#kz#kz#kz,body).night .kz-books img,:is(#kz#kz#kz#kz#kz,body).night #kiboSectionsView img{filter:brightness(.92)}
 :is(#kz#kz#kz#kz#kz,body).night #homeDueWordsCount,:is(#kz#kz#kz#kz#kz,body).night .kz-mast #homeMasteredCount{padding-right:.08em!important;width:max-content;max-width:100%}
-:is(#kz#kz#kz#kz#kz,body).night #kiboStatsView{background:linear-gradient(145deg,#142943,#102139)!important;border:1px solid #294462!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(.review-calendar-head){background:#142943!important}:is(#kz#kz#kz#kz#kz,body).night .review-calendar-weekdays{background:#12253f!important}:is(#kz#kz#kz#kz#kz,body).night .review-calendar-grid{background:linear-gradient(180deg,#12253f,#102139)!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(.home-due-item,.review-section-row){background:#172b47!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboStatsView{background:linear-gradient(145deg,#10265a,#0c1d47)!important;border:1px solid #1e3a72!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(.review-calendar-head){background:#10265a!important}:is(#kz#kz#kz#kz#kz,body).night .review-calendar-weekdays{background:#0e224f!important}:is(#kz#kz#kz#kz#kz,body).night .review-calendar-grid{background:linear-gradient(180deg,#0e224f,#0c1d47)!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(.home-due-item,.review-section-row){background:#15306a!important}
 :is(#kz#kz#kz#kz#kz,body).night :is(.home-due-head h2,.kibo-flashcard-home h2,.kz-shelf h2,.review-calendar-head h2,.kc-stage-title h3,#title),:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head h2,:is(#kz#kz#kz#kz#kz,body).night :is(#kiboSectionsView,#kiboSettingsView,#kiboStatsView)>:is(h1,h2),:is(#kz#kz#kz#kz#kz,body).night .kibo-stats-heading h1{color:#f5f8ff!important;-webkit-text-fill-color:#f5f8ff!important;background:none!important}
-:is(#kz#kz#kz#kz#kz,body).night .kc-eyebrow,:is(#kz#kz#kz#kz#kz,body).night .kc-section-head .kc-eyebrow{color:#8cc0ff!important;-webkit-text-fill-color:#8cc0ff!important}
-:is(#kz#kz#kz#kz#kz,body).night .flash-front,:is(#kz#kz#kz#kz#kz,body).night .flash-back{background:linear-gradient(145deg,#1a3657,#122640)!important;border:1px solid #34557a!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-book>.kc-book-icon{background:#172b47!important}
+:is(#kz#kz#kz#kz#kz,body).night .kc-eyebrow,:is(#kz#kz#kz#kz#kz,body).night .kc-section-head .kc-eyebrow{color:#ffdb21!important;-webkit-text-fill-color:#ffdb21!important}
+:is(#kz#kz#kz#kz#kz,body).night .flash-front,:is(#kz#kz#kz#kz#kz,body).night .flash-back{background:linear-gradient(145deg,#143067,#0e224f)!important;border:1px solid #274a8c!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-book>.kc-book-icon{background:#15306a!important}
 :is(#kz#kz#kz#kz#kz,body).night .review-calendar-grid>.review-day.selected *,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic.is-open .kc-topic-num *{color:#fff!important}
 :is(#kz#kz#kz#kz#kz,body).night .kz-mast #homeMasteredCount *{-webkit-text-fill-color:transparent!important}
-:is(#kz#kz#kz#kz#kz,body).night{--kz-ring:#6aa9ff;--kt-blue:#6aa9ff;--kt-btn:#6aa9ff}
-:is(#kz#kz#kz#kz#kz,body).night :is(.section-number,.kibo-leaderboard-tabs button.active,.kibo-profile-preview,#kiboProfileInitial,#kiboSaveProfile,.kt-chips button[aria-pressed=true],.kt-filter button[aria-pressed=true]){background:linear-gradient(135deg,#1f6be0,#3d86f0)!important;border-color:transparent!important;color:#fff!important;box-shadow:none!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(:disabled,.locked,.is-locked,.section-locked,[aria-disabled=true]) .section-number{background:#1b3352!important;color:#a3aec5!important}
-:is(#kz#kz#kz#kz#kz,body).night .kibo-leader-row.is-me{background:linear-gradient(145deg,#1b3352,#142943)!important;border-color:#f5f8ff!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(.kc-test-progress i,.legend .dot.blue,.kd-bar i,#kiboFinalExamProgressFill){background:#6aa9ff!important}
-:is(#kz#kz#kz#kz#kz,body).night :is(.kc-test-top span,#kiboFinalExamTimer,#kiboFinalExamType){color:#8cc0ff!important}
+:is(#kz#kz#kz#kz#kz,body).night{--kz-ring:#ffdb21;--kt-blue:#ffdb21;--kt-btn:#ffdb21}
+:is(#kz#kz#kz#kz#kz,body).night :is(.section-number,.kibo-leaderboard-tabs button.active,.kibo-profile-preview,#kiboProfileInitial,#kiboSaveProfile,.kt-chips button[aria-pressed=true],.kt-filter button[aria-pressed=true]){background:linear-gradient(135deg,#1f6cf0,#277bff)!important;border-color:transparent!important;color:#fff!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(:disabled,.locked,.is-locked,.section-locked,[aria-disabled=true]) .section-number{background:#173674!important;color:#b4c1de!important}
+:is(#kz#kz#kz#kz#kz,body).night .kibo-leader-row.is-me{background:linear-gradient(145deg,#173674,#10265a)!important;border-color:#f5f8ff!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(.kc-test-progress i,.legend .dot.blue,.kd-bar i,#kiboFinalExamProgressFill){background:#ffdb21!important}
+:is(#kz#kz#kz#kz#kz,body).night :is(.kc-test-top span,#kiboFinalExamTimer,#kiboFinalExamType){color:#ffdb21!important}
 :is(#kz#kz#kz#kz#kz,body).night :is(#ringPercent){background:none!important}
 :is(#kz#kz#kz#kz#kz,body).night #kiboCourseView>*>header h1,:is(#kz#kz#kz#kz#kz,body).night #kiboCourseView h1,:is(#kz#kz#kz#kz#kz,body).night #kiboTeacherView h1{color:#f5f8ff!important}
 :is(#kz#kz#kz#kz#kz,body).night .word-section-picker{background:none!important}
-:is(#kz#kz#kz#kz#kz,body).night #kiboTeacherView{--kt-blue:#6aa9ff;--kt-btn:#6aa9ff}
-:is(#kz#kz#kz#kz#kz,body).night #kdModal{background:radial-gradient(ellipse at 12% 0%,rgba(48,126,255,.12),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(93,156,255,.09),transparent 32%),#091220!important;--kd-card:#101f35;--kd-line:#294462;--kd-soft:#172b47;--kd-muted:#a3aec5;--kd-blue:#8cc0ff}
-:is(#kz#kz#kz#kz#kz,body).night #kdModal button.kd-main{background:linear-gradient(135deg,#1f6be0,#3d86f0)!important;border-color:transparent!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz,body).night #kiboTeacherView{--kt-blue:#ffdb21;--kt-btn:#ffdb21}
+:is(#kz#kz#kz#kz#kz,body).night #kdModal{background:linear-gradient(160deg,#0c1d45 0%,#0a1a3e 55%,#081736 100%),#081633!important;--kd-card:#0c1d47;--kd-line:#1e3a72;--kd-soft:#15306a;--kd-muted:#b4c1de;--kd-blue:#ffdb21}
+:is(#kz#kz#kz#kz#kz,body).night #kdModal button.kd-main{background:linear-gradient(135deg,#1f6cf0,#277bff)!important;border-color:transparent!important;color:#fff!important}
 :is(#kz#kz#kz#kz#kz,body).night #kdModal .kd-play svg{fill:#fff!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night .word-section-btn.is-locked .section-number{background:#1b3352!important;color:#a3aec5!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .word-section-btn.is-locked .section-number{background:#173674!important;color:#b4c1de!important}
 /* fon va kartalar: TOPIK sahifasining tungi gradienti */
-:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head{background:linear-gradient(120deg,#13253e,#0d1b2f)!important;border-color:#1f3556!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-overall-progress{background:#101f35!important;border-color:#1f3556!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night #kiboStatsView{background:#0d1b2f!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView #t34TopicCatalog .kc-topic{border:1px solid #294462!important;background:linear-gradient(145deg,#142943,#102139)!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic small{color:#a3aec5!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night :is(#homeDueWordsCount,.kz-mast #homeMasteredCount){background:linear-gradient(100deg,#4d97ff,#8cc0ff)!important;-webkit-background-clip:text!important;background-clip:text!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night :is(.kc-primary,.home-due-start,.kd-main,.kibo-flashcard-home button:first-of-type,.current-stage-info strong,#kiboSaveProfile,.kibo-leaderboard-tabs button.active,.kt-chips button[aria-pressed=true],.kc-topic.is-open .kc-topic-num,.review-day.selected){background:linear-gradient(135deg,#1b62d6,#2f74e6)!important;color:#fff!important}
-:is(#kz#kz#kz#kz#kz#kz,body).night #startDueReview:after{background:linear-gradient(135deg,#1b62d6,#2f74e6)!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head{background:linear-gradient(120deg,#10265a,#0c1d47)!important;border-color:#1e3a72!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-overall-progress{background:#0c1d47!important;border-color:#1e3a72!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboStatsView{background:#0c1d47!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView #t34TopicCatalog .kc-topic{border:1px solid #1e3a72!important;background:linear-gradient(145deg,#10265a,#0c1d47)!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-topic small{color:#b4c1de!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(#homeDueWordsCount,.kz-mast #homeMasteredCount){background:linear-gradient(100deg,#ffdb21,#ffdb21)!important;-webkit-background-clip:text!important;background-clip:text!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(.kc-primary,.home-due-start,.kd-main,.kibo-flashcard-home button:first-of-type,.current-stage-info strong,#kiboSaveProfile,.kibo-leaderboard-tabs button.active,.kt-chips button[aria-pressed=true],.kc-topic.is-open .kc-topic-num,.review-day.selected){background:linear-gradient(135deg,#1d66e2,#2473f2)!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #startDueReview:after{background:linear-gradient(135deg,#1d66e2,#2473f2)!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night{--panel2:#15306a;--soft:#0a193d;--kz-track:#0d2049}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(.kibo-leader-row:not(.is-me),.kibo-leaderboard-tabs,.kt-tabs,#kiboLeaderboardMine,.kibo-my-rank){background:#0a193d!important;border-color:#1e3a72!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(#kiboSettingsView,.kc-test-card,#kdModal) :is(input,textarea){background:#081633!important;border-color:#1e3a72!important;color:#f5f8ff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboSettingsView button:not(#kiboSaveProfile){background:#15306a!important;border-color:#1e3a72!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(.kc-progress-track,.kc-test-progress,.kd-bar){background:#081633!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .kc-feedback.bad{color:#ffb9be!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .picker-grid{background:none!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(.word-section-grid,div:has(>.word-section-btn)){background:none!important;border-color:transparent!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboSectionsView{background:none!important}
+
+/* toza ko'rinish: kulrang tugma, yulduz va kesilgan yozuv yo'q */
+:is(#kz#kz#kz#kz#kz#kz,body).night :is(.home-due-item button,.kibo-flashcard-home button:not(:first-of-type),.kc-section-head button,.nav-btn,.ring-card,.review-calendar-controls button,.review-section-row button){background:#15306a!important;border:1px solid #274a8c!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .ring-card{background:#0a193d!important;border-color:#1e3a72!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboSideNav .nav-link.active .nav-icon{color:#ffdb21!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .kibo-leader-row.is-me{border-color:#ffdb21!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .kibo-leader-place{background:none!important;border-color:transparent!important;box-shadow:none!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night .kibo-leader-row.is-me .kibo-leader-avatar{background:#277bff!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head:before,:is(#kz#kz#kz#kz#kz#kz,body).night #kiboCourseView .kc-section-head:after{display:none!important}
+/* oynalar: oq tugmada oq yozuv qolmasin */
+:is(#kz#kz#kz#kz#kz#kz,body).night .kibo-tg-secondary{background:#15306a!important;border:1px solid #274a8c!important;color:#fff!important}
+:is(#kz#kz#kz#kz#kz#kz,body).night #kiboTelegramGate .kibo-tg-status{color:#ffb9be!important}
 </style>
 <script id="kibo-zamonaviy-script">
 (function(){
@@ -8230,6 +8267,18 @@ body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-error{
  /* takrorlash tugmasi matni */
  var due=document.getElementById('startDueReview');if(due&&due.firstChild&&due.firstChild.nodeType===3)due.firstChild.nodeValue='Bugun takrorlanadigan so‘zlar ';
  var cal=document.querySelector('.review-calendar-head h2');if(cal)cal.textContent='Takrorlash kalendari';
+})();
+(function(){
+ 'use strict';
+ /* chap menyuni yig'ish va ochish; tanlov shu brauzerda saqlanadi */
+ var nav=document.getElementById('kiboSideNav'),root=document.documentElement,KEY='kiboMenyuYigiq';if(!nav)return;
+ var b=document.createElement('button');b.type='button';b.className='kz-menu-btn';b.setAttribute('aria-controls','kiboSideNav');
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ var on=false;try{on=localStorage.getItem(KEY)==='1';}catch(e){}
+ function set(v){on=v;root.classList.toggle('kz-yigiq',v);var t=v?'Menyuni ochish':'Menyuni yig‘ish';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!v));
+  nav.querySelectorAll('.nav-link').forEach(function(n){if(v)n.title=n.getAttribute('aria-label')||'';else n.removeAttribute('title');});}
+ b.addEventListener('click',function(e){set(!on);if(e.detail)b.blur();/* Space kartochkani aylantirsin */try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}});
+ set(on);nav.insertBefore(b,nav.firstChild);
 })();
 </script>
 <!-- /KIBO ZAMONAVIY KO'RINISH -->
