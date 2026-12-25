@@ -8356,7 +8356,11 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
 .kt-map .kt-ok{border-color:transparent;background:color-mix(in srgb,var(--kt-good) 20%,transparent);color:var(--kt-good)}
 .kt-map .kt-now{border:2px solid var(--kt-warn);color:var(--kt-warn)}
 .kt-key{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.kt-key span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:4px;border:1px solid var(--muted);vertical-align:-1px}
-.kt-key .kt-kok::before{border-color:transparent;background:var(--kt-good)}.kt-key .kt-know::before{border:2px solid var(--kt-warn)}
+.kt-key .kt-kok::before{border-color:transparent;background:var(--kt-good)}.kt-map .kt-by{border:2px dashed var(--kt-good);background:none}.kt-key .kt-kby::before{border:2px dashed var(--kt-good)}
+.kt-open{max-width:560px;margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
+#kiboTeacherView .kt-open select{width:100%;min-height:48px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}
+#kiboTeacherView .kt-open .kt-main{min-height:48px;margin-top:6px;padding:11px 22px;border-radius:14px;font-size:15px;font-weight:700}#kiboTeacherView .kt-main:disabled{opacity:.5;cursor:default}
+.kt-key .kt-know::before{border:2px solid var(--kt-warn)}
 .kt-detail summary{padding:10px 0;color:var(--kt-blue);font-size:14px;font-weight:700;cursor:pointer}
 .kt-names,.kt-words{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:14px}
 .kt-names li,.kt-words li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid;line-height:1.4}
@@ -8461,24 +8465,55 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
  const initials=s=>s.split('@')[0].split(/\s+/).filter(Boolean).slice(0,2).map(w=>[...w][0]).join('').toUpperCase();
  function clear(){token++;items=[];opened='';$('ktStudents').append($('kiboCourseProgressDetail'));$('kiboCourseProgressDetail').hidden=true;$('kiboCourseProgressDetail').innerHTML='';$('kiboCourseProgressStudents').innerHTML='';$('ktStats').hidden=$('ktFind').hidden=true;}
  function detailHTML(x){
-  const p=x.progress||{},ok=new Set((p.completedTopics||[]).map(Number)),n=total(x),active=p.activeTopic||null,rep=repeats(x);
-  const topics=Array.from({length:n},(_,i)=>{const k=i+1,t=(p.topicCatalog||[]).find(c=>Number(c.number)===k);return {k,title:t?.title||'Mavzu',cls:ok.has(k)?'kt-ok':active&&Number(active.number)===k?'kt-now':'',text:scoreOf(x,k)?'eng yaxshi '+Number(scoreOf(x,k).best)+'%, birinchi '+Number(scoreOf(x,k).first)+'%, '+Number(scoreOf(x,k).tries)+' marta'+(ok.has(k)?'':', javobsizi bor'):ok.has(k)?'Tugatilgan':active&&Number(active.number)===k?'Jarayonda':'Qolgan'};});
+  const p=x.progress||{},ok=new Set((p.completedTopics||[]).map(Number)),by=new Set((p.teacherCompleted||[]).map(Number).filter(k=>ok.has(k))),n=total(x),active=p.activeTopic||null,rep=repeats(x);
+  const topics=Array.from({length:n},(_,i)=>{const k=i+1,t=(p.topicCatalog||[]).find(c=>Number(c.number)===k);return {k,title:t?.title||'Mavzu',cls:by.has(k)?'kt-ok kt-by':ok.has(k)?'kt-ok':active&&Number(active.number)===k?'kt-now':'',text:scoreOf(x,k)?'eng yaxshi '+Number(scoreOf(x,k).best)+'%, birinchi '+Number(scoreOf(x,k).first)+'%, '+Number(scoreOf(x,k).tries)+' marta'+(ok.has(k)?'':', javobsizi bor'):by.has(k)?'O‘qituvchi ochgan':ok.has(k)?'Tugatilgan':active&&Number(active.number)===k?'Jarayonda':'Qolgan'};});
   const word=w=>'<li><span><b lang="ko">'+esc(w.ko)+'</b> — '+esc(w.uz)+'</span>'+(w.topicNumber?'<small>'+esc(w.topicNumber)+'-mavzu</small>':'')+'</li>';
   return '<h3>'+(isTest()?'Testlar: ':'Mavzular: ')+ok.size+' ta tugatilgan, '+Math.max(0,n-ok.size)+' ta qolgan</h3>'
   +'<ol class="kt-map">'+topics.map(t=>'<li class="'+t.cls+'" title="'+esc(t.k+'. '+t.title+' · '+t.text)+'"><span aria-hidden="true">'+t.k+'</span><span class="kt-sr">'+t.k+'-'+unit()+': '+t.text+'</span></li>').join('')+'</ol>'
-  +'<p class="kt-key"><span class="kt-kok">Tugatilgan</span><span class="kt-know">Jarayonda</span><span>Qolgan</span></p>'
+  +'<p class="kt-key"><span class="kt-kok">Tugatilgan</span>'+(by.size?'<span class="kt-kby">O‘qituvchi ochgan</span>':'')+'<span class="kt-know">Jarayonda</span><span>Qolgan</span></p>'
   +(active?'<p><b>Oxirgi faol '+unit()+':</b> '+esc(active.number)+'-'+unit()+' · '+esc(active.title||'')+'</p>':'<p class="kibo-teacher-muted">Hozir faol '+unit()+' qayd etilmagan.</p>')
   +'<details'+(isTest()?' open':'')+'><summary>'+(isTest()?'Test natijalari':'Mavzular nomi bilan')+'</summary><ul class="kt-names"'+(isTest()?' style="columns:1"':'')+'>'+topics.map(t=>'<li><span>'+t.k+'. '+esc(t.title)+'</span><small class="'+t.cls+'">'+t.text+'</small></li>').join('')+'</ul></details>'
   +(isTest()?'':'<h3>Takrorlashi kerak bo‘lgan so‘zlar: '+rep.length+'</h3>')
   +(isTest()?'':rep.length?'<ul class="kt-words">'+rep.slice(0,10).map(word).join('')+'</ul>'+(rep.length>10?'<details><summary>Yana '+(rep.length-10)+' ta so‘z</summary><ul class="kt-words">'+rep.slice(10).map(word).join('')+'</ul></details>':''):'<p class="kibo-teacher-muted">Hozircha takrorlash kerak bo‘lgan so‘z yo‘q.</p>')
   +'<p class="kibo-teacher-muted">Oxirgi sinxronlash: '+(seen(x)?date(seen(x)):'hali sinxronlanmagan')+'</p>'
-  +(named(x)&&x.email?'<p class="kibo-teacher-muted">Email: '+esc(x.email)+'</p>':'')+'<div class="kt-links">'+(x.email?'<button type="button" data-go="access">Ruxsatlarini o‘zgartirish</button>':'')+(/^yonsei/.test(course)?'<button type="button" data-go="dictation">Diktant natijalari</button>':'')+'</div>';
+  +(named(x)&&x.email?'<p class="kibo-teacher-muted">Email: '+esc(x.email)+'</p>':'')+'<div class="kt-links">'+(canOpen(x)?'<button type="button" data-go="open" aria-expanded="false" aria-controls="ktOpenBox">Mavzularni bajarilgan qilish</button>':'')+(x.email?'<button type="button" data-go="access">Ruxsatlarini o‘zgartirish</button>':'')+(/^yonsei/.test(course)?'<button type="button" data-go="dictation">Diktant natijalari</button>':'')+'</div>'+(canOpen(x)?openHTML(x):'');
+ }
+ /* mavzularni bajarilgan qilish: tanlangan mavzugacha hammasi, orada bo'sh joy qolmaydi */
+ const canOpen=x=>!isTest()&&done(x)<total(x);
+ function openHTML(x){
+  const ok=new Set((x.progress?.completedTopics||[]).map(Number)),n=total(x),title=k=>(x.progress?.topicCatalog||[]).find(c=>Number(c.number)===k)?.title||'';
+  return '<div class="kt-open" id="ktOpenBox" hidden><label class="kt-label" for="ktOpenTo">Qaysi mavzugacha bajarilgan bo‘lsin?</label><select id="ktOpenTo"><option value="">Mavzuni tanlang</option><option value="'+n+'">Butun kurs ('+n+' ta mavzu)</option>'
+  +Array.from({length:n-1},(_,i)=>i+1).filter(k=>!ok.has(k)).map(k=>'<option value="'+k+'">'+k+'-mavzugacha'+(title(k)?' · '+esc(title(k)):'')+'</option>').join('')+'</select>'
+  +'<p id="ktOpenInfo" role="status">Tanlangan mavzu va undan oldingi hamma bajarilmagan mavzu bajarilgan bo‘ladi.</p><button type="button" class="kt-main" id="ktOpenSave" disabled>Bajarilgan qilish</button></div>';
+ }
+ function bindOpen(x,box){
+  const go=box.querySelector('[data-go=open]');if(!go)return;
+  const area=$('ktOpenBox'),to=$('ktOpenTo'),save=$('ktOpenSave'),info=(t,bad)=>setStatus('ktOpenInfo',t,bad);
+  const ok=new Set((x.progress?.completedTopics||[]).map(Number)),key=course;
+  go.addEventListener('click',()=>{area.hidden=!area.hidden;go.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)to.focus();});
+  to.addEventListener('change',()=>{
+   const n=Number(to.value),count=Array.from({length:n},(_,i)=>i+1).filter(k=>!ok.has(k)).length;save.disabled=!n;
+   info(n?name(x)+': '+count+' ta mavzu bajarilgan bo‘ladi'+(n<total(x)?', '+(n+1)+'-mavzu ochiladi':', kurs to‘liq tugaydi')+'. Buni ortga qaytarib bo‘lmaydi.':'Tanlangan mavzu va undan oldingi hamma bajarilmagan mavzu bajarilgan bo‘ladi.');
+  });
+  save.addEventListener('click',async()=>{
+   const n=Number(to.value),mine=token;if(!n)return;save.disabled=to.disabled=true;info('Saqlanmoqda…');
+   try{
+    const res=await callable('completeStudentTopics')({studentUid:x.uid,courseKey:key,throughTopic:n}),added=res.data?.added||[];
+    x.progress={...x.progress,completedTopics:[...new Set([...ok,...added])].sort((a,b)=>a-b),teacherCompleted:res.data?.teacherCompleted||added};
+    if(mine!==token)return;drawStats();draw();setStatus('kiboCourseProgressStatus','Saqlandi: '+name(x)+', '+added.length+' ta mavzu bajarilgan qilindi. O‘quvchi sahifani yangilasa, ko‘rinadi.');
+    if(opened===x.uid)$('kiboCourseProgressStatus').scrollIntoView({block:'center'});
+   }catch(e){
+    console.error('Mavzularni ochish',e);if(mine!==token||!save.isConnected)return;save.disabled=to.disabled=false;
+    info(/not-found|internal/.test(String(e.code||''))?'Saqlanmadi: serverdagi yangi funksiya hali chiqarilmagan yoki javob bermadi. Birozdan keyin qayta urinib ko‘ring.':'Saqlanmadi: '+(e.message||'server javob bermadi'),true);
+   }
+  });
  }
  function toggle(x,row){
   const box=$('kiboCourseProgressDetail'),same=opened===x.uid;
   $('kiboCourseProgressStudents').querySelectorAll('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
   opened=same?'':x.uid;box.hidden=same;if(same)return;
   row.setAttribute('aria-expanded','true');box.innerHTML=detailHTML(x);row.after(box);
+  bindOpen(x,box);
   box.querySelector('[data-go=access]')?.addEventListener('click',()=>{$('kiboCourseStudentEmail').value=x.email;setStatus('kiboCourseAccessStatus',named(x)?'O‘quvchi: '+name(x):'');show('ktAccess',true);});
   box.querySelector('[data-go=dictation]')?.addEventListener('click',()=>{const s=$('kdTeacherCourse');if(s&&s.value!==course)pick(s,course);show('ktDictation',true);});
  }
@@ -8494,16 +8529,18 @@ body:not(.night) #kiboTeacherView{--kt-blue:#1b62d1;--kt-good:#0f7a48;--kt-bad:#
    +'<span class="kt-when"><small class="'+(late(seen(x))?'kt-late':'')+'">'+ago(seen(x))+'</small><small>'+(isTest()?(average(x)===null?'Natija hali yo‘q':'O‘rtacha natija '+average(x)+'%'):r?r+' ta so‘z takrorlashda':'Takrorlash yo‘q')+'</small></span><span class="kt-arrow" aria-hidden="true"></span>';
    b.addEventListener('click',()=>toggle(x,b));host.append(b);if(x.uid===was)toggle(x,b);});
  }
+ function drawStats(){
+  if(!items.length)return;
+    const stats=[['O‘quvchi',items.length],['O‘rtacha o‘tilgan',Math.round(items.reduce((s,x)=>s+share(x),0)/items.length*100)+'%'],['Kursni tugatgan',items.filter(x=>share(x)>=1).length],['7 kundan beri yo‘q',items.filter(x=>late(seen(x))).length]];
+    $('ktStats').innerHTML=stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('ktStats').hidden=$('ktFind').hidden=false;
+ }
  async function load(){
   clear();const mine=token;course=$('kiboProgressCourseSelect').value;setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmoqda…');
   try{
    if(!uid())throw new Error('O‘qituvchi hisobiga kiring.');
    const res=await callable('getTeacherCourseProgress')({courseKey:course});if(mine!==token)return;
    items=res.data?.items||[];
-   if(items.length){
-    const stats=[['O‘quvchi',items.length],['O‘rtacha o‘tilgan',Math.round(items.reduce((s,x)=>s+share(x),0)/items.length*100)+'%'],['Kursni tugatgan',items.filter(x=>share(x)>=1).length],['7 kundan beri yo‘q',items.filter(x=>late(seen(x))).length]];
-    $('ktStats').innerHTML=stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('ktStats').hidden=$('ktFind').hidden=false;
-   }
+   drawStats();
    draw();
   }catch(e){if(mine===token){console.error('Teacher course progress error',e);setStatus('kiboCourseProgressStatus','O‘quvchilar yuklanmadi: '+(e.message||e.code||'server javob bermadi')+'. “Yangilash” ni bosing.',true);}}
  }

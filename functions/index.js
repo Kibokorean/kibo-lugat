@@ -1,5 +1,6 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { studentName, readStudentNames } = require("./student-name");
+const { createTeacherComplete } = require("./teacher-complete");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, FieldPath } = require("firebase-admin/firestore");
@@ -582,6 +583,8 @@ const COURSE_PROGRESS_CONFIG = {
   topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true },
   topikSoz: { label: "TOPIK II so‘zlari", topicCount: 155 }
 };
+Object.assign(exports, createTeacherComplete({ courses: COURSE_PROGRESS_CONFIG,
+  titles: { yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES }, requireActiveTeacher }));
 // Test natijalari: { "1": { first, best, last, tries, done } }, foizlarda.
 function cleanScores(value, topicCount) {
   const out = {}, percent = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
@@ -714,7 +717,7 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
       uid, email: String(access.email || authUser?.email || profile.accountEmail || ""),
       displayName: String(studentName(profile, authUser) || access.email || authUser?.email || uid).slice(0,120),
       topicCount: config.topicCount,
-      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
+      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, teacherCompleted: Array.isArray(raw.teacherCompleted) ? raw.teacherCompleted : [], ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
       dictationPractice
     };
   }));
