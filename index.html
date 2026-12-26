@@ -7853,6 +7853,101 @@ body:not(.night) :is(#k2LessonModal,#tsLessonModal) .kc-error{
  document.addEventListener('click',async e=>{if(e.target?.id!=='kiboKorean1FinalExamOpen')return;const profile=await (async()=>{try{const u=firebase.auth().currentUser;if(!u)return null;return await firebase.firestore().collection('teacherProfiles').doc(u.uid).get();}catch(_){return null;}})();if(profile?.exists&&profile.data()?.active===true){try{const r=await call('getTeacherKiboKorean1FinalExamResults')({});const host=$('kiboFinalExamTeacherResults');host.hidden=false;host.innerHTML='<h3>O‘quvchilar natijalari</h3>';const rows=r.data?.items||[];if(!rows.length){host.append('Hozircha yakunlangan imtihon yo‘q.');return;}rows.forEach(x=>{const row=document.createElement('p');row.textContent=(x.displayName||x.email||x.uid)+' — '+x.score+'/100 — '+(x.passed?'O‘tdi':'O‘tmadi');host.appendChild(row);});}catch(err){console.warn('Exam results list unavailable',err);}}});
 })();
 </script>
+<!-- KIBO IMTIHON SANOG'I -->
+<style id="kibo-imtihon-style">
+#kiboImtihon#kiboImtihon{display:block;margin:0 0 20px;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 1px 2px rgba(20,45,95,.05),0 8px 24px rgba(20,45,95,.06);text-align:left;box-sizing:border-box}
+body.night #kiboImtihon#kiboImtihon{background:linear-gradient(145deg,#10265a,#0c1d47);border-color:#1e3a72;box-shadow:none}
+#kiboImtihon [hidden]{display:none!important}
+#kiboImtihon .ki-row{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+#kiboImtihon h2{margin:0;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--text)}
+#kiboImtihon p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+#kiboImtihon .ki-text{flex:1 1 240px;min-width:0}
+#kiboImtihon button{font:inherit;cursor:pointer}
+#kiboImtihon .ki-link{min-height:44px;padding:0;border:0;background:none;color:var(--blue);font-size:14px;font-weight:700}
+#kiboImtihon .ki-main{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1f6cf0;color:#fff;font-size:15px;font-weight:700}
+#kiboImtihon .ki-time{display:grid;grid-template-columns:repeat(4,minmax(72px,auto));gap:10px;flex:0 1 auto}
+#kiboImtihon .ki-time div{padding:12px 10px 10px;border-radius:14px;background:var(--kz-tint,#e9f1ff);text-align:center}
+#kiboImtihon .ki-time b{display:block;font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--blue)}
+#kiboImtihon .ki-time span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted)}
+#kiboImtihon .ki-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+#kiboImtihon .ki-list button{min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--text);text-align:left}
+#kiboImtihon .ki-list button:hover,#kiboImtihon .ki-list button[aria-pressed=true]{border-color:var(--blue)}
+#kiboImtihon .ki-list button[aria-pressed=true]{background:var(--kz-tint,#e9f1ff)}
+#kiboImtihon .ki-list b{display:block;font-size:16px}
+#kiboImtihon .ki-list span{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+#kiboImtihon button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:1100px){#kiboImtihon .ki-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #kiboImtihon#kiboImtihon{padding:20px;margin-bottom:14px}
+ #kiboImtihon .ki-time{flex:1 1 100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #kiboImtihon .ki-time div{padding:10px 4px 8px}
+ #kiboImtihon .ki-time b{font-size:28px}
+ #kiboImtihon .ki-main{width:100%}
+}
+</style>
+<script id="kibo-imtihon-script">
+(function(){
+ 'use strict';
+ /* IMTIHONLAR: Koreya Ta'lim markazining 2027-yilgi TOPIK jadvali (21.12.2026).
+    Sana o'zgarsa yoki yangi imtihon qo'shilsa, faqat shu ro'yxatni tahrirlang.
+    Jadvalda boshlanish soati yo'q, shuning uchun hammasi VAQT gacha sanaladi (Toshkent vaqti).
+    Bitta imtihonning soati boshqacha bo'lsa: {tur:'PBT',raqam:111,kun:'2027-04-11',vaqt:'13:00'} */
+ var VAQT='09:00';
+ var IMTIHONLAR=[
+  {tur:'IBT',raqam:18,kun:'2027-03-20'},
+  {tur:'PBT',raqam:111,kun:'2027-04-11'},
+  {tur:'PBT',raqam:112,kun:'2027-05-16'},
+  {tur:'IBT',raqam:19,kun:'2027-06-12'},
+  {tur:'PBT',raqam:113,kun:'2027-07-04'},
+  {tur:'IBT',raqam:20,kun:'2027-08-28'},
+  {tur:'PBT',raqam:114,kun:'2027-10-17'},
+  {tur:'PBT',raqam:115,kun:'2027-11-14'}
+ ];
+ var KEY='kiboImtihon',OY=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+  HAFTA=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'],DAY=864e5;
+ var hello=document.getElementById('kiboWelcomeGreeting');if(!hello)return;
+ IMTIHONLAR.forEach(function(x){
+  var d=new Date(x.kun+'T00:00:00Z');x.id=x.tur+x.raqam;x.nom='TOPIK '+x.tur+' '+x.raqam;x.soat=x.vaqt||VAQT;
+  x.sana=d.getUTCDate()+'-'+OY[d.getUTCMonth()];x.yil=d.getUTCFullYear();x.hafta=HAFTA[d.getUTCDay()];
+  x.bosh=Date.parse(x.kun+'T'+x.soat+':00+05:00');x.oxir=Date.parse(x.kun+'T00:00:00+05:00')+DAY;
+ });
+ var card=document.createElement('section');card.id='kiboImtihon';card.setAttribute('aria-label','Imtihongacha qolgan vaqt');
+ card.innerHTML='<div class="ki-row"><div class="ki-text"><h2></h2><p></p><button type="button" class="ki-link">Imtihonni almashtirish</button></div>'
+  +'<div class="ki-time" role="timer"><div><b></b><span>kun</span></div><div><b></b><span>soat</span></div><div><b></b><span>daqiqa</span></div><div><b></b><span>soniya</span></div></div>'
+  +'<button type="button" class="ki-main" aria-expanded="false" aria-controls="kiList">Imtihonni tanlash</button></div>'
+  +'<div id="kiList" hidden><div class="ki-list"></div><button type="button" class="ki-link">Tanlovni bekor qilish</button></div>';
+ hello.after(card);
+ var h=card.querySelector('h2'),p=card.querySelector('p'),swap=card.querySelector('.ki-text .ki-link'),time=card.querySelector('.ki-time'),num=time.querySelectorAll('b'),
+  main=card.querySelector('.ki-main'),box=card.querySelector('#kiList'),list=box.querySelector('.ki-list'),drop=box.querySelector('.ki-link'),open=false,timer=0,mode='',chosen='';
+ try{chosen=localStorage.getItem(KEY)||'';}catch(e){}
+ function find(){return IMTIHONLAR.filter(function(x){return x.id===chosen;})[0];}
+ function save(id){chosen=id;open=false;try{id?localStorage.setItem(KEY,id):localStorage.removeItem(KEY);}catch(e){}render();(id?swap:main).focus({preventScroll:true});}
+ function state(){var x=find(),n=Date.now();return !x?'yoq':n<x.bosh?'sanoq':n<x.oxir?'bugun':'otdi';}
+ function render(){
+  var x=find(),s=mode=state(),n=Date.now(),left=IMTIHONLAR.filter(function(e){return n<e.oxir;}),picked=s==='sanoq'||s==='bugun';
+  card.hidden=!left.length;card.style.display=left.length?'':'none';
+  h.textContent=s==='yoq'?'Qaysi TOPIK imtihonini topshirasiz?':s==='sanoq'?x.nom+' imtihonigacha':s==='bugun'?'Bugun '+x.nom+' imtihoni. Omad!':x.nom+' imtihoni bo‘lib o‘tdi';
+  p.textContent=s==='yoq'?'Imtihonni tanlang, unga qancha vaqt qolgani shu yerda ko‘rinib turadi.':s==='otdi'?'Keyingi imtihonni tanlang.':x.sana+' '+x.yil+', '+x.hafta+(s==='sanoq'?'. Soat '+x.soat+' gacha hisoblangan, aniq boshlanish vaqtini markazdan bilib oling.':'');
+  time.hidden=s!=='sanoq';swap.hidden=!picked;swap.textContent=open?'Yopish':'Imtihonni almashtirish';swap.setAttribute('aria-expanded',String(open));swap.setAttribute('aria-controls','kiList');
+  main.hidden=picked;main.textContent=open?'Yopish':'Imtihonni tanlash';main.setAttribute('aria-expanded',String(open));
+  box.hidden=!open;drop.hidden=!picked;
+  if(open){list.textContent='';left.forEach(function(e){var b=document.createElement('button'),t=document.createElement('b'),d=document.createElement('span');b.type='button';t.textContent=e.nom;d.textContent=e.sana+' '+e.yil+', '+e.hafta;b.append(t,d);b.setAttribute('aria-pressed',String(e.id===chosen));b.addEventListener('click',function(){save(e.id);});list.appendChild(b);});}
+  tick();
+ }
+ function tick(){
+  clearTimeout(timer);var x=find();if(!x)return;
+  if(state()!==mode)return render();
+  if(mode==='sanoq'){var s=Math.ceil((x.bosh-Date.now())/1000),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];for(var i=0;i<4;i++){var t=i&&v[i]<10?'0'+v[i]:String(v[i]);if(num[i].textContent!==t)num[i].textContent=t;}}
+  if(mode!=='otdi'&&!document.hidden)timer=setTimeout(tick,(x.bosh-Date.now()-1)%1000+2>0?(x.bosh-Date.now()-1)%1000+2:1000);
+ }
+ function toggle(){open=!open;render();}
+ swap.addEventListener('click',toggle);main.addEventListener('click',toggle);drop.addEventListener('click',function(){save('');});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+ addEventListener('storage',function(e){if(e.key===KEY){chosen=e.newValue||'';render();}});
+ render();
+})();
+</script>
+<!-- /KIBO IMTIHON SANOG'I -->
 <!-- KIBO ZAMONAVIY KO'RINISH -->
 <style id="kibo-zamonaviy-style">
 /* ===== KIBO zamonaviy ko'rinish (kz) ===== */
@@ -8390,7 +8485,7 @@ html.kz-qish .kq-man{margin-left:auto}
   if(hover)h.addEventListener('mouseenter',function(){var t=Date.now();if(t-(h._t||0)<1200)return;h._t=t;var b=c.getBoundingClientRect(),m=Math.min(9,4+Math.round(b.width/90));for(var i=0;i<m;i++)fly(b.left+Math.random()*b.width,b.top+8,(Math.random()-.5)*26,24+Math.random()*34,6+Math.random()*6,1100+Math.random()*700,night()?'#fff':'#8db7f2');});
  }
  function caps(){
-  ['#homeDueWordsPanel','.kz-mast','.kibo-flashcard-home','.kz-books button'].forEach(function(s){document.querySelectorAll(s).forEach(function(h){if(h._kq&&!h.querySelector(':scope>.kq-cap'))h._kq=0;cap(h,true);});});
+  ['#kiboImtihon','#homeDueWordsPanel','.kz-mast','.kibo-flashcard-home','.kz-books button'].forEach(function(s){document.querySelectorAll(s).forEach(function(h){if(h._kq&&!h.querySelector(':scope>.kq-cap'))h._kq=0;cap(h,true);});});
   document.querySelectorAll('#kiboCourseView .kc-book-icon').forEach(function(h){cap(h,true);});
  }
 
