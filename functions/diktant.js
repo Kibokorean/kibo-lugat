@@ -1,11 +1,14 @@
-// Yonsei 3 va 4: mavzuni rasm yubormasdan yakunlash va "Eshitib yozish mashqi" natijalari.
+// Yonsei 3, 4 va 5: mavzuni rasm yubormasdan yakunlash va "Eshitib yozish mashqi" natijalari.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldPath, FieldValue } = require("firebase-admin/firestore");
 
 // Mavzu faqat diktant ("Eshitib yozish mashqi") oxirigacha yozilgandan keyin tugaydi. Oldin tugagan mavzularga ta'sir qilmaydi.
 const DICTATION_PRACTICE_REQUIRED = true;
 
-const TOPIC_COUNT = 30;
+const YONSEI5_TOPICS = require("./yonsei5-answer-key.json");
+const TOPIC_COUNTS = { yonsei3: 30, yonsei4: 30, yonsei5: Object.keys(YONSEI5_TOPICS).length };
+// Yonsei 5 da audiosi yo'q darslarning diktanti ham yo'q: ular matn, yodlash va test bilan tugaydi.
+const hasDictation = (courseKey, n) => courseKey !== "yonsei5" || YONSEI5_TOPICS[String(n)]?.dictation === true;
 const MAX_PARTS = 300;
 const PRACTICE_COLLECTION = "yonseiDictationPractice";
 
@@ -16,8 +19,8 @@ const COMPLETED_STATUSES = ["completed", "submitted", "approved", "rejected"];
 function parseTopic(data) {
   const courseKey = String(data?.courseKey || "");
   const topicNumber = Number(data?.topicNumber);
-  if (!["yonsei3", "yonsei4"].includes(courseKey)) throw new HttpsError("invalid-argument", "Kurs turi noto'g'ri.");
-  if (!Number.isInteger(topicNumber) || topicNumber < 1 || topicNumber > TOPIC_COUNT) {
+  if (!["yonsei3", "yonsei4", "yonsei5"].includes(courseKey)) throw new HttpsError("invalid-argument", "Kurs turi noto'g'ri.");
+  if (!Number.isInteger(topicNumber) || topicNumber < 1 || topicNumber > TOPIC_COUNTS[courseKey]) {
     throw new HttpsError("invalid-argument", "Mavzu raqami noto'g'ri.");
   }
   return { courseKey, topicNumber };
@@ -101,12 +104,12 @@ function isTestPassed(test) {
 async function completePassedTopics(uid, courseKey, completed, titles) {
   const db = getFirestore();
   try {
-    for (let n = completed.length + 1; n <= TOPIC_COUNT; n++) {
+    for (let n = completed.length + 1; n <= TOPIC_COUNTS[courseKey]; n++) {
       const tests = await db.collection(`${courseKey}WrittenTestSessions`)
         .where("uid", "==", uid).where("topicNumber", "==", n).get();
       const passed = tests.docs.find((doc) => isTestPassed(doc.data()));
       if (!passed) return;
-      if (DICTATION_PRACTICE_REQUIRED) {
+      if (DICTATION_PRACTICE_REQUIRED && hasDictation(courseKey, n)) {
         const practice = await readDictationPractice(uid, courseKey);
         if (practice.topics[n]?.done !== true && !practice.teacherDone.includes(n)) return;
       }
@@ -154,7 +157,7 @@ function createDictationFunctions(topicTitles) {
             throw new HttpsError("failed-precondition", `Avval ${number}-mavzuni tugating.`);
           }
         }
-        if (DICTATION_PRACTICE_REQUIRED) {
+        if (DICTATION_PRACTICE_REQUIRED && hasDictation(courseKey, topicNumber)) {
           const practice = await tx.get(practiceRef(uid, courseKey));
           if (practice.data()?.topics?.[topicNumber]?.done !== true && !(practice.data()?.teacherDone || []).includes(topicNumber)) {
             throw new HttpsError("failed-precondition", "Mavzuni yakunlash uchun avval diktantni oxirigacha yozing.", { reason: "practice" });
@@ -174,6 +177,7 @@ function createDictationFunctions(topicTitles) {
       if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
       const uid = request.auth.uid;
       const { courseKey, topicNumber } = parseTopic(request.data);
+      if (!hasDictation(courseKey, topicNumber)) throw new HttpsError("invalid-argument", "Bu darsda diktant yo'q.");
       const ref = practiceRef(uid, courseKey);
       await getFirestore().runTransaction(async (tx) => {
         const snap = await tx.get(ref);
@@ -186,4 +190,4 @@ function createDictationFunctions(topicTitles) {
   };
 }
 
-module.exports = { COMPLETED_STATUSES, completePassedTopics, createDictationFunctions, practiceRef, readDictationPractice };
+module.exports = { COMPLETED_STATUSES, completePassedTopics, createDictationFunctions, hasDictation, practiceRef, readDictationPractice };

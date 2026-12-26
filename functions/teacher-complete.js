@@ -1,7 +1,7 @@
 // O'qituvchi o'quvchining mavzularini yoki diktantlarini tanlangan mavzugacha bajarilgan qiladi.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
-const { COMPLETED_STATUSES, practiceRef } = require("./diktant");
+const { COMPLETED_STATUSES, hasDictation, practiceRef } = require("./diktant");
 
 const toTopics = (value, count) => [...new Set((Array.isArray(value) ? value : []).map(Number))]
   .filter((n) => Number.isInteger(n) && n >= 1 && n <= count).sort((a, b) => a - b);
@@ -75,7 +75,7 @@ function createTeacherComplete({ courses, titles, requireActiveTeacher }) {
         requireAccess(access, courseKey);
         const saved = practice.data() || {};
         const marked = toTopics(saved.teacherDone, config.topicCount);
-        const added = wanted.filter((n) => !marked.includes(n) && saved.topics?.[n]?.done !== true);
+        const added = wanted.filter((n) => hasDictation(courseKey, n) && !marked.includes(n) && saved.topics?.[n]?.done !== true);
         const teacherDone = toTopics([...marked, ...added], config.topicCount);
         if (added.length) {
           tx.set(ref, { uid: studentUid, course: courseKey, teacherDone,

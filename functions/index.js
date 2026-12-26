@@ -14,6 +14,8 @@ setGlobalOptions({ region: "us-east1", maxInstances: 10 });
 
 const { YONSEI4_TOPIC_TITLES, ...yonsei4Functions } = require("./yonsei4");
 Object.assign(exports, yonsei4Functions);
+const { YONSEI5_TOPIC_TITLES, ...yonsei5Functions } = require("./yonsei5");
+Object.assign(exports, yonsei5Functions);
 
 const TOPIC_TITLES = {
   "1": "노벨 이야기",
@@ -47,7 +49,7 @@ const TOPIC_TITLES = {
   "29": "재미있는 지명 이야기",
   "30": "옛날에 쓰던 물건들"
 };
-Object.assign(exports, createDictationFunctions({ yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES }));
+Object.assign(exports, createDictationFunctions({ yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES, yonsei5: YONSEI5_TOPIC_TITLES }));
 const MAX_BYTES = 2 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -581,11 +583,12 @@ const COURSE_PROGRESS_CONFIG = {
   kiboKorean2: { label: "KIBO Korean 2", topicCount: 18 },
   yonsei3: { label: "Yonsei 3", topicCount: 30 },
   yonsei4: { label: "Yonsei 4", topicCount: 30 },
+  yonsei5: { label: "Yonsei 5", topicCount: 52 },
   topik34: { label: "TOPIK 3-4급", topicCount: 16, scores: true },
   topikSoz: { label: "TOPIK II so‘zlari", topicCount: 155 }
 };
 Object.assign(exports, createTeacherComplete({ courses: COURSE_PROGRESS_CONFIG,
-  titles: { yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES }, requireActiveTeacher }));
+  titles: { yonsei3: TOPIC_TITLES, yonsei4: YONSEI4_TOPIC_TITLES, yonsei5: YONSEI5_TOPIC_TITLES }, requireActiveTeacher }));
 // Test natijalari: { "1": { first, best, last, tries, done } }, foizlarda.
 function cleanScores(value, topicCount) {
   const out = {}, percent = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
@@ -691,7 +694,8 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
   const permitted = accessSnap.docs.filter(doc => doc.data()?.[courseKey] === true);
   // Yonsei kurslarida tugallangan mavzular serverdagi yozuvlardan olinadi.
   const dictationCourse = { yonsei3: { collection: "yonsei3DictationSubmissions", titles: TOPIC_TITLES },
-    yonsei4: { collection: "yonsei4DictationSubmissions", titles: YONSEI4_TOPIC_TITLES } }[courseKey];
+    yonsei4: { collection: "yonsei4DictationSubmissions", titles: YONSEI4_TOPIC_TITLES },
+    yonsei5: { collection: "yonsei5DictationSubmissions", titles: YONSEI5_TOPIC_TITLES } }[courseKey];
   const items = await Promise.all(permitted.map(async doc => {
     const uid = doc.id, access = doc.data();
     const [progressSnap, userSnap, yonseiSnap, dictationPractice] = await Promise.all([
@@ -704,9 +708,9 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
     const profile = userSnap.exists ? userSnap.data() : {};
     if (dictationCourse && yonseiSnap) {
       const statusByTopic = new Map();
-      yonseiSnap.docs.forEach(d => { const n = Number(d.data().topicNumber); if (Number.isInteger(n) && n >= 1 && n <= 30) statusByTopic.set(n, d.data().status); });
+      yonseiSnap.docs.forEach(d => { const n = Number(d.data().topicNumber); if (Number.isInteger(n) && n >= 1 && n <= config.topicCount) statusByTopic.set(n, d.data().status); });
       const serverCompleted = [];
-      for (let n = 1; n <= 30; n++) { if (!COMPLETED_STATUSES.includes(statusByTopic.get(n))) break; serverCompleted.push(n); }
+      for (let n = 1; n <= config.topicCount; n++) { if (!COMPLETED_STATUSES.includes(statusByTopic.get(n))) break; serverCompleted.push(n); }
       raw.completedTopics = serverCompleted;
       raw.topicCatalog = Object.entries(dictationCourse.titles).map(([number,title]) => ({ number: Number(number), title }));
     }
