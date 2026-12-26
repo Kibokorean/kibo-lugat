@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>KIBO KOREAN — jonli dars</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1020}
+#holat{position:fixed;inset:0;display:grid;place-items:center;padding:24px;color:#e8eeff;font:600 17px/1.5 system-ui,sans-serif;text-align:center}
+#holat[hidden]{display:none}
+#zmmtg-root{display:none}
+</style>
+</head>
+<body>
+<div id="holat" role="status">Zoom yuklanmoqda…</div>
+<script>
+/* Zoom oynasi alohida sahifada turadi, shunda uning kodi saytning o'ziga aralashmaydi.
+   index.html uni ichida ochadi va dars ma'lumotini postMessage orqali beradi. */
+(function(){
+ 'use strict';
+ var VERSION='6.10.5',LANG='en-US',CDN='https://source.zoom.us/'+VERSION+'/lib';
+ var holat=document.getElementById('holat'),started=false;
+ function tell(type,extra){if(parent!==window)parent.postMessage(Object.assign({kibo:'dars',type:type},extra||{}),location.origin);}
+ function say(t){holat.textContent=t;holat.hidden=!t;}
+ // Darsdan chiqqanda Zoom shu sahifani "?chiqdi" bilan qayta ochadi.
+ if(/[?&]chiqdi/.test(location.search)){say('Darsdan chiqdingiz.');tell('chiqdi');return;}
+ if(parent===window){say('Darsga kibo.uz bosh sahifasidagi tugma orqali kiriladi.');return;}
+ function load(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){no(new Error('Zoom yuklanmadi'));};document.head.append(s);});}
+ var ready=['react.min.js','react-dom.min.js','redux.min.js','redux-thunk.min.js','react-redux.min.js','lodash.min.js']
+  .reduce(function(p,f){return p.then(function(){return load(CDN+'/vendor/'+f);});},Promise.resolve())
+  .then(function(){return load('https://source.zoom.us/zoom-meeting-'+VERSION+'.min.js');});
+ function fail(e){
+  console.error('Zoom',e);
+  var code=e&&(e.errorCode||e.code),why=e&&(e.errorMessage||e.reason||e.message)||'';
+  tell('xato',{code:code||0,why:String(why).slice(0,200)});
+ }
+ function start(d){
+  if(started)return;started=true;
+  ready.then(function(){
+   ZoomMtg.setZoomJSLib(CDN,'/av');ZoomMtg.preLoadWasm();ZoomMtg.prepareWebSDK();
+   var i18n=ZoomMtg.i18n&&ZoomMtg.i18n.load?ZoomMtg.i18n.load(LANG):null;
+   return Promise.resolve(i18n).catch(function(){});
+  }).then(function(){
+   say('');document.getElementById('zmmtg-root').style.display='block';
+   ZoomMtg.init({
+    leaveUrl:location.origin+location.pathname+'?chiqdi=1',
+    patchJsMedia:true,leaveOnPageUnload:true,disableInvite:true,isSupportChat:false, // chat saytning o'zida
+    disableRecord:true,
+    meetingInfo:['topic','host'], // dars raqami va paroli o'quvchiga ko'rsatilmaydi
+    success:function(){
+     ZoomMtg.inMeetingServiceListener('onMeetingStatus',function(x){var s=x&&x.meetingStatus;if(s===2)tell('ulandi');else if(s===3||s===4)tell('uzildi');});
+     ZoomMtg.join({signature:d.signature,meetingNumber:d.meetingNumber,passWord:d.passcode,userName:d.name,customerKey:String(d.uid).slice(0,36),
+      success:function(){tell('ulandi');},error:fail});
+    },error:fail});
+  }).catch(fail);
+ }
+ addEventListener('message',function(e){
+  if(e.origin!==location.origin||e.source!==parent||!e.data||e.data.kibo!=='dars')return;
+  if(e.data.type==='boshla')start(e.data.dars);
+  if(e.data.type==='chiq'){try{ZoomMtg.leaveMeeting({});}catch(x){}}
+ });
+ tell('tayyor');
+})();
+</script>
+</body>
+</html>

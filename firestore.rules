@@ -124,6 +124,7 @@ service cloud.firestore {
           'email',
           'grantedBy',
           'updatedAt',
+          'liveLesson',
           'yonsei3',
           'yonsei4',
           'yonsei5',
@@ -133,6 +134,8 @@ service cloud.firestore {
           'kiboKorean2',
           'kiboKorean1FinalExam'
         ])
+        && (!('liveLesson' in request.resource.data)
+          || request.resource.data.liveLesson is bool)
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
         && (!('yonsei4' in request.resource.data)
@@ -157,6 +160,7 @@ service cloud.firestore {
           'email',
           'grantedBy',
           'updatedAt',
+          'liveLesson',
           'yonsei3',
           'yonsei4',
           'yonsei5',
@@ -171,6 +175,7 @@ service cloud.firestore {
           'email',
           'grantedBy',
           'updatedAt',
+          'liveLesson',
           'yonsei3',
           'yonsei4',
           'yonsei5',
@@ -180,6 +185,8 @@ service cloud.firestore {
           'kiboKorean2',
           'kiboKorean1FinalExam'
         ])
+        && (!('liveLesson' in request.resource.data)
+          || request.resource.data.liveLesson is bool)
         && (!('yonsei3' in request.resource.data)
           || request.resource.data.yonsei3 is bool)
         && (!('yonsei4' in request.resource.data)
@@ -374,6 +381,43 @@ service cloud.firestore {
     }
     match /kiboKorean1FinalExamResults/{resultId} {
       allow read, create, update, delete: if false;
+    }
+
+    // ==========================================
+    // JONLI DARSLAR (ZOOM)
+    // ==========================================
+
+    // Hammasini faqat server yozadi. Zoom kalitlari turadigan
+    // kiboLiveSettings uchun qoida yo'q: uni brauzer o'qiy olmaydi.
+    match /kiboLive/{docId} {
+      allow read: if signedIn()
+        && (
+          activeTeacher()
+          || get(
+            /databases/$(database)/documents/kiboCourseAccess/$(request.auth.uid)
+          ).data.get('liveLesson', false) == true
+        );
+      allow write: if false;
+    }
+
+    match /kiboLiveLessons/{lessonId} {
+      allow read: if activeTeacher();
+      allow write: if false;
+
+      match /students/{uid} {
+        allow read: if signedIn()
+          && (request.auth.uid == uid || activeTeacher());
+        allow write: if false;
+      }
+
+      // Chatni o'qituvchi va shu dars ro'yxatidagi o'quvchi o'qiydi.
+      match /messages/{messageId} {
+        allow read: if activeTeacher()
+          || (signedIn() && exists(
+            /databases/$(database)/documents/kiboLiveLessons/$(lessonId)/students/$(request.auth.uid)
+          ));
+        allow write: if false;
+      }
     }
 
     // ==========================================

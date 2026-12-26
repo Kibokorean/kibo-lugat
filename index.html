@@ -2071,6 +2071,7 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#y5TopicCatalog,#
 <div id="kiboTeacherWorkspace" hidden>
 <div class="kt-tabs" role="tablist" aria-label="Kabinet bo‘limlari">
   <button type="button" role="tab" id="ktTabStudents" aria-controls="ktStudents" aria-selected="true">O‘quvchilar</button>
+  <button type="button" role="tab" id="ktTabLive" aria-controls="ktLive" aria-selected="false" tabindex="-1">Jonli dars</button>
   <button type="button" role="tab" id="ktTabDictation" aria-controls="ktDictation" aria-selected="false" tabindex="-1">Diktant</button>
   <button type="button" role="tab" id="ktTabExam" aria-controls="ktExam" aria-selected="false" tabindex="-1">Imtihon</button>
   <button type="button" role="tab" id="ktTabAccess" aria-controls="ktAccess" aria-selected="false" tabindex="-1">Ruxsatlar</button>
@@ -2090,6 +2091,32 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#y5TopicCatalog,#
   <div id="kiboCourseProgressStudents" class="kt-list"></div>
   <div id="kiboCourseProgressDetail" class="kt-detail" hidden></div>
  </div>
+</div>
+
+<div role="tabpanel" id="ktLive" aria-labelledby="ktTabLive" hidden>
+  <div class="kt-title"><div><h2>Jonli dars</h2><p class="kibo-teacher-muted" id="kjLead"></p></div></div>
+  <p id="kjStatus" class="kibo-teacher-muted" role="status" aria-live="polite"></p>
+  <div class="kt-actions" id="kjIdle" hidden><button type="button" class="kt-main" id="kjStart">Zoom’ni ochib, darsni boshlash</button></div>
+  <div id="kjLive" hidden>
+    <div class="kj-now" id="kjNow"></div>
+    <div id="kjQuestions" role="status" aria-live="polite"></div>
+    <dl class="kt-stats" id="kjStats"></dl>
+    <div class="kj-cols"><div class="kt-list" id="kjList"></div><section class="kj-side" id="kjTeacherChat" aria-label="Dars chati"></section></div>
+    <div class="kt-links"><button type="button" id="kjReset">Navbatni boshidan boshlash</button><button type="button" id="kjEnd">Darsni tugatish</button></div>
+  </div>
+  <details class="kj-box" id="kjHistory"><summary>Oldingi darslar</summary><div id="kjHistoryList"></div></details>
+  <details class="kj-box" id="kjSettings"><summary>Zoom sozlamalari</summary>
+    <form id="kjForm" autocomplete="off">
+      <label class="kt-label" for="kjNumber">Zoom dars raqami (Meeting ID)</label><input id="kjNumber" inputmode="numeric" placeholder="123 4567 8901" required>
+      <label class="kt-label" for="kjPass">Dars paroli (Passcode)</label><input id="kjPass" autocomplete="off">
+      <label class="kt-label" for="kjClient">Client ID</label><input id="kjClient" autocomplete="off">
+      <label class="kt-label" for="kjSecret">Client Secret</label><input id="kjSecret" type="password" autocomplete="new-password">
+      <label class="kt-label" for="kjToken">Secret Token (dars o‘zi ochilishi uchun)</label><input id="kjToken" type="password" autocomplete="new-password">
+      <p class="kibo-teacher-muted">Zoom’ga yoziladigan manzil (Event notification endpoint URL):<br><code id="kjUrl"></code></p>
+      <div class="kt-actions"><button type="submit" class="kt-main">Saqlash</button></div>
+      <p id="kjFormStatus" class="kibo-teacher-muted" role="status"></p>
+    </form>
+  </details>
 </div>
 
 <div role="tabpanel" id="ktDictation" aria-labelledby="ktTabDictation" hidden>
@@ -2117,6 +2144,7 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#y5TopicCatalog,#
     <label><input type="checkbox" id="kiboGrantYonsei5" value="yonsei5"> Yonsei 5</label>
     <label><input type="checkbox" id="kiboGrantTopik34" value="topik34"> TOPIK 3-4급</label>
     <label><input type="checkbox" id="kiboGrantTopikSoz" value="topikSoz"> TOPIK II so‘zlari</label>
+    <label><input type="checkbox" id="kiboGrantLive" value="liveLesson"> Jonli dars (Zoom)</label>
     <label><input type="checkbox" id="kiboGrantKibo1FinalExam" value="kiboKorean1FinalExam"> KIBO Korean 1 — Yakuniy imtihon</label>
   </fieldset>
   <div class="kt-actions">
@@ -9204,9 +9232,9 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
 <script id="kibo-course-access-control">
 (()=>{'use strict';
   const $=id=>document.getElementById(id);
-  const COURSE_KEYS=['yonsei3','yonsei4','yonsei5','topik34','topikSoz','kiboKorean1','kiboKorean2','kiboKorean1FinalExam'];
-  const COURSE_LABELS={yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',yonsei5:'Yonsei 5',topik34:'TOPIK 3-4급',topikSoz:'TOPIK II so‘zlari',kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',kiboKorean1FinalExam:'KIBO Korean 1 — Yakuniy imtihon'};
-  const CHECKBOX_IDS={yonsei3:'kiboGrantYonsei3',yonsei4:'kiboGrantYonsei4',yonsei5:'kiboGrantYonsei5',topik34:'kiboGrantTopik34',topikSoz:'kiboGrantTopikSoz',kiboKorean1:'kiboGrantKibo1',kiboKorean2:'kiboGrantKibo2',kiboKorean1FinalExam:'kiboGrantKibo1FinalExam'};
+  const COURSE_KEYS=['liveLesson','yonsei3','yonsei4','yonsei5','topik34','topikSoz','kiboKorean1','kiboKorean2','kiboKorean1FinalExam'];
+  const COURSE_LABELS={liveLesson:'Jonli dars',yonsei3:'Yonsei 3',yonsei4:'Yonsei 4',yonsei5:'Yonsei 5',topik34:'TOPIK 3-4급',topikSoz:'TOPIK II so‘zlari',kiboKorean1:'KIBO Korean 1',kiboKorean2:'KIBO Korean 2',kiboKorean1FinalExam:'KIBO Korean 1 — Yakuniy imtihon'};
+  const CHECKBOX_IDS={liveLesson:'kiboGrantLive',yonsei3:'kiboGrantYonsei3',yonsei4:'kiboGrantYonsei4',yonsei5:'kiboGrantYonsei5',topik34:'kiboGrantTopik34',topikSoz:'kiboGrantTopikSoz',kiboKorean1:'kiboGrantKibo1',kiboKorean2:'kiboGrantKibo2',kiboKorean1FinalExam:'kiboGrantKibo1FinalExam'};
   const cards=[...document.querySelectorAll('[data-kibo-course-card]')];
   const navButtons=[...document.querySelectorAll('[data-nav="course"]')];
   let db=null,auth=null,currentUser=null,isTeacher=false,accessReady=false;
@@ -9231,7 +9259,7 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
       card.setAttribute('aria-hidden',String(!allowed));
       card.setAttribute('data-access-allowed',String(allowed));
     });
-    const any=isTeacher||COURSE_KEYS.some(k=>access[k]);
+    const any=isTeacher||COURSE_KEYS.some(k=>k!=='liveLesson'&&access[k]);
     showNav(any);
     if(!any){
       const root=$('kiboCourseView');
@@ -10504,3 +10532,369 @@ Object.values(COURSES).forEach(c=>{try{window[c.progress].render();}catch(e){}})
 })();
 </script>
 <!-- KIBO DIKTANT MASHQI: oxiri -->
+<!-- KIBO JONLI DARS: boshi -->
+<style id="kibo-jonli-styles">
+#kiboJonli{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;margin:0 0 20px;padding:22px 24px;border-radius:20px;background:#1553c7;color:#fff;text-align:left}
+#kiboJonli[hidden]{display:none}
+#kiboJonli div{flex:1 1 220px;min-width:0}
+#kiboJonli h2{margin:0;font-size:21px;line-height:1.3;color:#fff}
+#kiboJonli p{margin:5px 0 0;font-size:15px;line-height:1.45;color:#dfe9ff}
+#kiboJonli h2::before{content:'';display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:50%;background:#ff5a5f}
+#kiboJonli button{min-height:52px;padding:0 26px;border:0;border-radius:14px;background:#fff;color:#12449f;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+#kiboJonli button:disabled{opacity:.65;cursor:default}
+#kiboJonli button:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+#kjRoom{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;background:#0b1020;color:#e8eeff;font-size:15px;text-align:left}
+#kjRoom[hidden]{display:none}
+#kjRoom header{display:flex;align-items:center;gap:12px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top))}
+#kjRoom header b{flex:1;min-width:0;font-size:15px}
+#kjRoom button{min-height:44px;padding:0 18px;border:1px solid #41507c;border-radius:12px;background:#1a2443;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#kjRoom button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+#kjTurn{padding:12px 16px;background:#ffd54a;color:#231a00;font-size:16px;font-weight:800;text-align:center}
+#kjTurn[hidden],#kjProblem[hidden]{display:none}
+#kjFrame{position:relative;flex:1;min-height:0}
+#kjFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#kjProblem{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#0b1020;text-align:center;line-height:1.5}
+#kjProblem p{max-width:440px;margin:0;font-size:17px;color:#e8eeff}
+#kjRoom header button{padding:0 14px}
+#kjRoom button[aria-pressed=true]{border-color:#ffd54a;background:#ffd54a;color:#231a00}
+#kjRoom .kj-count{display:inline-block;min-width:20px;margin-left:7px;padding:1px 5px;border-radius:10px;background:#ff5a5f;color:#240305;font-size:13px;line-height:1.4;text-align:center}
+#kjRoom .kj-count[hidden],#kjNote[hidden]{display:none}
+#kjNote{padding:8px 16px;background:#1a2443;text-align:center}
+#kjBody{flex:1;min-height:0;display:flex}
+#kjRoomChat{flex:0 0 340px;border-left:1px solid #2a3762;background:#111933}
+#kjRoomChat[hidden]{display:none}
+.kj-chat{display:flex;flex-direction:column;min-height:0;text-align:left}
+.kj-chat h3{margin:0;padding:12px 14px 6px;font-size:15px}
+.kj-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px 14px 10px;list-style:none}
+.kj-log li{padding:7px 0;font-size:15px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.kj-log b{margin-right:8px;font-size:14px}.kj-log small{font-size:12px;opacity:.75}
+.kj-log .kj-ustoz b{color:#1f6be0}#kjRoom .kj-log .kj-ustoz b,body.night .kj-log .kj-ustoz b{color:#ffd54a}
+.kj-log p{margin:0}.kj-empty{padding:4px 14px;font-size:14px;opacity:.8}.kj-empty[hidden]{display:none}
+.kj-chat form{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.kj-chat .kj-err{margin:0;padding:0 14px;font-size:13px;color:#ff9aa6}.kj-chat .kj-err:empty{display:none}
+#kjRoomChat input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #41507c;border-radius:12px;background:#0b1020;color:#fff;font:inherit;font-size:16px}
+#kjRoomChat input:focus-visible{outline:3px solid #ffd54a;outline-offset:1px}
+@media(max-width:760px){
+ #kjRoom header{gap:8px;padding-inline:8px}#kjRoom header b{display:none}#kjRoom header button{flex:1 1 auto;padding:0 8px;font-size:14px}
+ #kjBody{flex-direction:column}#kjRoomChat{flex:0 0 52%;border-left:0;border-top:1px solid #2a3762}
+}
+/* o'qituvchi */
+.kj-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:0 24px;align-items:start}
+.kj-side{position:sticky;top:12px;height:460px;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:var(--text)}
+#kiboTeacherView .kj-side input{flex:1;min-width:0;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:16px}
+#kiboTeacherView .kj-side form button{min-height:44px;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700}
+#kiboTeacherView .kj-side .kj-err{color:var(--kt-bad)}
+#kiboTeacherView .kj-del{min-height:28px;margin-left:8px;padding:0 6px;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline}
+.kj-ask{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:8px 0;padding:10px 18px;border-radius:14px;background:#ffe9a3;color:#2b2100}
+.kj-ask p{flex:1 1 180px;margin:0;font-size:15px}.kj-ask b{font-size:16px}
+#kiboTeacherView .kj-ask button{min-height:44px;padding:8px 16px;border:1px solid #b99b3a;border-radius:12px;background:#fff;color:#2b2100;font-size:14px;font-weight:700}
+#kiboTeacherView .kt-tabs{grid-template-columns:repeat(5,1fr)}
+.kj-now{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--blue) 12%,var(--panel2))}
+.kj-now p{flex:1 1 200px;margin:0;font-size:15px;color:var(--muted)}.kj-now p b{display:block;font-size:20px;color:var(--text);overflow-wrap:anywhere}
+#kiboTeacherView .kj-now button{min-height:48px;padding:10px 20px;border-radius:14px;font-size:15px;font-weight:700}
+#kiboTeacherView .kj-now .kj-second{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+#kiboTeacherView .kj-now button:disabled{opacity:.5;cursor:default}
+.kj-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 150px;align-items:center;gap:8px 16px;min-height:62px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.kj-row b{display:block;font-size:16px;overflow-wrap:anywhere}.kj-row small{color:var(--muted);font-size:13px}
+.kj-row.kj-turn{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.kj-row .kt-pill{display:inline-block;margin-bottom:3px}
+#kiboTeacherView .kj-row button{min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}
+#kiboTeacherView .kj-row button:hover{border-color:var(--blue)}
+#kjList h3{margin:22px 0 4px;font-size:15px}
+.kj-box{margin-top:22px;border-top:1px solid var(--line)}.kj-box>summary{padding:16px 4px;font-size:15px;font-weight:700;cursor:pointer}
+.kj-box details{border-top:1px solid var(--line)}.kj-box details>summary{padding:12px 6px;font-size:14px;cursor:pointer}
+#kiboTeacherView #kjForm input{width:100%;max-width:520px;min-height:48px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}
+#kjUrl{overflow-wrap:anywhere;user-select:all;color:var(--text)}
+/* tungi rejimda tugma sariq bo'ladi, oq yozuv o'qilmaydi */
+body.night #ktLive#ktLive .kt-main{color:#10204a!important}
+@media(max-width:760px){
+ #kiboTeacherView .kt-tabs{display:flex;overflow-x:auto;scrollbar-width:none}.kt-tabs button{flex:1 0 auto;padding-inline:12px!important}
+ #kiboJonli button{width:100%}
+ .kj-cols{grid-template-columns:minmax(0,1fr)}.kj-side{position:static;order:-1;height:340px}.kj-ask button{flex:1 1 auto}
+ .kj-row{grid-template-columns:minmax(0,1fr) auto}.kj-row>:last-child{grid-column:1/-1}
+ .kj-row>:nth-child(2){text-align:right}
+ #kiboTeacherView .kj-now button{flex:1 1 100%}
+}
+</style>
+<script id="kibo-jonli-script">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);
+ const PING=25000,STALE=75000,MAX=10*3600e3;
+ const call=(name,data)=>firebase.app().functions('us-east1').httpsCallable(name,{timeout:30000})(data||{}).then(r=>r.data);
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+ const btn=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;};
+ const two=v=>String(v).padStart(2,'0'),clock=ms=>{const d=new Date(ms);return two(d.getHours())+':'+two(d.getMinutes());},
+  day=ms=>{const d=new Date(ms);return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear();};
+ // Serverdan kelgan o'zbekcha matn ko'rsatiladi, texnik xato matni emas.
+ const why=(e,fallback)=>{const c=String(e&&e.code||'');return /internal|unavailable|deadline|not-found|cancelled/.test(c)||!e||!e.message?fallback:e.message;};
+ let db=null,user=null,live=null,stops=[],liveStops=[];
+ const drop=list=>{list.splice(0).forEach(f=>{try{f();}catch(e){}});};
+ const isOpen=c=>!!c&&c.active===true&&Date.now()-Number(c.startedAt)<MAX;
+
+ /* ---------- chat: o'quvchi va o'qituvchida bitta kod ---------- */
+ function chat(host,onNew){
+  host.classList.add('kj-chat');let id='',stop=null,first=true,mod=false;
+  const log=el('ol','kj-log'),empty=el('p','kj-empty','Hali xabar yo‘q.'),err=el('p','kj-err'),form=el('form'),input=el('input'),send=el('button','kt-main','Yuborish');
+  log.setAttribute('role','log');log.setAttribute('aria-label','Xabarlar');log.tabIndex=0;err.setAttribute('role','alert');input.maxLength=500;input.placeholder='Xabar yozing';input.setAttribute('aria-label','Xabar');input.autocomplete='off';input.enterKeyHint='send';send.type='submit';
+  form.append(input,send);host.append(el('h3','','Chat'),empty,log,err,form);
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();const t=input.value.trim(),mine=id;if(!t||send.disabled)return;send.disabled=true;err.textContent='';
+   try{await call('sendLiveMessage',{lessonId:mine,text:t});if(id===mine&&input.value.trim()===t)input.value='';}
+   catch(x){console.warn('Chat',x);if(id===mine)err.textContent=why(x,'Yuborilmadi. Qayta bosing.');}
+   send.disabled=false;
+  });
+  function close(){if(stop)stop();stop=null;id='';log.replaceChildren();input.value='';err.textContent='';empty.hidden=false;}
+  function open(lesson,teacher){
+   close();id=lesson;mod=teacher;first=true;
+   stop=db.collection('kiboLiveLessons/'+lesson+'/messages').orderBy('at','desc').limit(200).onSnapshot(s=>{
+    const low=log.scrollHeight-log.scrollTop-log.clientHeight<60,fresh=s.docChanges().filter(c=>c.type==='added'&&c.doc.data().uid!==user?.uid).length;
+    log.replaceChildren(...s.docs.slice().reverse().map(d=>message(d.data(),mod?()=>call('deleteLiveMessage',{lessonId:lesson,messageId:d.id}).catch(x=>{console.warn('Chat',x);err.textContent='O‘chirilmadi. Qayta bosing.';}):null)));
+    empty.hidden=!s.empty;if(low||first)log.scrollTop=log.scrollHeight;if(!first&&fresh)onNew?.(fresh);first=false;
+   },e=>{console.warn('Chat',e);err.textContent='Chat yuklanmadi. Darsga qayta kiring.';});
+  }
+  return {open,close,focus:()=>{log.scrollTop=log.scrollHeight;input.focus({preventScroll:true});}};
+ }
+ function message(m,remove){
+  const li=el('li',m.teacher?'kj-ustoz':'');li.append(el('b','',m.teacher?'O‘qituvchi':m.name),el('small','',clock(m.at)));
+  if(remove){const b=btn('O‘chirish','kj-del',remove);b.setAttribute('aria-label','Xabarni o‘chirish: '+m.name);li.append(b);}
+  li.append(el('p','',m.text));return li;
+ }
+
+ /* ---------- o'quvchi: bosh sahifadagi tugma ---------- */
+ const card=el('section');card.id='kiboJonli';card.hidden=true;card.setAttribute('aria-label','Jonli dars');
+ const info=el('div'),lead=el('p','','O‘qituvchi sizni kutyapti.');info.append(el('h2','','Dars boshlandi'),lead);
+ const enter=btn('Keldim, darsga kirish','',join);card.append(info,enter);
+ $('kiboWelcomeGreeting')?.after(card);
+ function paint(){card.hidden=!isOpen(live)||!!room;if(isOpen(live))enter.disabled=false;}
+
+ /* ---------- o'quvchi: dars oynasi ---------- */
+ let room=null,token='';
+ const shell=el('div');shell.id='kjRoom';shell.hidden=true;shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','Jonli dars');
+ const head=el('header'),leave=btn('Darsdan chiqish','',()=>close('Darsdan chiqdingiz. Qaytish uchun tugmani yana bosing.',true));
+ const ask=btn('Savolim bor','',question),talk=btn('Chat','',()=>showChat(side.hidden)),count=el('span','kj-count');count.hidden=true;talk.append(count);
+ ask.setAttribute('aria-pressed','false');talk.setAttribute('aria-expanded','false');talk.setAttribute('aria-controls','kjRoomChat');
+ head.append(el('b','','Jonli dars'),ask,talk,leave);
+ const note=el('div');note.id='kjNote';note.hidden=true;note.setAttribute('role','status');
+ const turn=el('div','','Navbat sizga keldi. Mikrofoningizni yoqing.');turn.id='kjTurn';turn.hidden=true;turn.setAttribute('role','alert');
+ const frame=el('div');frame.id='kjFrame';const problem=el('div');problem.id='kjProblem';problem.hidden=true;frame.append(problem);
+ const bodyBox=el('div'),side=el('aside');bodyBox.id='kjBody';side.id='kjRoomChat';side.hidden=true;side.setAttribute('aria-label','Dars chati');bodyBox.append(frame,side);
+ shell.append(head,turn,note,bodyBox);document.body.append(shell);
+ let unread=0,noteTimer=0;
+ const roomChat=chat(side,n=>{if(side.hidden){unread+=n;count.textContent=unread>99?'99+':unread;count.hidden=false;talk.setAttribute('aria-label','Chat, '+unread+' ta yangi xabar');}});
+ function showChat(on){side.hidden=!on;talk.setAttribute('aria-expanded',String(on));if(on){unread=0;count.hidden=true;talk.removeAttribute('aria-label');roomChat.focus();}}
+ function tellNote(t){clearTimeout(noteTimer);note.textContent=t;note.hidden=!t;if(t)noteTimer=setTimeout(()=>{note.hidden=true;},5000);}
+ async function question(){
+  const r=room;if(!r||ask.disabled)return;const on=ask.getAttribute('aria-pressed')!=='true';ask.disabled=true;
+  try{await call('setLiveQuestion',{lessonId:r.d.lessonId,on});if(room===r)tellNote(on?'Savolingiz borligi o‘qituvchiga yetdi. Navbatingizni kuting.':'Savol bekor qilindi.');}
+  catch(e){console.warn('Savol',e);if(room===r)tellNote(why(e,'Yuborilmadi. Qayta bosing.'));}
+  ask.disabled=false;
+ }
+ function markQuestion(on){ask.setAttribute('aria-pressed',String(on));ask.textContent=on?'Savol yuborildi':'Savolim bor';}
+ // Telefonda klaviatura ochilganda yozish maydoni uning ostida qolmasin.
+ if(window.visualViewport){const fit=()=>{const v=visualViewport,small=!shell.hidden&&v.scale===1&&innerHeight-v.height>80;shell.style.height=small?v.height+'px':'';shell.style.top=small?v.offsetTop+'px':'';shell.style.bottom=small?'auto':'';};visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+
+ async function join(){
+  if(room||enter.disabled)return;
+  enter.disabled=true;lead.textContent='Darsga ulanmoqda…';
+  try{
+   const d=await call('joinLiveLesson');
+   try{token=await user.getIdToken();}catch(e){}
+   open(d);lead.textContent='O‘qituvchi sizni kutyapti.';
+  }catch(e){console.error('Jonli dars',e);lead.textContent=why(e,'Ulanib bo‘lmadi. Internetni tekshirib, yana bosing.');enter.disabled=false;}
+ }
+ function open(d){
+  const f=document.createElement('iframe');f.title='Zoom dars';f.allow='microphone; camera; display-capture; autoplay; fullscreen; screen-wake-lock';f.src='dars.html';
+  room={d,f,inside:false,timer:setInterval(ping,PING),lock:null,stop:null};
+  frame.append(f);problem.hidden=true;turn.hidden=true;shell.hidden=false;document.documentElement.style.overflow='hidden';markQuestion(false);tellNote('');showChat(false);roomChat.open(d.lessonId,false);paint();leave.focus({preventScroll:true});
+  room.stop=db.doc('kiboLiveLessons/'+d.lessonId+'/students/'+d.uid).onSnapshot(s=>{
+   const now=s.exists&&s.data().turn==='now';markQuestion(s.exists&&!!s.data().question);if(now&&turn.hidden&&navigator.vibrate)navigator.vibrate(300);turn.hidden=!now;if(now)tellNote('');
+  },e=>console.warn('Navbat',e));
+  wake();
+ }
+ async function wake(){try{if(room&&navigator.wakeLock)room.lock=await navigator.wakeLock.request('screen');}catch(e){}}
+ async function ping(){
+  const r=room;if(!r||!r.inside)return;
+  try{
+   user.getIdToken().then(t=>{token=t;}).catch(()=>{});
+   const a=await call('pingLiveLesson',{lessonId:r.d.lessonId,sessionId:r.d.sessionId});if(room!==r)return;
+   if(!a.active)close('Dars tugadi.',false);else if(a.replaced)close('Dars boshqa oynada yoki qurilmada ochildi.',false);
+  }catch(e){console.warn('Davomat signali',e);}
+ }
+ function close(text,tellServer){
+  const r=room;if(!r)return;room=null;clearInterval(r.timer);if(r.stop)r.stop();if(r.lock)r.lock.release().catch(()=>{});
+  if(tellServer)call('pingLiveLesson',{lessonId:r.d.lessonId,sessionId:r.d.sessionId,left:true}).catch(e=>console.warn('Chiqish',e));
+  // Zoom'ga xayrlashishga vaqt beriladi, keyin oyna butunlay olib tashlanadi.
+  try{r.f.contentWindow.postMessage({kibo:'dars',type:'chiq'},location.origin);}catch(e){}
+  r.f.style.visibility='hidden';setTimeout(()=>r.f.remove(),1500);
+  roomChat.close();unread=0;count.hidden=true;
+  shell.hidden=true;turn.hidden=true;document.documentElement.style.overflow='';lead.textContent=text;paint();
+  if(!card.hidden)enter.focus({preventScroll:true});
+ }
+ function trouble(x){
+  const known={3712:'Zoom kaliti noto‘g‘ri sozlangan. O‘qituvchingizga ayting.',3004:'Dars paroli noto‘g‘ri sozlangan. O‘qituvchingizga ayting.',3008:'O‘qituvchi Zoom’da darsni hali boshlamagan. Birozdan keyin qayta urinib ko‘ring.'};
+  problem.replaceChildren(el('p','',(known[x.code]||'Zoom darsiga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.')+(x.code?' (kod: '+x.code+')':'')),
+   btn('Qayta urinish','',()=>{close('Qayta ulanmoqda…',true);join();}));
+  problem.hidden=false;
+ }
+ addEventListener('message',e=>{
+  const r=room;if(!r||e.origin!==location.origin||e.source!==r.f.contentWindow||!e.data||e.data.kibo!=='dars')return;
+  const t=e.data.type;
+  if(t==='tayyor')r.f.contentWindow.postMessage({kibo:'dars',type:'boshla',dars:r.d},location.origin);
+  if(t==='ulandi'){problem.hidden=true;if(!r.inside){r.inside=true;ping();}}
+  if(t==='uzildi')r.inside=false;
+  if(t==='xato'){r.inside=false;trouble(e.data);}
+  if(t==='chiqdi')close('Darsdan chiqdingiz. Qaytish uchun tugmani yana bosing.',true);
+ });
+ addEventListener('pagehide',()=>{
+  const r=room;if(!r||!token)return;
+  const url='https://us-east1-'+firebase.app().options.projectId+'.cloudfunctions.net/leaveLiveLesson';
+  navigator.sendBeacon(window.kiboLeaveUrl||url,JSON.stringify({token,lessonId:r.d.lessonId,sessionId:r.d.sessionId}));
+ });
+ addEventListener('pageshow',e=>{if(e.persisted)ping();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room){ping();wake();}});
+
+ /* ---------- o'qituvchi: davomat va navbat ---------- */
+ const lessonIs=c=>isOpen(c)?c.lessonId:'';
+ let students=new Map(),heard=new Map(),tick=0,settings=null,busy=false,ending=false,shown='';
+ const say=(t,bad)=>{const e=$('kjStatus');e.textContent=t||'';e.style.color=bad?'var(--kt-bad)':'';};
+ const nameOf=x=>x.name||x.email||x.uid;
+ const inside=x=>x.state==='in'&&performance.now()-(heard.get(x.uid)?.at??0)<STALE;
+ const minutes=x=>{let s=Number(x.seconds||0);if(x.state==='in')s+=Math.max(0,(Number(x.seenAt)-Number(x.segStart))/1000);return Math.round(s/60);};
+ function pill(text,ok){return el('span','kt-pill'+(ok?' kt-ok':''),text);}
+ const teacherChat=$('kjTeacherChat')?chat($('kjTeacherChat')):null;
+ async function answered(uid){
+  if(busy)return;busy=true;draw();
+  try{await call('setLiveQuestion',{lessonId:shown,uid,on:false});say('');}catch(e){console.error('Savol',e);say(why(e,'Saqlanmadi. Qayta urinib ko‘ring.'),true);}
+  busy=false;draw();
+ }
+ async function act(action,uid){
+  if(busy)return;busy=true;draw();
+  try{await call('setLiveTurn',{lessonId:shown,action,uid});say('');}
+  catch(e){console.error('Navbat',e);say(why(e,'Navbat saqlanmadi. Qayta urinib ko‘ring.'),true);}
+  busy=false;draw();
+ }
+ function draw(){
+  if(!shown)return;
+  const all=[...students.values()].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'uz')),here=all.filter(inside),away=all.filter(x=>!inside(x));
+  const now=all.find(x=>x.turn==='now'),next=here.filter(x=>x.turn==='waiting').sort((a,b)=>Number(a.firstJoinAt)-Number(b.firstJoinAt))[0];
+  const text=el('p','',now?'Hozir navbat':here.length?(next?'Navbat hali berilmagan':'Darsdagilarning hammasi qatnashdi. Yana so‘rash uchun navbatni boshidan boshlang.'):'Darsda hali o‘quvchi yo‘q');if(now)text.append(el('b','',nameOf(now)+(inside(now)?'':' (darsdan chiqib ketdi)')));
+  const parts=[text];
+  if(now){const b=btn('Qatnashdi','kj-second',()=>act('done',now.uid));b.disabled=busy;parts.push(b);}
+  if(next){const b=btn('Keyingi: '+nameOf(next),'kt-main',()=>act('give',next.uid));b.disabled=busy;parts.push(b);}
+  $('kjNow').replaceChildren(...parts);
+  $('kjQuestions').replaceChildren(...here.filter(x=>x.question).sort((a,b)=>a.question-b.question).map(x=>{
+   const r=el('div','kj-ask'),p=el('p'),a=btn('So‘z berish','',()=>act('give',x.uid)),b=btn('Javob berildi','',()=>answered(x.uid));p.append(el('b','',nameOf(x)+'ning'),' savoli bor, '+clock(x.question));
+   a.setAttribute('aria-label','So‘z berish: '+nameOf(x));b.setAttribute('aria-label','Javob berildi: '+nameOf(x));a.disabled=b.disabled=busy;r.append(p,a,b);return r;}));
+  $('kjStats').replaceChildren(...[['Darsda',here.length],['Yo‘q',away.length],['Qatnashdi',all.filter(x=>x.turn==='done').length],['Navbat kutmoqda',here.filter(x=>x.turn==='waiting').length]].map(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));return d;}));
+  const row=x=>{
+   const on=inside(x),r=el('div','kj-row'+(x.turn==='now'?' kj-turn':'')),a=el('div'),b=el('div'),c=el('div');
+   a.append(el('b','',nameOf(x)));if(x.name&&x.email)a.append(el('small','',x.email));
+   b.append(pill(on?'Darsda':'Yo‘q',on),el('br'),el('small','',on?clock(x.firstJoinAt)+' da keldi, '+minutes(x)+' daqiqa':x.firstJoinAt?clock(x.state==='in'?x.seenAt:x.leftAt)+' da chiqib ketdi, '+minutes(x)+' daqiqa bo‘ldi':'Hali kelmadi'));
+   const label=x.turn==='now'?'Hozir navbatda':x.turn==='done'?'Qatnashdi'+(x.turnCount>1?' ('+x.turnCount+' marta)':''):'Hali qatnashmadi';c.append(el('small','',label));
+   if(x.turn==='done'||(on&&x.turn==='waiting')){const t=x.turn==='done'?btn('Qaytarish','',()=>act('waiting',x.uid)):btn('Navbat berish','',()=>act('give',x.uid));t.setAttribute('aria-label',t.textContent+': '+nameOf(x));t.disabled=busy;c.append(t);}
+   r.append(a,b,c);return r;
+  };
+  const list=[];
+  if(here.length)list.push(el('h3','','Darsda: '+here.length),...here.map(row));
+  if(away.length)list.push(el('h3','','Darsda yo‘q: '+away.length),...away.map(row));
+  if(!all.length)list.push(el('p','kibo-teacher-muted','Jonli darsga ruxsati bor o‘quvchi yo‘q. “Ruxsatlar” bo‘limida o‘quvchi emailini yozib, “Jonli dars” ni belgilang.'));
+  const focus=document.activeElement?.closest?.('#kjLive')?document.activeElement.getAttribute('aria-label'):'';
+  $('kjList').replaceChildren(...list);if(focus)[...$('kjList').querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===focus)?.focus({preventScroll:true});
+ }
+ function watch(c){
+  live=c;const id=lessonIs(c);
+  $('kjIdle').hidden=!!id;$('kjLive').hidden=!id;leadText();
+  if(id===shown)return;
+  shown=id;drop(liveStops);students=new Map();heard=new Map();clearInterval(tick);ending=false;$('kjEnd').textContent='Darsni tugatish';
+  teacherChat.close();if(!id){if($('kjHistory').open)history();return;}
+  teacherChat.open(id,true);
+  liveStops.push(db.collection('kiboLiveLessons/'+id+'/students').onSnapshot(s=>{
+   students=new Map(s.docs.map(d=>[d.id,d.data()]));
+   // Signal eskirishi shu kompyuter soatiga emas, signal kelgan paytga qarab hisoblanadi.
+   const newest=Math.max(0,...[...students.values()].map(x=>Number(x.seenAt||0)));
+   students.forEach((x,k)=>{const h=heard.get(k);if(!h)heard.set(k,{seen:x.seenAt,at:performance.now()-Math.max(0,Date.now()-Number(x.seenAt||0))});else if(h.seen!==x.seenAt)heard.set(k,{seen:x.seenAt,at:performance.now()-Math.max(0,newest-Number(x.seenAt||0))});});
+   draw();
+  },e=>{console.error('Davomat',e);say('Ro‘yxat yuklanmadi. Sahifani yangilang.',true);}));
+  tick=setInterval(draw,10000);
+ }
+ function leadText(){
+  $('kjLead').textContent=lessonIs(live)?'Dars '+clock(live.startedAt)+' da boshlandi. O‘quvchilarda kirish tugmasi ko‘rinib turibdi.'
+   :!settings?'':!settings.hasKeys||!settings.meetingNumber?'Avval pastdagi Zoom sozlamalarini to‘ldiring.'
+   :settings.hasWebhook?'Zoom’da darsni boshlasangiz, o‘quvchilarda kirish tugmasi o‘zi paydo bo‘ladi.':'Darsni boshlasangiz, o‘quvchilarda kirish tugmasi paydo bo‘ladi.';
+ }
+ async function loadSettings(){
+  try{
+   settings=await call('getLiveSettings');
+   $('kjNumber').value=settings.meetingNumber;$('kjPass').value=settings.passcode;$('kjUrl').textContent=settings.webhookUrl;
+   $('kjClient').placeholder=$('kjSecret').placeholder=settings.hasKeys?'Saqlangan. O‘zgartirish uchun yangisini yozing':'';$('kjToken').placeholder=settings.hasWebhook?'Saqlangan. O‘zgartirish uchun yangisini yozing':'';
+   $('kjSettings').open=!settings.hasKeys||!settings.meetingNumber;leadText();
+  }catch(e){console.error('Zoom sozlamalari',e);say(why(e,'Jonli dars serveri javob bermadi. Server qismi chiqarilganini tekshiring.'),true);}
+ }
+ async function history(){
+  const host=$('kjHistoryList');host.textContent='Yuklanmoqda…';
+  try{
+   const s=await db.collection('kiboLiveLessons').orderBy('startedAt','desc').limit(30).get(),old=s.docs.filter(d=>d.data().endedAt);
+   host.replaceChildren(...(old.length?old.map(d=>{
+    const x=d.data(),box=el('details'),sum=el('summary','',day(x.startedAt)+', '+clock(x.startedAt)+'–'+clock(x.endedAt)+': '+Number(x.present||0)+' ta keldi, '+(Number(x.total||0)-Number(x.present||0))+' ta kelmadi'),body=el('div');
+    box.append(sum,body);
+    box.addEventListener('toggle',async()=>{
+     if(!box.open||body.childNodes.length)return;body.textContent='Yuklanmoqda…';
+     try{
+      const list=(await d.ref.collection('students').get()).docs.map(v=>v.data()).sort((a,b)=>!!b.firstJoinAt-!!a.firstJoinAt||nameOf(a).localeCompare(nameOf(b),'uz'));
+      body.replaceChildren(...list.map(v=>{const r=el('div','kj-row'),a=el('div'),b=el('div'),c=el('div');a.append(el('b','',nameOf(v)));
+       b.append(pill(v.firstJoinAt?'Keldi':'Kelmadi',!!v.firstJoinAt));if(v.firstJoinAt)b.append(el('br'),el('small','',clock(v.firstJoinAt)+' da keldi, '+minutes(v)+' daqiqa'+(v.state==='out'?', '+clock(v.leftAt)+' da chiqib ketdi':'')));
+       c.append(el('small','',v.turnCount?'Navbatda qatnashdi'+(v.turnCount>1?' ('+v.turnCount+' marta)':''):'Navbatda qatnashmadi'));r.append(a,b,c);return r;}));
+      const said=await d.ref.collection('messages').orderBy('at').get();
+      if(!said.empty){const log=el('ol','kj-log');log.append(...said.docs.map(v=>message(v.data())));body.append(el('h3','','Chat'),log);}
+     }catch(e){console.error(e);body.textContent='Yuklanmadi. Yopib, qayta oching.';}
+    });return box;}):[el('p','kibo-teacher-muted','Hali tugagan dars yo‘q.')]));
+  }catch(e){console.error('Oldingi darslar',e);host.textContent='Yuklanmadi. Yopib, qayta oching.';}
+ }
+ if($('ktLive')){
+  $('kjHistory').addEventListener('toggle',e=>{if(e.target===$('kjHistory')&&$('kjHistory').open)history();});
+  $('kjStart').addEventListener('click',async()=>{
+   if(!settings||!settings.hasKeys||!settings.meetingNumber){$('kjSettings').open=true;$('kjNumber').focus();say('Avval Zoom sozlamalarini to‘ldirib, saqlang.',true);return;}
+   window.open('https://zoom.us/j/'+settings.meetingNumber,'_blank','noopener');
+   $('kjStart').disabled=true;say('Dars ochilmoqda…');
+   try{await call('startLiveLesson');say('');}catch(e){console.error(e);say(why(e,'Dars ochilmadi. Qayta urinib ko‘ring.'),true);}
+   $('kjStart').disabled=false;
+  });
+  $('kjReset').addEventListener('click',()=>act('reset'));
+  $('kjEnd').addEventListener('click',async()=>{
+   if(!ending){ending=true;$('kjEnd').textContent='Tugatishni tasdiqlang';setTimeout(()=>{if(ending){ending=false;$('kjEnd').textContent='Darsni tugatish';}},5000);return;}
+   ending=false;$('kjEnd').disabled=true;
+   try{await call('endLiveLesson',{lessonId:shown});say('Dars saytda tugatildi. Zoom’ni ham yopishni unutmang.');}catch(e){console.error(e);say(why(e,'Dars tugatilmadi. Qayta urinib ko‘ring.'),true);}
+   $('kjEnd').disabled=false;$('kjEnd').textContent='Darsni tugatish';
+  });
+  $('kjForm').addEventListener('submit',async e=>{
+   e.preventDefault();const out=$('kjFormStatus');out.style.color='';out.textContent='Saqlanmoqda…';
+   try{
+    await call('saveLiveSettings',{meetingNumber:$('kjNumber').value,passcode:$('kjPass').value,clientId:$('kjClient').value,clientSecret:$('kjSecret').value,webhookToken:$('kjToken').value});
+    ['kjClient','kjSecret','kjToken'].forEach(i=>{$(i).value='';});await loadSettings();$('kjSettings').open=true;out.textContent='Saqlandi.';
+   }catch(x){console.error(x);out.style.color='var(--kt-bad)';out.textContent=why(x,'Saqlanmadi. Qayta urinib ko‘ring.');}
+  });
+ }
+
+ /* ---------- kim kirgan bo'lsa, shunga qarab ---------- */
+ async function onUser(u){
+  if(room)close('',false);drop(stops);drop(liveStops);teacherChat?.close();clearInterval(tick);shown='';user=u||null;live=null;settings=null;students=new Map();paint();
+  if($('ktLive')){$('kjLive').hidden=true;$('kjIdle').hidden=false;say('');}
+  if(!u)return;
+  let teacher=false;try{const p=await db.collection('teacherProfiles').doc(u.uid).get();teacher=p.exists&&p.data().active===true;}catch(e){}
+  if(user!==u)return;
+  const current=next=>db.doc('kiboLive/current').onSnapshot(s=>next(s.exists?s.data():null),e=>{console.warn('Jonli dars holati',e);next(null);});
+  if(teacher){if($('ktLive')){stops.push(current(watch));loadSettings();}return;}
+  let stop=null;
+  const off=()=>{if(stop){stop();stop=null;}live=null;if(room)close('',true);paint();};
+  stops.push(off);
+  stops.push(db.collection('kiboCourseAccess').doc(u.uid).onSnapshot(s=>{
+   if(!(s.exists&&s.data().liveLesson===true)){off();return;}
+   if(!stop)stop=current(c=>{const was=live;live=c;if(room&&(!isOpen(c)||c.lessonId!==room.d.lessonId))close('Dars tugadi.',false);if(!was||!c||was.lessonId!==c.lessonId)lead.textContent='O‘qituvchi sizni kutyapti.';paint();});
+  },e=>{console.warn('Jonli dars ruxsati',e);off();}));
+ }
+ function init(){if(!window.firebase||!firebase.auth||!firebase.firestore||!firebase.apps||!firebase.apps.length)return;db=firebase.firestore();firebase.auth().onAuthStateChanged(onUser);}
+ init();
+})();
+</script>
+<!-- KIBO JONLI DARS: oxiri -->
+
