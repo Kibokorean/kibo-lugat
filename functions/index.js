@@ -18,6 +18,8 @@ const { YONSEI5_TOPIC_TITLES, ...yonsei5Functions } = require("./yonsei5");
 Object.assign(exports, yonsei5Functions);
 Object.assign(exports, require("./jonli-dars"));
 Object.assign(exports, require("./guruh-reyting"));
+const { testPoints: _testPoints, MAX_POINTS: _maxPoints, ...mashqFunctions } = require("./mashq-test");
+Object.assign(exports, mashqFunctions);
 
 const TOPIC_TITLES = {
   "1": "노벨 이야기",

@@ -11072,14 +11072,14 @@ body.night #kgStart{color-scheme:dark}
   const me=g.rows.find(r=>r.me),card=el('div','kibo-my-rank');
   if(me){card.append(g.name+': '+me.place+'-o‘rin · '+num(me.total)+' ball');
    card.append(el('span','kg-parts','Tugatilgan darslar: '+me.lessons+' ta, '+signed(me.lessons*points.lesson)+' ball. Birinchilik uchun: '+signed(me.bonus)+' ball.'));
-   card.append(el('span','kg-parts','Takrorlangan mavzular: o‘z vaqtida '+me.onTime+' ta, kechikib '+me.late+' ta. Kuni o‘tib ketgan: '+me.overdue+' ta. Jami '+signed(reviewSum(me))+' ball.'),el('span','kg-parts','Jonli darslar: '+me.live+' ta, '+signed(me.live*points.live)+' ball.'));}
+   card.append(el('span','kg-parts','Takrorlangan mavzular: o‘z vaqtida '+me.onTime+' ta, kechikib '+me.late+' ta. Kuni o‘tib ketgan: '+me.overdue+' ta. Jami '+signed(reviewSum(me))+' ball.'),el('span','kg-parts','Jonli darslar: '+me.live+' ta, '+signed(me.live*points.live)+' ball.'));if(points.test)card.append(el('span','kg-parts','Mashq testlari: '+me.tests+' ta, '+signed(me.testPoints)+' ball.'));}
   if(!me)card.append(g.name+': '+g.rows.length+' ta o‘quvchi');
   board.append(card);
   const list=el('div','kibo-leaderboard');
   g.rows.forEach(r=>{
    const row=el('div','kibo-leader-row'+(r.me?' is-me':'')),photo=/^(data:image\/|https:)/.test(r.photoURL),ava=el(photo?'img':'div','kibo-leader-avatar');
    if(photo){ava.src=r.photoURL;ava.alt='';}else ava.textContent=[...r.name.trim()][0]?.toUpperCase()||'K';
-   const name=el('div');name.append(el('div','kibo-leader-name',r.name),el('div','kibo-leader-sub',r.lessons+' ta dars: '+signed(r.lessons*points.lesson+r.bonus)+' · takrorlash: '+signed(reviewSum(r))+(r.live?' · jonli dars: '+signed(r.live*points.live):'')));
+   const name=el('div');name.append(el('div','kibo-leader-name',r.name),el('div','kibo-leader-sub',r.lessons+' ta dars: '+signed(r.lessons*points.lesson+r.bonus)+' · takrorlash: '+signed(reviewSum(r))+(r.live?' · jonli dars: '+signed(r.live*points.live):'')+(r.testPoints?' · mashq testi: '+signed(r.testPoints):'')));
    row.append(el('div','kibo-leader-place',['🥇','🥈','🥉'][r.place-1]||String(r.place)),ava,name,el('div','kibo-leader-count',num(r.total)+' ball'));list.append(row);
   });
   board.append(list);
@@ -11089,6 +11089,7 @@ body.night #kgStart{color-scheme:dark}
    'Yonsei 3, 4, 5 va TOPIK II so‘zlaridagi mavzuni o‘z kunida to‘liq takrorlash: '+signed(points.onTime)+' ball.',
    'Kuni o‘tib ketgan, hali takrorlanmagan har bir mavzu: '+signed(points.overdue)+' ball. Uni takrorlasangiz, minus o‘rniga '+signed(points.late)+' ball bo‘ladi.',
    'Jonli darsda '+points.liveMinutes+' daqiqadan ko‘p qatnashish: har bir dars uchun '+signed(points.live)+' ball. Darsga saytdan kiring.',
+   ...(points.test?['Mavzuning ixtiyoriy mashq testi: 100% uchun '+signed(points.test)+' ball, qolgani foizga qarab (80% uchun '+signed(Math.round(points.test*.8))+'). Birinchi urinish hisobga olinadi.']:[]),
    'O‘qituvchi ochib bergan darslarga ball berilmaydi.'+(g.startAt?' Hisob '+day(g.startAt)+' dan boshlangan.':'')].forEach(t=>ul.append(el('li','',t)));
   board.append(rules);
  }
@@ -11164,10 +11165,10 @@ body.night #kgStart{color-scheme:dark}
    const d=(await callable('getGroupRanking')({groupId:g.id})).data,rows=d.groups[0].rows,p=d.points;
    if(!rows.length){wait.textContent='Bu guruhda ruxsati bor o‘quvchi qolmagan.';return;}
    const table=el('table','kg-table'),head=el('tr'),wrap=el('div','kg-scroll');
-   ['O‘rin','O‘quvchi','Ball','Dars','Birinchilik','Vaqtida','Kechikib','Qolib ketgan','Jonli dars'].forEach(t=>{const h=el('th','',t);h.scope='col';head.append(h);});table.append(head);
-   rows.forEach(r=>{const tr=el('tr');[r.place,r.name,num(r.total),r.lessons,signed(r.bonus),r.onTime,r.late,r.overdue,r.live].forEach(v=>tr.append(el('td','',v)));table.append(tr);});
+   ['O‘rin','O‘quvchi','Ball','Dars','Birinchilik','Vaqtida','Kechikib','Qolib ketgan','Jonli dars','Mashq testi'].forEach(t=>{const h=el('th','',t);h.scope='col';head.append(h);});table.append(head);
+   rows.forEach(r=>{const tr=el('tr');[r.place,r.name,num(r.total),r.lessons,signed(r.bonus),r.onTime,r.late,r.overdue,r.live,signed(r.testPoints||0)].forEach(v=>tr.append(el('td','',v)));table.append(tr);});
    wrap.append(table);wait.replaceWith(wrap);
-   links.before(el('p','kibo-teacher-muted','Dars '+signed(p.lesson)+', vaqtida takrorlangan mavzu '+signed(p.onTime)+', kechikib '+signed(p.late)+', qolib ketgan '+signed(p.overdue)+', jonli dars '+signed(p.live)+' ball.'));
+   links.before(el('p','kibo-teacher-muted','Dars '+signed(p.lesson)+', vaqtida takrorlangan mavzu '+signed(p.onTime)+', kechikib '+signed(p.late)+', qolib ketgan '+signed(p.overdue)+', jonli dars '+signed(p.live)+(p.test?', mashq testi '+signed(p.test)+' gacha':'')+' ball.'));
   }catch(e){wait.textContent='Reyting yuklanmadi: '+why(e);}
  }
  async function load(){
@@ -11191,4 +11192,145 @@ body.night #kgStart{color-scheme:dark}
 })();
 </script>
 <!-- KIBO GURUHLAR: oxiri -->
+<!-- KIBO MASHQ TESTI: boshi -->
+<style id="kibo-mashq-styles">
+.mt-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.mt-strip[hidden],#mtBox[hidden]{display:none!important}
+.mt-strip b{display:block;color:var(--text);font-size:16px;line-height:1.35}.mt-strip span{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45}
+.mt-btn{min-height:46px;padding:10px 20px;border:1px solid #1f6be0;border-radius:12px;background:#1f6be0;color:#fff;font:700 15px/1.3 inherit;font-family:inherit;cursor:pointer;flex:none}
+.mt-btn.is-plain{background:transparent;color:var(--text);border-color:var(--line)}.mt-btn:disabled{opacity:.6;cursor:wait}
+.mt-btn:focus-visible,#mtBox :is(input,summary):focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
+.kc-topic-copy small.mt-badge{color:#1764d2;font-weight:700}body.night .kc-topic-copy small.mt-badge{color:#8fc2ff}
+#mtBox{position:fixed;inset:0;z-index:2100;overflow:auto;overscroll-behavior:contain;background:var(--bg,#f4f7fc);color:var(--text)}
+body.night #mtBox{background:#0b1628}
+.mt-in{max-width:760px;margin:0 auto;padding:18px 20px calc(48px + env(safe-area-inset-bottom))}
+.mt-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(12px + env(safe-area-inset-top)) 20px 12px;background:inherit;border-bottom:1px solid var(--line)}
+#mtBox .mt-in,#mtBox form{background:inherit}
+.mt-head h2{margin:0;font-size:20px;line-height:1.3;outline:none}.mt-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.mt-note{margin:18px 0;font-size:15px;line-height:1.6}.mt-bad{color:#b4232f}body.night .mt-bad{color:#ff9aa6}
+.mt-text{margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.mt-text summary{padding:14px 16px;font-weight:700;cursor:pointer}
+.mt-text div{max-height:46vh;overflow:auto;padding:0 16px 12px;font-size:17px;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}.mt-text p{margin:0 0 12px}
+.mt-in h3{margin:30px 0 4px;font-size:18px}
+.mt-q{min-width:0;margin:0;padding:20px 0;border:0;border-bottom:1px solid var(--line)}
+.mt-q legend{float:left;width:100%;margin:0 0 12px;padding:0;font-size:17px;font-weight:700;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.mt-q legend+*{clear:both}
+.mt-o{display:flex;align-items:flex-start;gap:12px;min-height:48px;margin:0 0 8px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px;line-height:1.5;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.mt-o input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#1f6be0}.mt-o:has(input:checked){border-color:#1f6be0;background:color-mix(in srgb,#1f6be0 10%,var(--panel))}
+.mt-o i{margin-left:auto;flex:none;font-style:normal;font-weight:700;font-size:14px;line-height:1.7}
+.mt-q.is-done .mt-o{cursor:default}.mt-q.is-done .mt-o.is-right{border-color:#16845a;background:color-mix(in srgb,#16845a 12%,var(--panel))}.mt-q.is-done .mt-o.is-wrong{border-color:#c4283d;background:color-mix(in srgb,#c4283d 9%,var(--panel))}
+.is-right i{color:#116b48}.is-wrong i{color:#b4232f}body.night .is-right i{color:#62e2a9}body.night .is-wrong i{color:#ff9aa6}
+.mt-why{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--text)}
+.mt-q.is-missed legend{color:#b4232f}body.night .mt-q.is-missed legend{color:#ff9aa6}
+.mt-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mt-score{margin:22px 0 6px;font-size:30px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.mt-strip{flex-direction:column;align-items:stretch}.mt-in{padding-inline:16px}.mt-head{margin-inline:-16px;padding-inline:16px}.mt-foot .mt-btn{flex:1 1 100%}}
+</style>
+<div id="mtBox" role="dialog" aria-modal="true" aria-labelledby="mtTitle" hidden><div class="mt-in">
+ <header class="mt-head"><div><h2 id="mtTitle" tabindex="-1">Mashq testi</h2><p id="mtSub"></p></div><button type="button" class="mt-btn is-plain" id="mtClose">Yopish</button></header>
+ <div id="mtBody"></div>
+</div></div>
+<script id="kibo-mashq-script">
+(()=>{'use strict';
+ /* Ixtiyoriy mashq testi (Yonsei 3, 4, 5): darsni tugatishga ta'sir qilmaydi, balli guruh reytingiga qo'shiladi. Server: functions/mashq-test.js */
+ const $=id=>document.getElementById(id);
+ const COURSES=[['yonsei3','kc','Yonsei 3'],['yonsei4','y4','Yonsei 4'],['yonsei5','y5','Yonsei 5']];
+ const box=$('mtBox'),body=$('mtBody'),strips={};if(!box||!window.firebase)return;
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+ const callable=name=>firebase.app().functions('us-east1').httpsCallable(name,{timeout:20000});
+ const uid=()=>{try{return firebase.auth().currentUser?.uid||'';}catch(e){return '';}};
+ const why=e=>navigator.onLine===false?'Internet aloqasi yo‘q. Ulangach qayta urinib ko‘ring.':/not-found|internal|unavailable|deadline/.test(String(e.code||''))?'Server javob bermadi. Birozdan keyin qayta urinib ko‘ring.':(e.message||'Server javob bermadi.');
+ let results={},owner='',asking='',now=null,turn=0,back=null;
+ const drafts=new Map();   // yopib qo'yilgan testda belgilangan javoblar, sahifa yangilanguncha
+ const topicOf=p=>Number(($(p+'LessonEyebrow')?.textContent.match(/(\d+)-(?:MAVZU|DARS)\s*$/)||[])[1])||0;
+
+ /* ---------- Dars oynasidagi taklif ---------- */
+ function drawStrip(key,p){
+  const s=strips[key],n=topicOf(p),r=results[key+'_'+n],modal=$(p+'LessonModal');
+  s.hidden=modal.hidden||!n||!$(p+'StageMemorize').hidden||!$(p+'StageTest').hidden;if(s.hidden)return;
+  s.querySelector('b').textContent=r?'Mashq testi: '+r.first+'%, '+r.points+' ball':'Mashq testi (ixtiyoriy)';
+  s.querySelector('span').textContent=r?'Ball birinchi urinishdan olingan. Mashq uchun istalgancha qayta ishlashingiz mumkin.':'Matn va grammatikadan 10 savol. 100% uchun guruh reytingida 10 ball.';
+  s.querySelector('button').textContent=r?'Qayta ishlash':'Boshlash';
+ }
+ const drawStrips=()=>COURSES.forEach(([key,p])=>strips[key]&&drawStrip(key,p));
+ /* ---------- Mavzular ro'yxatidagi natija ---------- */
+ function drawBadges(){
+  COURSES.forEach(([key,p])=>$(p+'TopicGrid')?.querySelectorAll('.kc-topic').forEach(card=>{
+   const r=results[key+'_'+Number(card.querySelector('.kc-topic-num')?.textContent)],copy=card.querySelector('.kc-topic-copy'),old=copy?.querySelector('.mt-badge'),t=r?'Mashq testi: '+r.first+'% · '+r.points+' ball':'';
+   if(!copy||(old?.textContent||'')===t)return;old?.remove();if(t)copy.append(el('small','mt-badge',t));
+  }));
+ }
+ const draw=()=>{drawStrips();drawBadges();};
+ async function load(){
+  const id=uid();if(!id||owner===id||asking===id)return;asking=id;
+  try{const d=(await callable('getMashqResults')({})).data;if(uid()!==id)return;owner=id;results={...d.results,...results};draw();}
+  catch(e){console.warn('Mashq natijalari',e);}finally{if(asking===id)asking='';}
+ }
+
+ /* ---------- Test ---------- */
+ const say=(t,bad)=>{const p=el('p','mt-note'+(bad?' mt-bad':''),t);p.setAttribute('role','status');return p;};
+ function openTest(key,p,label){
+  const n=topicOf(p);if(!n)return;back=document.activeElement;now={key,p,n,id:key+'_'+n};
+  $('mtSub').textContent=label+' · '+($(p+'LessonTitle')?.textContent||'');box.hidden=false;$('mtTitle').focus();start();
+ }
+ function close(){if(box.hidden)return;turn++;box.hidden=true;body.replaceChildren();now=null;draw();back?.isConnected&&back.focus?.();}
+ async function start(){
+  const mine=++turn,t=now;body.replaceChildren(say('Savollar yuklanmoqda…'));box.scrollTop=0;
+  try{const d=(await callable('getMashqTest')({courseKey:t.key,topicNumber:t.n})).data;if(mine!==turn)return;if(d.result)results[t.id]=d.result;quiz(d.questions,d.result);}
+  catch(e){if(mine!==turn)return;const f=el('div','mt-foot'),b=el('button','mt-btn','Qayta urinish');b.type='button';b.addEventListener('click',start);f.append(b);body.replaceChildren(say('Test ochilmadi. '+why(e),true),f);}
+ }
+ function question(q,i){
+  const f=el('fieldset','mt-q');f.append(el('legend','',(i+1)+'. '+q.text));
+  q.options.forEach((o,k)=>{const l=el('label','mt-o'),r=el('input'),s=el('span','',o);r.type='radio';r.name='mt'+i;r.value=k;s.lang='ko';l.append(r,s);f.append(l);});return f;
+ }
+ function quiz(qs,result){
+  const t=now,form=el('form'),text=el('details','mt-text'),inner=el('div'),fields=[],saved=drafts.get(t.id)||[];form.noValidate=true;
+  form.append(el('p','mt-note',result?'Bu mavzudan '+result.first+'% va '+result.points+' ball olgansiz. Qayta ishlash ballni o‘zgartirmaydi, faqat mashq.':'Ball birinchi urinishdagi foizga qarab beriladi: 100% uchun 10 ball, 80% uchun 8 ball. Bu test ixtiyoriy, keyingi mavzu usiz ham ochiladi.'));
+  inner.lang='ko';$(t.p+'ReadingText').querySelectorAll('p').forEach(x=>inner.append(x.cloneNode(true)));text.append(el('summary','','Matnni ko‘rish'),inner);form.append(text);
+  qs.forEach((q,i)=>{
+   if(!i||qs[i-1].type!==q.type)form.append(el('h3','',q.type==='T'?'Matn bo‘yicha savollar':'Grammatika: bo‘sh joyga mosini tanlang'));
+   const f=question(q,i);fields.push(f);form.append(f);const r=f.querySelectorAll('input')[saved[i]];if(r)r.checked=true;
+  });
+  const picked=()=>fields.map(f=>{const r=f.querySelector('input:checked');return r?Number(r.value):-1;});
+  form.addEventListener('change',e=>{drafts.set(t.id,picked());e.target.closest('.mt-q')?.classList.remove('is-missed');});
+  const msg=say(''),foot=el('div','mt-foot'),send=el('button','mt-btn','Testni topshirish');send.type='submit';foot.append(send);form.append(msg,foot);
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();if(send.disabled)return;const a=picked(),left=a.filter(x=>x<0).length;fields.forEach((f,i)=>f.classList.toggle('is-missed',a[i]<0));
+   if(left){msg.textContent=left+' ta savolga javob belgilanmagan.';msg.classList.add('mt-bad');const f=fields[a.indexOf(-1)];f.querySelector('input').focus({preventScroll:true});f.scrollIntoView({block:'center'});return;}
+   const mine=turn;send.disabled=true;msg.classList.remove('mt-bad');msg.textContent='Tekshirilmoqda…';
+   try{const d=(await callable('submitMashqTest')({courseKey:t.key,topicNumber:t.n,answers:a})).data;results[t.id]=d.result;drafts.delete(t.id);if(mine!==turn){draw();return;}done(form,fields,a,d);}
+   catch(x){if(mine!==turn)return;send.disabled=false;msg.classList.add('mt-bad');msg.textContent='Topshirilmadi, javoblaringiz joyida turibdi. '+why(x);}
+  });
+  body.replaceChildren(form);box.scrollTop=0;
+ }
+ function done(form,fields,a,d){
+  fields.forEach((f,i)=>{
+   const x=d.answers[i];f.classList.add('is-done');
+   f.querySelectorAll('.mt-o').forEach((l,k)=>{l.querySelector('input').disabled=true;if(k===x.correct){l.classList.add('is-right');l.append(el('i','',k===a[i]?'To‘g‘ri':'To‘g‘ri javob'));}else if(k===a[i]){l.classList.add('is-wrong');l.append(el('i','','Xato'));}});
+   f.append(el('p','mt-why',x.why));
+  });
+  form.querySelector('.mt-note').replaceWith(el('p','mt-score',d.percent+'%, '+d.correct+' / '+d.total+' to‘g‘ri'),say(d.counted?'Siz '+d.result.points+' ball oldingiz. Guruhda bo‘lsangiz, u guruh reytingiga qo‘shiladi. Pastda har bir javobning izohi bor.':'Bu mashq uchun edi. Ballingiz birinchi urinishdan: '+d.result.first+'%, '+d.result.points+' ball.'));
+  form.querySelectorAll('.mt-note[role=status]:last-of-type').forEach(x=>{if(/Tekshirilmoqda/.test(x.textContent))x.remove();});
+  const foot=form.querySelector('.mt-foot'),again=el('button','mt-btn is-plain','Qayta ishlash'),out=el('button','mt-btn','Darsga qaytish');again.type=out.type='button';again.addEventListener('click',start);out.addEventListener('click',close);foot.replaceChildren(out,again);
+  box.scrollTop=0;$('mtTitle').focus({preventScroll:true});
+ }
+
+ $('mtClose').addEventListener('click',close);
+ box.addEventListener('keydown',e=>{
+  e.stopPropagation();if(e.key==='Escape'){close();return;}if(e.key!=='Tab')return;
+  const f=[...box.querySelectorAll('button,input,summary')].filter(x=>!x.disabled&&x.offsetParent),first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('mtTitle'))){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ });
+ COURSES.forEach(([key,p,label])=>{
+  const modal=$(p+'LessonModal'),grid=$(p+'TopicGrid'),catalog=$(p+'TopicCatalog');if(!modal||!grid)return;
+  const s=strips[key]=el('section','mt-strip'),t=el('div'),b=el('button','mt-btn');s.hidden=true;b.type='button';t.append(el('b'),el('span'));s.append(t,b);modal.querySelector('.kc-modal-card').append(s);
+  b.addEventListener('click',()=>openTest(key,p,label));
+  const stages=['Read','Dictation','Memorize','Test','Complete'].map(x=>$(p+'Stage'+x)),seen=new MutationObserver(()=>{drawStrip(key,p);if(modal.hidden&&now?.key===key)close();});
+  [modal,...stages].forEach(x=>seen.observe(x,{attributes:true,attributeFilter:['hidden']}));seen.observe($(p+'LessonEyebrow'),{childList:true});
+  new MutationObserver(drawBadges).observe(grid,{childList:true});
+  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();}).observe(catalog);
+ });
+ try{firebase.auth().onAuthStateChanged(u=>{const id=u?u.uid:'';if(owner&&owner!==id||!id){results={};owner='';drafts.clear();close();draw();}});}catch(e){}
+})();
+</script>
+<!-- KIBO MASHQ TESTI: oxiri -->
 

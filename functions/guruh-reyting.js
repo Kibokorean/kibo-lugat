@@ -7,6 +7,7 @@ const { getFirestore } = require("firebase-admin/firestore");
 const { readReviewEntries } = require("./review-store");
 const { readStudentNames } = require("./student-name");
 const { COMPLETED_STATUSES } = require("./diktant");
+const { testPoints, MAX_POINTS } = require("./mashq-test");
 
 // Ballar. O'zgartirish uchun shu raqamlarni almashtirib, serverni qayta chiqarish kifoya.
 const POINTS = {
@@ -16,6 +17,7 @@ const POINTS = {
   late: 5,          // kechikib takrorlangan mavzu
   live: 10,         // jonli darsda liveMinutes daqiqadan ko'p qatnashganga, har bir dars uchun
   liveMinutes: 30,
+  test: MAX_POINTS, // mashq testida 100% uchun, qolgani foizga qarab (mashq-test.js)
   overdue: -10      // takrorlash kuni o'tib ketgan va hali takrorlanmagan mavzu (takrorlangach yo'qoladi)
 };
 const DAY = 24 * 60 * 60 * 1000, LAST_STEP = 6, MAX_MEMBERS = 100, CACHE_MS = 15000;
@@ -127,9 +129,9 @@ async function readLiveLessons(db, now) {
   return out;
 }
 
-// Hisob: students = [{ uid, lessons, reviews, joinedAt }]. startAt bo'lsa, undan oldingi darslar va takrorlashlar kirmaydi.
+// Hisob: students = [{ uid, lessons, reviews, tests, joinedAt }]. startAt bo'lsa, undan oldingi darslar va takrorlashlar kirmaydi.
 function scoreGroup(students, live, startAt, now) {
-  const start = Number(startAt) || 0, rows = new Map(students.map((s) => [s.uid, { uid: s.uid, lessons: 0, bonus: 0, onTime: 0, late: 0, overdue: 0, live: 0 }]));
+  const start = Number(startAt) || 0, rows = new Map(students.map((s) => [s.uid, { uid: s.uid, lessons: 0, bonus: 0, onTime: 0, late: 0, overdue: 0, live: 0, tests: 0, testPoints: 0 }]));
   const finishes = new Map();
   for (const x of live) if (x.from >= start) for (const [uid, n] of Object.entries(x.seconds)) if (n > POINTS.liveMinutes * 60 && rows.has(uid)) rows.get(uid).live++;
   for (const s of students) {
@@ -140,6 +142,7 @@ function scoreGroup(students, live, startAt, now) {
       finishes.get(key).push({ uid: s.uid, at });
     }
     const row = rows.get(s.uid);
+    for (const x of Object.values(s.tests || {})) if (x.firstAt >= start) { row.tests++; row.testPoints += testPoints(x); }
     // Guruhga qo'shilgan kuni eskidan kechikib turgan mavzular uchun darrov minus berilmaydi: bir kun muhlat bor.
     const from = Math.max(start, Number(s.joinedAt) || 0);
     for (const t of Object.values(s.reviews || {})) {
@@ -152,7 +155,7 @@ function scoreGroup(students, live, startAt, now) {
     list.forEach((f, i) => { const row = rows.get(f.uid); row.lessons++; row.bonus += Math.max(0, POINTS.firstBonus - i); });
   }
   const out = [...rows.values()].map((r) => ({ ...r,
-    total: r.lessons * POINTS.lesson + r.bonus + r.onTime * POINTS.onTime + r.late * POINTS.late + r.overdue * POINTS.overdue + r.live * POINTS.live }));
+    total: r.lessons * POINTS.lesson + r.bonus + r.onTime * POINTS.onTime + r.late * POINTS.late + r.overdue * POINTS.overdue + r.live * POINTS.live + r.testPoints }));
   out.sort((a, b) => b.total - a.total || b.lessons - a.lessons);
   out.forEach((r, i) => { r.place = i && out[i - 1].total === r.total ? out[i - 1].place : i + 1; });
   return out;
@@ -169,14 +172,15 @@ async function rankGroup(db, doc) {
     const access = await db.getAll(...uids.map((u) => db.collection("kiboCourseAccess").doc(u)));
     const allowed = access.filter((s) => hasAccess(s.data())).map((s) => s.id);
     if (!allowed.length) return [];
-    const [users, saved] = await Promise.all([
+    const [users, saved, tests] = await Promise.all([
       db.getAll(...allowed.map((u) => db.collection("users").doc(u)), { fieldMask: ["profileName", "accountDisplayName", "profileImage"] }),
-      db.getAll(...allowed.map((u) => db.collection("kiboGroupScores").doc(u)))]);
+      db.getAll(...allowed.map((u) => db.collection("kiboGroupScores").doc(u))),
+      db.getAll(...allowed.map((u) => db.collection("kiboMashqTests").doc(u)))]);
     const live = await readLiveLessons(db, Date.now()), students = [];
     // Takrorlash yozuvi katta bo'lishi mumkin, shuning uchun beshtadan o'qiladi.
     for (let i = 0; i < allowed.length; i += 5) {
       students.push(...await Promise.all(allowed.slice(i, i + 5).map(async (uid, j) =>
-        ({ uid, joinedAt: g.joined?.[uid] || 0, ...await readStudent(db, uid, users[i + j], saved[i + j]) }))));
+        ({ uid, joinedAt: g.joined?.[uid] || 0, tests: tests[i + j].data()?.topics, ...await readStudent(db, uid, users[i + j], saved[i + j]) }))));
     }
     const names = await readStudentNames(db, allowed), profiles = new Map(users.map((s) => [s.id, s.data() || {}]));
     return scoreGroup(students, live, g.startAt, Date.now()).map((r) => {
