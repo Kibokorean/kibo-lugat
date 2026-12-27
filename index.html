@@ -10632,6 +10632,20 @@ Object.values(COURSES).forEach(c=>{try{window[c.progress].render();}catch(e){}})
  #kjRoom header{gap:8px;padding-inline:8px}#kjRoom header b{display:none}#kjRoom header button{flex:1 1 auto;padding:0 8px;font-size:14px}
  #kjBody{flex-direction:column}#kjRoomChat{flex:0 0 52%;border-left:0;border-top:1px solid #2a3762}
 }
+/* to'liq ekran: tugmalar chetdagi bitta belgi ostiga yig'iladi, dars butun ekranni egallaydi */
+#kjRoom header .kj-short{display:none}
+#kjMenu{display:none}
+@media(max-height:500px){#kjRoom header{padding-block:4px}#kjRoom header button{min-height:38px}#kjTurn,#kjNote{padding-block:6px;font-size:14px}}
+@media(max-width:760px){#kjRoom header .kj-long{display:none}#kjRoom header .kj-short{display:inline}}
+#kjRoom.kj-full #kjMenu{position:absolute;z-index:5;left:max(6px,env(safe-area-inset-left));top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;background:rgba(26,36,67,.72);font-size:20px;line-height:1}
+#kjRoom.kj-full #kjMenu.kj-alert{border-color:#ffd54a;background:#ffd54a;color:#231a00}
+#kjRoom.kj-full header{display:none}
+#kjRoom.kj-full.kj-open header{position:absolute;z-index:5;left:calc(max(6px,env(safe-area-inset-left)) + 52px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border-radius:16px;background:rgba(11,16,32,.94)}
+#kjRoom.kj-full header b{display:none}#kjRoom.kj-full header button{flex:none;min-height:44px;padding:0 16px;font-size:15px}
+#kjRoom.kj-full :is(#kjTurn,#kjNote){position:absolute;z-index:4;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;border-radius:12px;pointer-events:none}
+#kjRoom.kj-full #kjTurn{animation:kjFade .4s 8s forwards}
+@keyframes kjFade{to{opacity:0;visibility:hidden}}
+@media(orientation:landscape){#kjRoom.kj-full #kjBody{flex-direction:row}#kjRoom.kj-full #kjRoomChat{flex:0 0 min(320px,42%);border-top:0;border-left:1px solid #2a3762}}
 /* o'qituvchi */
 .kj-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:0 24px;align-items:start}
 .kj-side{position:sticky;top:12px;height:460px;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:var(--text)}
@@ -10724,21 +10738,37 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
  /* ---------- o'quvchi: dars oynasi ---------- */
  let room=null,token='';
  const shell=el('div');shell.id='kjRoom';shell.hidden=true;shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','Jonli dars');
- const head=el('header'),leave=btn('Darsdan chiqish','',()=>close('Darsdan chiqdingiz. Qaytish uchun tugmani yana bosing.',true));
+ const head=el('header'),leave=btn('','',()=>close('Darsdan chiqdingiz. Qaytish uchun tugmani yana bosing.',true));
  const ask=btn('Savolim bor','',question),talk=btn('Chat','',()=>showChat(side.hidden)),count=el('span','kj-count');count.hidden=true;talk.append(count);
  ask.setAttribute('aria-pressed','false');talk.setAttribute('aria-expanded','false');talk.setAttribute('aria-controls','kjRoomChat');
- head.append(el('b','','Jonli dars'),ask,talk,leave);
+ const label=(b,long,short)=>{b.setAttribute('aria-label',long);b.replaceChildren(el('span','kj-long',long),el('span','kj-short',short));};
+ const full=btn('To‘liq ekran','',()=>setFull(!shell.classList.contains('kj-full'))),menu=btn('☰','',()=>openMenu(!shell.classList.contains('kj-open')));
+ label(leave,'Darsdan chiqish','Chiqish');menu.id='kjMenu';menu.setAttribute('aria-label','Dars tugmalari');menu.setAttribute('aria-expanded','false');
+ head.append(el('b','','Jonli dars'),ask,talk,full,leave);
  const note=el('div');note.id='kjNote';note.hidden=true;note.setAttribute('role','status');
  const turn=el('div','','Navbat sizga keldi. Mikrofoningizni yoqing.');turn.id='kjTurn';turn.hidden=true;turn.setAttribute('role','alert');
  const frame=el('div');frame.id='kjFrame';const problem=el('div');problem.id='kjProblem';problem.hidden=true;frame.append(problem);
  const bodyBox=el('div'),side=el('aside');bodyBox.id='kjBody';side.id='kjRoomChat';side.hidden=true;side.setAttribute('aria-label','Dars chati');bodyBox.append(frame,side);
- shell.append(head,turn,note,bodyBox);document.body.append(shell);
+ shell.append(menu,head,turn,note,bodyBox);document.body.append(shell);
+ function openMenu(on){shell.classList.toggle('kj-open',on);menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'✕':'☰';}
+ // iPhone Safari oddiy sahifaga to'liq ekran bermaydi: u yerda faqat saytning o'z tugmalari yig'iladi.
+ const fullEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function paintFull(on){shell.classList.toggle('kj-full',on);full.textContent=on?'Kichraytirish':'To‘liq ekran';openMenu(false);markMenu();}
+ function markMenu(){menu.classList.toggle('kj-alert',!turn.hidden||!count.hidden);}
+ async function setFull(on){
+  paintFull(on);
+  if(!on){if(fullEl()===shell)try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}return;}
+  const go=shell.requestFullscreen||shell.webkitRequestFullscreen;if(!go)return;
+  try{await go.call(shell,{navigationUI:'hide'});if(matchMedia('(pointer:coarse)').matches)await screen.orientation.lock('landscape');}catch(e){console.info('To‘liq ekran',e&&e.name);}
+ }
+ // Orqaga tugmasi yoki Esc bilan chiqilsa ham tugmalar joyiga qaytadi.
+ ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(!fullEl()&&shell.classList.contains('kj-full'))paintFull(false);}));
  let unread=0,noteTimer=0;
- const roomChat=chat(side,n=>{if(side.hidden){unread+=n;count.textContent=unread>99?'99+':unread;count.hidden=false;talk.setAttribute('aria-label','Chat, '+unread+' ta yangi xabar');}});
- function showChat(on){side.hidden=!on;talk.setAttribute('aria-expanded',String(on));if(on){unread=0;count.hidden=true;talk.removeAttribute('aria-label');roomChat.focus();}}
+ const roomChat=chat(side,n=>{if(side.hidden){unread+=n;count.textContent=unread>99?'99+':unread;count.hidden=false;markMenu();talk.setAttribute('aria-label','Chat, '+unread+' ta yangi xabar');}});
+ function showChat(on){openMenu(false);side.hidden=!on;talk.setAttribute('aria-expanded',String(on));if(on){unread=0;count.hidden=true;talk.removeAttribute('aria-label');markMenu();roomChat.focus();}}
  function tellNote(t){clearTimeout(noteTimer);note.textContent=t;note.hidden=!t;if(t)noteTimer=setTimeout(()=>{note.hidden=true;},5000);}
  async function question(){
-  const r=room;if(!r||ask.disabled)return;const on=ask.getAttribute('aria-pressed')!=='true';ask.disabled=true;
+  openMenu(false);const r=room;if(!r||ask.disabled)return;const on=ask.getAttribute('aria-pressed')!=='true';ask.disabled=true;
   try{await call('setLiveQuestion',{lessonId:r.d.lessonId,on});if(room===r)tellNote(on?'Savolingiz borligi o‘qituvchiga yetdi. Navbatingizni kuting.':'Savol bekor qilindi.');}
   catch(e){console.warn('Savol',e);if(room===r)tellNote(why(e,'Yuborilmadi. Qayta bosing.'));}
   ask.disabled=false;
@@ -10761,7 +10791,7 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
   room={d,f,inside:false,timer:setInterval(ping,PING),lock:null,stop:null};
   frame.append(f);problem.hidden=true;turn.hidden=true;shell.hidden=false;document.documentElement.style.overflow='hidden';markQuestion(false);tellNote('');showChat(false);roomChat.open(d.lessonId,false);paint();leave.focus({preventScroll:true});
   room.stop=db.doc('kiboLiveLessons/'+d.lessonId+'/students/'+d.uid).onSnapshot(s=>{
-   const now=s.exists&&s.data().turn==='now';markQuestion(s.exists&&!!s.data().question);if(now&&turn.hidden&&navigator.vibrate)navigator.vibrate(300);turn.hidden=!now;if(now)tellNote('');
+   const now=s.exists&&s.data().turn==='now';markQuestion(s.exists&&!!s.data().question);if(now&&turn.hidden&&navigator.vibrate)navigator.vibrate(300);turn.hidden=!now;markMenu();if(now)tellNote('');
   },e=>console.warn('Navbat',e));
   wake();
  }
@@ -10780,7 +10810,7 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
   // Zoom'ga xayrlashishga vaqt beriladi, keyin oyna butunlay olib tashlanadi.
   try{r.f.contentWindow.postMessage({kibo:'dars',type:'chiq'},location.origin);}catch(e){}
   r.f.style.visibility='hidden';setTimeout(()=>r.f.remove(),1500);
-  roomChat.close();unread=0;count.hidden=true;
+  roomChat.close();unread=0;count.hidden=true;setFull(false);
   shell.hidden=true;turn.hidden=true;document.documentElement.style.overflow='';lead.textContent=text;paint();
   if(!card.hidden)enter.focus({preventScroll:true});
  }
