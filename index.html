@@ -5346,6 +5346,60 @@ body.night .kibo-stat-card,body.night .kibo-stats-panel,body.night .kibo-stats-r
  window.kiboReviewCloud={pack,unpack,merge,read};
 })();
 </script>
+<style id="kibo-kirish-styles">
+#kiboLoginHelp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483645;box-sizing:border-box;width:min(460px,calc(100vw - 24px));padding:18px;border-radius:18px;background:#0f1f45;color:#fff;box-shadow:0 16px 50px rgba(0,0,0,.4);text-align:left}
+#kiboLoginHelp[hidden]{display:none}
+#kiboLoginHelp p{margin:0 0 14px;color:#fff;font-size:15px;line-height:1.5}
+#kiboLoginHelp div{display:flex;flex-wrap:wrap;gap:8px}
+#kiboLoginHelp button,#kiboLoginHelp a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #5a6ea6;border-radius:12px;background:#1c2f60;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+#kiboLoginHelp .kl-main{border-color:#ffd54a;background:#ffd54a;color:#231a00}
+#kiboLoginHelp :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<script id="kibo-kirish-script">
+(()=>{'use strict';
+ /* Hamma "Google orqali kirish" tugmalari shu yerdan o'tadi.
+    1) Google oynasi bosish paytida darrov ochiladi: orada kutilsa, telefon brauzeri uni to'sib qo'yadi.
+    2) signInWithRedirect ishlatilmaydi: sayt kibo.uz da, kirish manzili firebaseapp.com da bo'lgani uchun
+       hozirgi brauzerlarda o'quvchi qaytib kelganda kirmagan bo'lib qoladi.
+    3) Kirish chiqmasa, sababi va nima qilish kerakligi ko'rsatiladi. */
+ const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
+ const inApp=()=>/FBAN|FBAV|Instagram|Telegram|KAKAOTALK|NAVER\(|\bLine\/|; wv\)/i.test(ua)||!!window.TelegramWebviewProxy||(ios&&!/Safari\//.test(ua)&&!navigator.standalone);
+ const box=document.createElement('div'),text=document.createElement('p'),row=document.createElement('div');box.id='kiboLoginHelp';box.hidden=true;box.setAttribute('role','alert');box.append(text,row);document.body.append(box);
+ let onDone=null;
+ const button=(label,fn,main)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(main)b.className='kl-main';b.addEventListener('click',fn);return b;};
+ function help(message,again,outside){
+  text.textContent=message;const items=[];
+  if(outside){
+   if(android){const a=document.createElement('a');a.className='kl-main';a.textContent='Chrome’da ochish';a.href='intent://'+location.host+'/#Intent;scheme=https;package=com.android.chrome;end';items.push(a);}
+   items.push(button('Havolani nusxalash',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.origin);b.textContent='Nusxalandi';}catch(x){b.textContent=location.host;}},!android));
+  }
+  items.push(button(again,()=>popup().then(()=>onDone?.(),()=>{}),!outside),button('Yopish',()=>{box.hidden=true;}));
+  row.replaceChildren(...items);box.hidden=false;
+ }
+ function popup(){
+  box.hidden=true;let p;
+  try{p=firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){p=Promise.reject(e);}
+  return p.catch(e=>{
+   const code=String(e&&e.code||'');console.warn('Google orqali kirish',code||e);
+   if(!code.includes('cancelled-popup-request'))help(
+    code.includes('popup-blocked')?'Brauzer Google oynasini to‘sib qo‘ydi. “Qayta urinish” ni bosing. Yana ochilmasa, brauzer sozlamasida kibo.uz uchun qalqib chiquvchi (pop-up) oynalarga ruxsat bering.'
+    :code.includes('popup-closed')?'Google oynasi kirish tugamasdan yopildi, shuning uchun hisobingiz hali ulanmadi. Qayta urinib, Google hisobingizni oxirigacha tanlang.'
+    :code.includes('network')?'Internet uzildi, hisobingiz hali ulanmadi. Internetni tekshirib, qayta urinib ko‘ring.'
+    :'Hisobingiz hali ulanmadi. Qayta urinib ko‘ring yoki saytni Chrome yoki Safari’da oching.'+(code?' ('+code+')':''),'Qayta urinish',false);
+   throw e;
+  });
+ }
+ window.kiboGoogleSignIn=done=>{
+  onDone=done||null;
+  if(!inApp())return popup();
+  help('Sayt boshqa ilova (masalan, Telegram) ichida ochilgan. Google u yerda kirishga odatda ruxsat bermaydi. Saytni '+(ios?'Safari':'Chrome')+'’da oching va o‘sha yerda kiring.','Baribir urinish',true);
+  return Promise.reject(Object.assign(new Error('in-app'),{code:'kibo/in-app'}));
+ };
+ // Kirish boshqa yo'l bilan tugagan bo'lsa ham, eski ogohlantirish qolib ketmasin.
+ const watch=()=>{try{firebase.auth().onAuthStateChanged(u=>{if(u)box.hidden=true;});}catch(e){}};
+ addEventListener('load',watch);
+})();
+</script>
 <script id="kibo-cloud-auth-logic">
 (()=>{
  'use strict';
@@ -5389,7 +5443,7 @@ body.night .kibo-stat-card,body.night .kibo-stats-panel,body.night .kibo-stats-r
  const showSession=async current=>{user=current||null;updateHomeForSession(user);$('kiboCloudSignedOut').hidden=!!user;$('kiboCloudSignedIn').hidden=!user;$('kibo-cloud-auth').classList.toggle('is-signed-in',!!user);if(user){$('kiboCloudUser').textContent='Kirish: '+(user.email||user.displayName||'KIBO foydalanuvchisi');setStatus('Hisob ulandi. Lug‘at progressi tekshirilmoqda…');await sync()}else setStatus('Google orqali kiring yoki yangi hisob yarating.')};
  const init=async()=>{if(!window.firebase||!firebase.initializeApp||!firebase.auth||!firebase.firestore){setStatus('Firebase kutubxonasi yuklanmadi. Internet ulanishini tekshir.','error');return}if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(current=>{showSession(current).catch(e=>{console.error(e);setStatus('Hisob holatini ochib bo‘lmadi: '+(e.message||e),'error')})});};
  $('kiboHomeGoogle')?.addEventListener('click',()=>{const button=$('kiboCloudGoogle');if(button)button.click()});
- $('kiboCloudGoogle').addEventListener('click',async()=>{setBusy(true);try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider);setStatus('Google orqali muvaffaqiyatli kirdingiz.','ok')}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return}catch(err){e=err}}setStatus('Google orqali kirish amalga oshmadi: '+(e.code||e.message),'error')}finally{setBusy(false)}});
+ $('kiboCloudGoogle').addEventListener('click',()=>{window.kiboGoogleSignIn().then(()=>setStatus('Google orqali muvaffaqiyatli kirdingiz.','ok'),e=>setStatus('Google orqali kirish amalga oshmadi: '+(e.code||e.message),'error'))});
  $('kiboCloudSync').addEventListener('click',sync);
  $('kiboCloudLogout').addEventListener('click',async()=>{setBusy(true);try{await auth.signOut();user=null;setStatus('Hisobdan chiqildi. Mahalliy lug‘at progressi qurilmada saqlanadi.','ok')}catch(e){setStatus('Chiqish amalga oshmadi: '+(e.code||e.message),'error')}finally{setBusy(false)}});
  const originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){originalSetItem.call(this,key,value);if(this===localStorage&&PROGRESS_KEYS.includes(String(key)))queueSync()};
@@ -5448,7 +5502,7 @@ body.night .kibo-profile-editor,body.night .kibo-leader-row{background:var(--pan
  const LEADERBOARD_CACHE_MS=20000;
  async function refreshLeaderboard(){const list=$('kiboLeaderboard');if(!db){if(list)list.innerHTML='<div class="kibo-leaderboard-empty">Reytingni yuklash uchun internet va Firebase kerak.</div>';return}const key=period==='week'?'weekCount':'allCount';const cached=leaderboardCacheByKey.get(key);if(cached&&Date.now()-cached.at<LEADERBOARD_CACHE_MS){leaderCache=cached.rows;renderLeaderboard();return}if(leaderboardInFlight.has(key)){await leaderboardInFlight.get(key);return}if(list)list.innerHTML='<div class="kibo-leaderboard-empty">Reyting yangilanmoqda…</div>';const request=(async()=>{try{if(currentUser)await publishScore();const snap=await db.collection('leaderboard').where(key,'>',0).orderBy(key,'desc').limit(50).get();const rows=snap.docs.map(doc=>({uid:doc.id,...doc.data()})).filter(row=>(Number(row[key])||0)>0);leaderboardCacheByKey.set(key,{at:Date.now(),rows});if((period==='week'?'weekCount':'allCount')===key){leaderCache=rows;renderLeaderboard()}}catch(e){console.error('Leaderboard load failed',e);if(list)list.innerHTML='<div class="kibo-leaderboard-empty">Reyting yuklanmadi. Firestore Rules bo‘limidagi leaderboard ruxsatlarini tekshiring.</div>';if($('kiboMyRank'))$('kiboMyRank').textContent='Reyting ma’lumotlarini olishda xatolik.'}finally{leaderboardInFlight.delete(key)}})();leaderboardInFlight.set(key,request);await request}
  $('kiboProfileName')?.addEventListener('input',()=>preview($('kiboProfileName').value,profileImageData));$('kiboProfileImage')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{profileImageData=await resizeImage(file);preview($('kiboProfileName').value,profileImageData);setProfileStatus('Rasm tayyor. Saqlash tugmasini bosing.')}catch(err){setProfileStatus(err.message||'Rasmni o‘qib bo‘lmadi.',true)}});$('kiboSaveProfile')?.addEventListener('click',saveProfile);$('kiboRemoveProfileImage')?.addEventListener('click',()=>{profileImageData=null;$('kiboProfileImage').value='';preview($('kiboProfileName').value,null);setProfileStatus('Rasm olib tashlandi. O‘zgarishni saqlashni unutmang.')});document.querySelectorAll('[data-kibo-rank]').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.kiboRank;document.querySelectorAll('[data-kibo-rank]').forEach(x=>x.classList.toggle('active',x===b));refreshLeaderboard()}));window.kiboRefreshLeaderboard=refreshLeaderboard;document.addEventListener('click',e=>{if(e.target.closest('[data-nav="settings"]'))setTimeout(loadProfile,200)});/* Do not read/write Firestore on every vocabulary review event. The score is refreshed when the learner opens Statistics or saves their profile. */window.addEventListener('storage',e=>{if(!e.key||e.key===REVIEW_KEY){/* local progress changed; defer cloud ranking work until Statistics is opened */}});document.addEventListener('kibo:review-updated',()=>{/* intentionally deferred to avoid a Firestore request per learned word */});
- function init(){const editor=$('kiboProfileEditor');if(editor)editor.hidden=true;const notice=$('kiboProfileAuthNotice');if(notice)notice.hidden=false;if(!window.firebase||!firebase.apps?.length)return;auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{currentUser=u||null;setProfileAuthVisibility(currentUser);const statsView=$('kiboStatsView');if(statsView&&!statsView.hidden)refreshLeaderboard()})}
+ function init(){const editor=$('kiboProfileEditor');if(editor)editor.hidden=true;const notice=$('kiboProfileAuthNotice');if(notice)notice.hidden=false;if(!window.firebase||!firebase.apps?.length)return;auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{currentUser=u||null;setProfileAuthVisibility(currentUser);if(currentUser&&$('kiboSettingsView')?.style.display!=='none')loadProfile();const statsView=$('kiboStatsView');if(statsView&&!statsView.hidden)refreshLeaderboard()})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
@@ -5733,7 +5787,7 @@ body.night #kiboStatsView .kibo-leaderboard-tabs button.active{background:var(--
  function open(mode='create'){viewMode=mode;activeId=null;overlay.classList.add('open');document.body.style.overflow='hidden';$('kiboFcTitle').textContent=mode==='mine'?'Mening so‘zlarim':'Flashcard yaratish';$('kiboFcDeckSidebar').hidden=mode!=='mine';$('kiboFcMainPanel').hidden=mode==='mine';$('kiboFcWorkspace').querySelector('.kibo-fc-layout').classList.toggle('kibo-fc-mine-only',mode==='mine');$('kiboFcWorkspace').querySelector('.kibo-fc-layout').classList.toggle('kibo-fc-create-only',mode==='create');$('kiboFcMineLanding').hidden=true;$('kiboFcEditorFields').hidden=mode==='mine';$('kiboFcStudyPanel').hidden=true;if(mode==='create')clearEditor();if(!auth&&window.firebase?.apps?.length){auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{user=u||null;showAuth();if(user&&mode==='mine'){$('kiboFcDeckSidebar').hidden=false;$('kiboFcMainPanel').hidden=!activeId;$('kiboFcMineLanding').hidden=true;$('kiboFcEditorFields').hidden=true}})}else if(auth){user=auth.currentUser;showAuth();if(user&&mode==='mine'){$('kiboFcDeckSidebar').hidden=false;$('kiboFcMainPanel').hidden=!activeId;$('kiboFcMineLanding').hidden=true;$('kiboFcEditorFields').hidden=true}}else{$('kiboFcAuthPanel').hidden=false;$('kiboFcWorkspace').hidden=true;$('kiboFcAuthStatus').textContent='Firebase yuklanmoqda. Birozdan keyin qayta urinib ko‘ring.'}}
  function close(){overlay.classList.remove('open');document.body.style.overflow=''}
  document.querySelectorAll('[data-open-kibo-flashcards]').forEach(b=>b.addEventListener('click',()=>open(b.getAttribute('data-open-kibo-flashcards')||'create')));$('kiboFcClose').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close()});
- $('kiboFcGoogle').addEventListener('click',async()=>{try{if(!auth){if(!window.firebase?.apps?.length)throw new Error('Firebase hali yuklanmadi.');auth=firebase.auth();db=firebase.firestore()}await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());user=auth.currentUser;showAuth()}catch(e){console.error(e);status('Google orqali kirish amalga oshmadi: '+(e.code||e.message),true)}});
+ $('kiboFcGoogle').addEventListener('click',()=>{const done=()=>{auth=firebase.auth();db=firebase.firestore();user=auth.currentUser;showAuth()};window.kiboGoogleSignIn(done).then(done,()=>{})});
  $('kiboFcAddCard').addEventListener('click',()=>addCard());
  $('kiboFcSaveDeck').addEventListener('click',async()=>{if(!user||!db){status('Avval Google orqali hisobingizga kiring.');return}const title=$('kiboFcDeckTitle').value.trim(),description=$('kiboFcDeckDescription').value.trim(),cards=cardsFromForm();if(!title){status('To‘plam nomini kiriting.');$('kiboFcDeckTitle').focus();return}if(!cards.length||cards.some(c=>!c.front||!c.back)){status('Har bir kartochkaga so‘z va tarjimani kiriting.');return}if(cards.length>200){status('Bir to‘plamda ko‘pi bilan 200 ta kartochka saqlang.');return}const btn=$('kiboFcSaveDeck');btn.disabled=true;try{const payload={title,description,cards,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(activeId)await deckRef(activeId).set(payload,{merge:true});else{payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();const ref=await db.collection('users').doc(user.uid).collection('flashcardSets').add(payload);activeId=ref.id}status('To‘plam Firebase’da saqlandi.');await loadDecks()}catch(e){console.error(e);status('Saqlash amalga oshmadi: '+(e.code||e.message||'xatolik')+'. Firestore Rules qoidalarini tekshiring.')}finally{btn.disabled=false}});
  $('kiboFcDeleteDeck').addEventListener('click',async()=>{if(!activeId||!user||!confirm('Ushbu flashcard to‘plamini o‘chirmoqchimisiz?'))return;try{await deckRef(activeId).delete();activeId=null;await loadDecks();status('To‘plam o‘chirildi.')}catch(e){status('O‘chirish amalga oshmadi: '+(e.code||e.message),false)}});
@@ -9220,7 +9274,7 @@ body.night #kiboTelegramGate .kibo-tg-dialog,body.dark #kiboTelegramGate .kibo-t
  var originalStartDeck=window.startDeckStudy;if(typeof originalStartDeck==='function'&&!originalStartDeck.__kiboAccessCodeWrapped){originalFunctions.startDeckStudy=originalStartDeck;var wrappedDeck=function(){return openGate('startDeckStudy',arguments);};wrappedDeck.__kiboAccessCodeWrapped=true;window.startDeckStudy=wrappedDeck;}
  // Protect flashcard saving as well as vocabulary-study entry points.
  var saveDeck=document.getElementById('kiboFcSaveDeck');if(saveDeck){saveDeck.addEventListener('click',function(e){if(bypassFlashcardSave){bypassFlashcardSave=false;return;}if(accessGranted)return;e.preventDefault();e.stopImmediatePropagation();openGate('__kiboFlashcardSave',[]);},true);originalFunctions.__kiboFlashcardSave=function(){bypassFlashcardSave=true;saveDeck.click();};}
- if(googleButton)googleButton.addEventListener('click',async function(){if(!window.firebase||!firebase.apps||!firebase.apps.length){setStatus('Firebase yuklanmoqda. Birozdan keyin qayta urinib ko‘ring.',true);return;}googleButton.disabled=true;try{var auth=firebase.auth();await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());showGoogleStep();setStatus('Google hisobi ulandi. Telegram kodini tekshiryapmiz…');setTimeout(continuePending,0);}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());return;}catch(err){e=err;}}setStatus('Google orqali kirish amalga oshmadi: '+(e.code||e.message),true);}finally{googleButton.disabled=false;}});
+ if(googleButton)googleButton.addEventListener('click',function(){function done(){showGoogleStep();setStatus('Google hisobi ulandi. Telegram kodini tekshiryapmiz…');setTimeout(continuePending,0);}window.kiboGoogleSignIn(done).then(done,function(){setStatus('Google hisobi hali ulanmadi.',true);});});
  if(window.firebase&&firebase.apps&&firebase.apps.length){firebase.auth().onAuthStateChanged(function(user){showGoogleStep();if(user&&pending)setTimeout(continuePending,0);});}
  if(codeForm)codeForm.addEventListener('submit',async function(e){e.preventDefault();if(checking)return;var input=document.getElementById('kiboAccessCodeInput'),button=document.getElementById('kiboAccessCodeSubmit'),code=(input.value||'').trim().toUpperCase();if(!getUser()){showGoogleStep();setStatus('Avval Google orqali ro‘yxatdan o‘ting.',true);return;}if(!code){setStatus('Kodni kiriting.',true);return;}checking=true;button.disabled=true;button.textContent='Tekshirilmoqda…';try{var d=await api('redeem',code);if(d.hasAccess){accessGranted=true;setStatus('Kod qabul qilindi! Barcha funksiyalar ochildi.');resumePending();}}catch(err){setStatus(err.message||'Kod tekshirilmadi.',true);}finally{checking=false;button.disabled=false;button.textContent='Kodni tekshirish';}});
  document.getElementById('kiboTelegramGateCancel')?.addEventListener('click',function(){pending=null;closeGate();});
