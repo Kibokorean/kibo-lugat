@@ -10646,6 +10646,10 @@ Object.values(COURSES).forEach(c=>{try{window[c.progress].render();}catch(e){}})
 #kjRoom.kj-full #kjTurn{animation:kjFade .4s 8s forwards}
 @keyframes kjFade{to{opacity:0;visibility:hidden}}
 @media(orientation:landscape){#kjRoom.kj-full #kjBody{flex-direction:row}#kjRoom.kj-full #kjRoomChat{flex:0 0 min(320px,42%);border-top:0;border-left:1px solid #2a3762}}
+@media(orientation:portrait){#kjRoom.kj-full #kjBody{padding-top:env(safe-area-inset-top)}}
+@media(orientation:landscape){#kjRoom.kj-full #kjRoomChat{padding-right:env(safe-area-inset-right)}}
+#kjBars{position:absolute;z-index:6;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;width:min(430px,calc(100% - 24px));padding:14px 16px;border:1px solid #41507c;border-radius:16px;background:#111933;line-height:1.45}
+#kjBars[hidden]{display:none}#kjBars p{margin:0 0 10px}#kjBars button{width:100%}
 /* o'qituvchi */
 .kj-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:0 24px;align-items:start}
 .kj-side{position:sticky;top:12px;height:460px;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:var(--text)}
@@ -10749,11 +10753,24 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
  const turn=el('div','','Navbat sizga keldi. Mikrofoningizni yoqing.');turn.id='kjTurn';turn.hidden=true;turn.setAttribute('role','alert');
  const frame=el('div');frame.id='kjFrame';const problem=el('div');problem.id='kjProblem';problem.hidden=true;frame.append(problem);
  const bodyBox=el('div'),side=el('aside');bodyBox.id='kjBody';side.id='kjRoomChat';side.hidden=true;side.setAttribute('aria-label','Dars chati');bodyBox.append(frame,side);
- shell.append(menu,head,turn,note,bodyBox);document.body.append(shell);
+ // iPhone'da brauzer qatorlarini sayt yashira olmaydi, buni o'quvchi Safari menyusidan o'zi qiladi.
+ const iphone=/iPhone|iPod/.test(navigator.userAgent),bars=el('div'),barsText=el('p');bars.id='kjBars';bars.hidden=true;bars.setAttribute('role','status');
+ bars.append(barsText,btn('Tushunarli','',()=>{bars.hidden=true;barsSeen=true;}));let barsSeen=false;
+ const barsShown=()=>{const wide=innerWidth>innerHeight,s=[screen.width,screen.height].sort((a,b)=>a-b);return innerHeight<(wide?s[0]-30:s[1]-70);};
+ function askBars(on){
+  bars.hidden=!(on&&iphone&&!navigator.standalone&&!barsSeen&&barsShown());if(bars.hidden)return;
+  barsText.textContent=/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'Bu brauzerda manzil qatori yashirilmaydi. Butun ekran uchun kibo.uz ni Safari’da oching.'
+   :'Manzil qatorini yashirish uchun uning chetidagi sahifa menyusi belgisini bosing (iOS 26’da keyin ••• ni ham), so‘ng “Hide Toolbar” (“Скрыть панель инструментов”) ni tanlang.';
+ }
+ addEventListener('resize',()=>{if(!bars.hidden&&!barsShown())bars.hidden=true;});
+ // To'liq ekranda sahifa iPhone kamerasi yonidagi chetlargacha yoyiladi, qolgan paytda sayt avvalgidek turadi.
+ const view=document.querySelector('meta[name=viewport]'),viewText=view?view.content:'';
+ const edges=on=>{if(view&&iphone)view.content=viewText+(on?',viewport-fit=cover':'');};
+ shell.append(menu,head,turn,note,bodyBox,bars);document.body.append(shell);
  function openMenu(on){shell.classList.toggle('kj-open',on);menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'✕':'☰';}
  // iPhone Safari oddiy sahifaga to'liq ekran bermaydi: u yerda faqat saytning o'z tugmalari yig'iladi.
  const fullEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
- function paintFull(on){shell.classList.toggle('kj-full',on);full.textContent=on?'Kichraytirish':'To‘liq ekran';openMenu(false);markMenu();}
+ function paintFull(on){shell.classList.toggle('kj-full',on);full.textContent=on?'Kichraytirish':'To‘liq ekran';openMenu(false);markMenu();edges(on);askBars(on);}
  function markMenu(){menu.classList.toggle('kj-alert',!turn.hidden||!count.hidden);}
  async function setFull(on){
   paintFull(on);
@@ -10892,12 +10909,14 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
   shown=id;drop(liveStops);students=new Map();heard=new Map();clearInterval(tick);ending=false;$('kjEnd').textContent='Darsni tugatish';
   teacherChat.close();if(!id){if($('kjHistory').open)history();return;}
   teacherChat.open(id,true);
+  let drawSoon=0,first=true;
   liveStops.push(db.collection('kiboLiveLessons/'+id+'/students').onSnapshot(s=>{
    students=new Map(s.docs.map(d=>[d.id,d.data()]));
    // Signal eskirishi shu kompyuter soatiga emas, signal kelgan paytga qarab hisoblanadi.
    const newest=Math.max(0,...[...students.values()].map(x=>Number(x.seenAt||0)));
    students.forEach((x,k)=>{const h=heard.get(k);if(!h)heard.set(k,{seen:x.seenAt,at:performance.now()-Math.max(0,Date.now()-Number(x.seenAt||0))});else if(h.seen!==x.seenAt)heard.set(k,{seen:x.seenAt,at:performance.now()-Math.max(0,newest-Number(x.seenAt||0))});});
-   draw();
+   // Ko'p o'quvchi birdan kirsa, ro'yxat har signalda emas, sekundiga ko'pi bilan ikki marta chiziladi.
+   if(!drawSoon)drawSoon=setTimeout(()=>{drawSoon=0;draw();},first?0:500);first=false;
   },e=>{console.error('Davomat',e);say('Ro‘yxat yuklanmadi. Sahifani yangilang.',true);}));
   tick=setInterval(draw,10000);
  }
