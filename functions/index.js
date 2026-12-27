@@ -17,6 +17,7 @@ Object.assign(exports, yonsei4Functions);
 const { YONSEI5_TOPIC_TITLES, ...yonsei5Functions } = require("./yonsei5");
 Object.assign(exports, yonsei5Functions);
 Object.assign(exports, require("./jonli-dars"));
+Object.assign(exports, require("./guruh-reyting"));
 
 const TOPIC_TITLES = {
   "1": "노벨 이야기",
