@@ -2,19 +2,34 @@
 
 ## Saytga chiqarish (avval server, keyin sayt)
 1. `kibo-lugat` papkangizdan nusxa oling.
-2. Zipdagi hamma narsani shu papka ustiga ko'chiring: `index.html`, `functions/index.js` va yangi `functions/guruh-reyting.js`.
+2. Zipdagi hamma narsani shu papka ustiga ko'chiring: `index.html` va `functions` ichidagi 4 ta fayl.
 3. `kibo-lugat` papkasida shu buyruqni bering (biror funksiyani o'chirishni so'rasa, `N`):
 
    `npx firebase-tools deploy --only functions --project kibo-lug-at`
 
 4. `Deploy complete!` chiqqach, papkani odatdagidek Vercel'ga chiqaring.
 
-Firestore qoidalarini o'zgartirish shart emas.
+Firestore qoidalarini o'zgartirish shart emas. Mashq testlari ham shu fayllarda saqlangan.
 
 ## Guruh tuzish
-O'qituvchi, Guruhlar, "Yangi guruh": nom yozing, o'quvchilarni belgilang, "Guruhni yaratish"ni bosing. Ro'yxatda faqat kamida bitta ruxsati bor o'quvchilar chiqadi. Guruhni keyin tahrirlash yoki o'chirish mumkin, o'quvchilarning darslari va ruxsatlari o'zgarmaydi.
+O'qituvchi, Guruhlar, "Yangi guruh": nom yozing, o'quvchining emailini yozib "Qo'shish"ni bosing. Bir nechta emailni vergul yoki bo'sh joy bilan birdaniga yozsa bo'ladi. Oldin ruxsati bor o'quvchilarni pastdagi ro'yxatdan belgilash ham mumkin.
 
-O'quvchi reytingni Statistika bo'limidagi "Guruh bo'yicha" yorlig'ida ko'radi. Guruhga qo'shilmagan o'quvchida bu yorliq yo'q. Bitta o'quvchini bir nechta guruhga qo'shsa ham bo'ladi.
+- O'quvchida oldindan kurs ruxsati bo'lishi shart emas.
+- Saytda hali hisobi yo'q email "Saytga hali kirmagan" deb turadi. O'sha o'quvchi shu email bilan Google orqali kirishi bilan guruhga o'zi qo'shiladi va guruhga ochilgan kurslar unga ham ochiladi.
+- Guruhdagi o'quvchi reytingda kursi yopilgan bo'lsa ham turadi. Reytingdan chiqarish uchun uni guruhdan chiqaring.
+
+## Butun guruhga kurs yoki jonli darsni ochish va yopish
+Guruhni bosing, "Kurslar va jonli darslar"ni oching va kerakli qatorda "Guruhga ochish" yoki "Guruhga yopish"ni bosing. O'quvchi kursni sahifani yangilaganda ko'radi.
+
+| Holat | Nima bo'ladi |
+|---|---|
+| Guruhga keyin yangi o'quvchi qo'shilsa | Guruhga ochiq kurslar unga ham ochiladi |
+| Guruhga yopilsa | Faqat guruh ochib bergan ruxsat yopiladi |
+| O'quvchiga shu kursni alohida ham bergan bo'lsangiz | Unda ochiq qoladi. "Ularda ham yopish" tugmasi uni ham yopadi |
+| Shu kurs o'quvchining boshqa guruhiga ham ochiq bo'lsa | Oxirgi guruhga yopilguncha ochiq qoladi |
+| O'quvchi guruhdan chiqarilsa yoki guruh o'chirilsa | Guruh ochib bergan kurslar yopiladi, natijalari saqlanadi |
+
+O'quvchi reytingni Statistika bo'limidagi "Guruh reytingi" yorlig'ida ko'radi. Guruhga qo'shilmagan o'quvchida bu yorliq yo'q. Bitta o'quvchini bir nechta guruhga qo'shsa ham bo'ladi.
 
 ## Ballar
 | Nima uchun | Ball |
