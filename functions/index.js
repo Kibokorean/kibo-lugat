@@ -687,6 +687,25 @@ exports.getStudentCourseProgress = onCall(async (request) => {
     }
   };
 });
+// O'qituvchiga: kursning bugun va undan oldin takrorlanishi kerak bo'lgan so'zlari. Kelajakdagilar qo'shilmaydi.
+// due - o'quvchining o'z vaqtidagi kun boshlanishi, shuning uchun due <= hozir "bugun yoki oldinroq" degani.
+const REVIEW_PREFIX = { kiboKorean1: "KIBO Korean 1 ·", kiboKorean2: "KIBO Korean 2 ·", yonsei3: "Foundation · Yonsei 3 ·",
+  yonsei4: "Foundation · Yonsei 4 ·", yonsei5: "Foundation · Yonsei 5 ·", topikSoz: "TOPIK II so‘zlari ·" };
+async function dueReview(userSnap, courseKey) {
+  const prefix = REVIEW_PREFIX[courseKey], now = Date.now();
+  if (!prefix || !userSnap.exists) return { dueCount: 0, repeatWords: [] };
+  try {
+    const due = (await readReviewEntries(userSnap)).filter((w) => w.ko && Number(w.due) > 0 && Number(w.due) <= now && String(w.sectionTitle || "").startsWith(prefix))
+      .sort((a, b) => Number(a.due) - Number(b.due));
+    return { dueCount: due.length, repeatWords: due.slice(0, 300).map((w) => {
+      const title = String(w.sectionTitle);
+      return { ko: String(w.ko), uz: String(w.uz || ""), topicNumber: Number(title.match(/(\d+)-(?:mavzu|dars)/)?.[1]) || 0, topicTitle: title };
+    }) };
+  } catch (e) {
+    console.error("Takrorlash yozuvi o'qilmadi", userSnap.id, e);
+    return { dueCount: null, repeatWords: [] };
+  }
+}
 exports.getTeacherCourseProgress = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
   await requireActiveTeacher(request.auth.uid);
@@ -721,13 +740,13 @@ exports.getTeacherCourseProgress = onCall(async (request) => {
     let authUser = null;
     try { authUser = await require("firebase-admin/auth").getAuth().getUser(uid); } catch (_) {}
     const completedTopics = Array.isArray(raw.completedTopics) ? raw.completedTopics : [];
-    const repeatWords = Array.isArray(raw.repeatWords) ? raw.repeatWords : [];
+    const { dueCount, repeatWords } = await dueReview(userSnap, courseKey);
     const ts = raw.updatedAt?.toMillis ? raw.updatedAt.toMillis() : Number(raw.clientUpdatedAt) || null;
     return {
       uid, email: String(access.email || authUser?.email || profile.accountEmail || ""),
       displayName: String(studentName(profile, authUser) || access.email || authUser?.email || uid).slice(0,120),
       topicCount: config.topicCount,
-      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, repeatWords, updatedAt: ts, teacherCompleted: Array.isArray(raw.teacherCompleted) ? raw.teacherCompleted : [], ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
+      progress: { completedTopics, topicCatalog: Array.isArray(raw.topicCatalog) ? raw.topicCatalog : [], activeTopic: raw.activeTopic || null, dueCount, repeatWords, updatedAt: ts, teacherCompleted: Array.isArray(raw.teacherCompleted) ? raw.teacherCompleted : [], ...(config.scores ? { scores: cleanScores(raw.scores, config.topicCount) } : {}) },
       dictationPractice: dictationPractice.topics, dictationTeacherDone: dictationPractice.teacherDone
     };
   }));
