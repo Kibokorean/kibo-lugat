@@ -10637,6 +10637,7 @@ Object.values(COURSES).forEach(c=>{try{window[c.progress].render();}catch(e){}})
 #kjProblem p{max-width:440px;margin:0;font-size:17px;color:#e8eeff}
 #kjRoom header button{padding:0 14px}
 #kjRoom button[aria-pressed=true]{border-color:#ffd54a;background:#ffd54a;color:#231a00}
+#kjRoom button.kj-back{border-color:#ffd54a;background:#ffd54a;color:#231a00}
 #kjRoom .kj-count{display:inline-block;min-width:20px;margin-left:7px;padding:1px 5px;border-radius:10px;background:#ff5a5f;color:#240305;font-size:13px;line-height:1.4;text-align:center}
 #kjRoom .kj-count[hidden],#kjNote[hidden]{display:none}
 #kjNote{padding:8px 16px;background:#1a2443;text-align:center}
@@ -10655,7 +10656,7 @@ Object.values(COURSES).forEach(c=>{try{window[c.progress].render();}catch(e){}})
 #kjRoomChat input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #41507c;border-radius:12px;background:#0b1020;color:#fff;font:inherit;font-size:16px}
 #kjRoomChat input:focus-visible{outline:3px solid #ffd54a;outline-offset:1px}
 @media(max-width:760px){
- #kjRoom header{gap:8px;padding-inline:8px}#kjRoom header b{display:none}#kjRoom header button{flex:1 1 auto;padding:0 8px;font-size:14px}
+ #kjRoom header{flex-wrap:wrap;gap:8px;padding-inline:8px}#kjRoom header b{display:none}#kjRoom header button{flex:1 1 auto;padding:0 8px;font-size:14px}
  #kjBody{flex-direction:column}#kjRoomChat{flex:0 0 52%;border-left:0;border-top:1px solid #2a3762}
 }
 /* to'liq ekran: tugmalar chetdagi bitta belgi ostiga yig'iladi, dars butun ekranni egallaydi */
@@ -10769,12 +10770,12 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
  let room=null,token='';
  const shell=el('div');shell.id='kjRoom';shell.hidden=true;shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','Jonli dars');
  const head=el('header'),leave=btn('','',()=>close('Darsdan chiqdingiz. Qaytish uchun tugmani yana bosing.',true));
- const ask=btn('Savolim bor','',question),talk=btn('Chat','',()=>showChat(side.hidden)),count=el('span','kj-count');count.hidden=true;talk.append(count);
+ const ask=btn('Savolim bor','',question),part=btn('Qatnashmayman','',skip),talk=btn('Chat','',()=>showChat(side.hidden)),count=el('span','kj-count');count.hidden=true;talk.append(count);
  ask.setAttribute('aria-pressed','false');talk.setAttribute('aria-expanded','false');talk.setAttribute('aria-controls','kjRoomChat');
  const label=(b,long,short)=>{b.setAttribute('aria-label',long);b.replaceChildren(el('span','kj-long',long),el('span','kj-short',short));};
  const full=btn('To‘liq ekran','',()=>setFull(!shell.classList.contains('kj-full'))),menu=btn('☰','',()=>openMenu(!shell.classList.contains('kj-open')));
  label(leave,'Darsdan chiqish','Chiqish');menu.id='kjMenu';menu.setAttribute('aria-label','Dars tugmalari');menu.setAttribute('aria-expanded','false');
- head.append(el('b','','Jonli dars'),ask,talk,full,leave);
+ head.append(el('b','','Jonli dars'),ask,part,talk,full,leave);
  const note=el('div');note.id='kjNote';note.hidden=true;note.setAttribute('role','status');
  const turn=el('div','','Navbat sizga keldi. Mikrofoningizni yoqing.');turn.id='kjTurn';turn.hidden=true;turn.setAttribute('role','alert');
  const frame=el('div');frame.id='kjFrame';const problem=el('div');problem.id='kjProblem';problem.hidden=true;frame.append(problem);
@@ -10817,6 +10818,14 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
   ask.disabled=false;
  }
  function markQuestion(on){ask.setAttribute('aria-pressed',String(on));ask.textContent=on?'Savol yuborildi':'Savolim bor';}
+ // Navbatda qatnashmaslik: o'qituvchi navbat bilan chaqirganda bu o'quvchi o'tkazib yuboriladi.
+ async function skip(){
+  openMenu(false);const r=room;if(!r||part.disabled)return;const on=!part.classList.contains('kj-back');part.disabled=true;
+  try{await call('setLiveSkip',{lessonId:r.d.lessonId,on});if(room===r){markSkip(on);tellNote(on?'Navbatdan chiqdingiz. Qaytish uchun “Qatnashaman” ni bosing.':'Navbatning oxiriga qo‘shildingiz.');}}
+  catch(e){console.warn('Navbat',e);if(room===r)tellNote(why(e,'Yuborilmadi. Qayta bosing.'));}
+  part.disabled=false;
+ }
+ function markSkip(on){part.classList.toggle('kj-back',on);part.textContent=on?'Qatnashaman':'Qatnashmayman';}
  // Telefonda klaviatura ochilganda yozish maydoni uning ostida qolmasin.
  if(window.visualViewport){const fit=()=>{const v=visualViewport,small=!shell.hidden&&v.scale===1&&innerHeight-v.height>80;shell.style.height=small?v.height+'px':'';shell.style.top=small?v.offsetTop+'px':'';shell.style.bottom=small?'auto':'';};visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
 
@@ -10832,9 +10841,9 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
  function open(d){
   const f=document.createElement('iframe');f.title='Zoom dars';f.allow='microphone; camera; display-capture; autoplay; fullscreen; screen-wake-lock';f.src='dars.html';
   room={d,f,inside:false,timer:setInterval(ping,PING),lock:null,stop:null};
-  frame.append(f);problem.hidden=true;turn.hidden=true;shell.hidden=false;document.documentElement.style.overflow='hidden';markQuestion(false);tellNote('');showChat(false);roomChat.open(d.lessonId,false);paint();leave.focus({preventScroll:true});
+  frame.append(f);problem.hidden=true;turn.hidden=true;shell.hidden=false;document.documentElement.style.overflow='hidden';markQuestion(false);markSkip(false);tellNote('');showChat(false);roomChat.open(d.lessonId,false);paint();leave.focus({preventScroll:true});
   room.stop=db.doc('kiboLiveLessons/'+d.lessonId+'/students/'+d.uid).onSnapshot(s=>{
-   const now=s.exists&&s.data().turn==='now';markQuestion(s.exists&&!!s.data().question);if(now&&turn.hidden&&navigator.vibrate)navigator.vibrate(300);turn.hidden=!now;markMenu();if(now)tellNote('');
+   const now=s.exists&&s.data().turn==='now';markQuestion(s.exists&&!!s.data().question);markSkip(s.exists&&!!s.data().skip);if(now&&turn.hidden&&navigator.vibrate)navigator.vibrate(300);turn.hidden=!now;markMenu();if(now)tellNote('');
   },e=>console.warn('Navbat',e));
   wake();
  }
@@ -10903,8 +10912,9 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
  function draw(){
   if(!shown)return;
   const all=[...students.values()].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'uz')),here=all.filter(inside),away=all.filter(x=>!inside(x));
-  const now=all.find(x=>x.turn==='now'),next=here.filter(x=>x.turn==='waiting').sort((a,b)=>Number(a.firstJoinAt)-Number(b.firstJoinAt))[0];
-  const text=el('p','',now?'Hozir navbat':here.length?(next?'Navbat hali berilmagan':'Darsdagilarning hammasi qatnashdi. Yana so‘rash uchun navbatni boshidan boshlang.'):'Darsda hali o‘quvchi yo‘q');if(now)text.append(el('b','',nameOf(now)+(inside(now)?'':' (darsdan chiqib ketdi)')));
+  const now=all.find(x=>x.turn==='now'),place=x=>Number(x.queueAt||x.firstJoinAt),
+   queue=here.filter(x=>x.turn==='waiting'&&!x.skip).sort((a,b)=>place(a)-place(b)),next=queue[0],skipped=here.filter(x=>x.skip).length;
+  const text=el('p','',now?'Hozir navbat':here.length?(next?'Navbat hali berilmagan':skipped?'Navbatda kutayotgan o‘quvchi qolmadi. Qatnashmayapti: '+skipped+'.':'Darsdagilarning hammasi qatnashdi. Yana so‘rash uchun navbatni boshidan boshlang.'):'Darsda hali o‘quvchi yo‘q');if(now)text.append(el('b','',nameOf(now)+(inside(now)?'':' (darsdan chiqib ketdi)')));
   const parts=[text];
   if(now){const b=btn('Qatnashdi','kj-second',()=>act('done',now.uid));b.disabled=busy;parts.push(b);}
   if(next){const b=btn('Keyingi: '+nameOf(next),'kt-main',()=>act('give',next.uid));b.disabled=busy;parts.push(b);}
@@ -10912,13 +10922,13 @@ body.night #ktLive#ktLive .kt-main{color:#10204a!important}
   $('kjQuestions').replaceChildren(...here.filter(x=>x.question).sort((a,b)=>a.question-b.question).map(x=>{
    const r=el('div','kj-ask'),p=el('p'),a=btn('So‘z berish','',()=>act('give',x.uid)),b=btn('Javob berildi','',()=>answered(x.uid));p.append(el('b','',nameOf(x)+'ning'),' savoli bor, '+clock(x.question));
    a.setAttribute('aria-label','So‘z berish: '+nameOf(x));b.setAttribute('aria-label','Javob berildi: '+nameOf(x));a.disabled=b.disabled=busy;r.append(p,a,b);return r;}));
-  $('kjStats').replaceChildren(...[['Darsda',here.length],['Yo‘q',away.length],['Qatnashdi',all.filter(x=>x.turn==='done').length],['Navbat kutmoqda',here.filter(x=>x.turn==='waiting').length]].map(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));return d;}));
+  $('kjStats').replaceChildren(...[['Darsda',here.length],['Yo‘q',away.length],['Qatnashdi',all.filter(x=>x.turn==='done').length],['Navbat kutmoqda',queue.length]].map(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));return d;}));
   const row=x=>{
    const on=inside(x),r=el('div','kj-row'+(x.turn==='now'?' kj-turn':'')),a=el('div'),b=el('div'),c=el('div');
    a.append(el('b','',nameOf(x)));if(x.name&&x.email)a.append(el('small','',x.email));
    b.append(pill(on?'Darsda':'Yo‘q',on),el('br'),el('small','',on?clock(x.firstJoinAt)+' da keldi, '+minutes(x)+' daqiqa':x.firstJoinAt?clock(x.state==='in'?x.seenAt:x.leftAt)+' da chiqib ketdi, '+minutes(x)+' daqiqa bo‘ldi':'Hali kelmadi'));
-   const label=x.turn==='now'?'Hozir navbatda':x.turn==='done'?'Qatnashdi'+(x.turnCount>1?' ('+x.turnCount+' marta)':''):'Hali qatnashmadi';c.append(el('small','',label));
-   if(x.turn==='done'||(on&&x.turn==='waiting')){const t=x.turn==='done'?btn('Qaytarish','',()=>act('waiting',x.uid)):btn('Navbat berish','',()=>act('give',x.uid));t.setAttribute('aria-label',t.textContent+': '+nameOf(x));t.disabled=busy;c.append(t);}
+   const label=x.turn==='now'?'Hozir navbatda':x.turn==='done'?'Qatnashdi'+(x.turnCount>1?' ('+x.turnCount+' marta)':''):on&&!x.skip?'Navbatda '+(queue.indexOf(x)+1)+'-o‘rinda'+(x.turnCount?', oldin qatnashgan':''):'Hali qatnashmadi';if(on&&x.skip&&x.turn!=='now')c.append(pill('Qatnashmayman dedi'),el('br'));c.append(el('small','',label));
+   if(!(on&&x.skip)&&(x.turn==='done'||(on&&x.turn==='waiting'))){const t=x.turn==='done'?btn('Qaytarish','',()=>act('waiting',x.uid)):btn('Navbat berish','',()=>act('give',x.uid));t.setAttribute('aria-label',t.textContent+': '+nameOf(x));t.disabled=busy;c.append(t);}
    r.append(a,b,c);return r;
   };
   const list=[];

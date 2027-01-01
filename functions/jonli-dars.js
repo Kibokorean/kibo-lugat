@@ -217,12 +217,14 @@ exports.setLiveTurn = onCall(async (request) => {
     if (!cur?.active || cur.lessonId !== lessonId) throw new HttpsError("failed-precondition", "Bu dars tugagan.");
     const now = Date.now();
     if (action === "reset") {
-      (await tx.get(students)).forEach((s) => tx.update(s.ref, { turn: "waiting" }));
+      (await tx.get(students)).forEach((s) => tx.update(s.ref, { turn: "waiting", queueAt: 0 }));
       return;
     }
     const active = await tx.get(students.where("turn", "==", "now")), target = await tx.get(students.doc(uid));
     if (!target.exists) throw new HttpsError("not-found", "O'quvchi ro'yxatda yo'q.");
     if (action === "give") {
+      // O'quvchi shu onda "Qatnashmayman" ni bosgan bo'lishi mumkin. Savol bergan bo'lsa, unga so'z berish mumkin.
+      if (target.data().skip && !target.data().question) throw new HttpsError("failed-precondition", "Bu o'quvchi hozir navbatda qatnashmayapti.");
       // Navbat bir vaqtda bitta o'quvchida bo'ladi; oldingisi qatnashdi deb belgilanadi.
       active.forEach((s) => { if (s.id !== uid) tx.update(s.ref, { turn: "done" }); });
       if (target.data().turn !== "now") tx.update(target.ref, { turn: "now", turnAt: now, question: 0, turnCount: Number(target.data().turnCount || 0) + 1 });
@@ -248,6 +250,24 @@ exports.setLiveQuestion = onCall(async (request) => {
     if (!snap.exists || (on && snap.data().state !== "in")) throw new HttpsError("failed-precondition", "Avval darsga kiring.");
     // Qayta bosish savol navbatidagi o'rnini o'zgartirmaydi.
     if (on !== !!snap.data().question) tx.update(ref, { question: on ? Date.now() : 0 });
+  });
+  return { ok: true };
+});
+
+// "Qatnashmayman": o'quvchi navbatdan chiqadi. "Qatnashaman" bossa, navbatning oxiriga qo'shiladi.
+exports.setLiveSkip = onCall(async (request) => {
+  const uid = needUser(request), db = getFirestore(), lessonId = idOf(request.data?.lessonId);
+  const on = request.data?.on === true, ref = studentRef(db, lessonId, uid);
+  await db.runTransaction(async (tx) => {
+    const [curSnap, snap] = await tx.getAll(currentRef(db), ref), d = snap.data();
+    if (!curSnap.data()?.active || curSnap.data().lessonId !== lessonId) throw new HttpsError("failed-precondition", "Bu dars tugagan.");
+    if (d?.state !== "in") throw new HttpsError("failed-precondition", "Avval darsga kiring.");
+    // Takror bosish navbatdagi o'rinni o'zgartirmaydi.
+    if (on === !!d.skip) return;
+    const patch = { skip: on };
+    if (on && d.turn === "now") Object.assign(patch, { turn: "waiting", turnCount: Math.max(0, Number(d.turnCount || 0) - 1) });
+    if (!on) Object.assign(patch, { queueAt: Date.now(), ...(d.turn === "now" ? {} : { turn: "waiting" }) });
+    tx.update(ref, patch);
   });
   return { ok: true };
 });
