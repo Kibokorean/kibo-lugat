@@ -547,7 +547,7 @@ exports.reviewYonsei3Submission = onCall(async (request) => {
 });
 
 
-const { readReviewEntries } = require("./review-store");
+const { readReviewEntries, REVIEW_PREFIX, dueNow } = require("./review-store");
 // Teacher-only paginated student statistics. Admin SDK reads bypass client rules;
 // the callable still enforces the active teacher profile and returns only summary fields.
 exports.getTeacherStudentStats = onCall(async (request) => {
@@ -688,14 +688,10 @@ exports.getStudentCourseProgress = onCall(async (request) => {
   };
 });
 // O'qituvchiga: kursning bugun va undan oldin takrorlanishi kerak bo'lgan so'zlari. Kelajakdagilar qo'shilmaydi.
-// due - o'quvchining o'z vaqtidagi kun boshlanishi, shuning uchun due <= hozir "bugun yoki oldinroq" degani.
-const REVIEW_PREFIX = { kiboKorean1: "KIBO Korean 1 ·", kiboKorean2: "KIBO Korean 2 ·", yonsei3: "Foundation · Yonsei 3 ·",
-  yonsei4: "Foundation · Yonsei 4 ·", yonsei5: "Foundation · Yonsei 5 ·", topikSoz: "TOPIK II so‘zlari ·" };
 async function dueReview(userSnap, courseKey) {
-  const prefix = REVIEW_PREFIX[courseKey], now = Date.now();
-  if (!prefix || !userSnap.exists) return { dueCount: 0, repeatWords: [] };
+  if (!REVIEW_PREFIX[courseKey] || !userSnap.exists) return { dueCount: 0, repeatWords: [] };
   try {
-    const due = (await readReviewEntries(userSnap)).filter((w) => w.ko && Number(w.due) > 0 && Number(w.due) <= now && String(w.sectionTitle || "").startsWith(prefix))
+    const due = dueNow(await readReviewEntries(userSnap), [courseKey])
       .sort((a, b) => Number(a.due) - Number(b.due));
     return { dueCount: due.length, repeatWords: due.slice(0, 300).map((w) => {
       const title = String(w.sectionTitle);

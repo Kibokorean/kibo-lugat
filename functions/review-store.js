@@ -32,4 +32,13 @@ async function readReviewEntries(doc) {
   }
   return [...best.values()];
 }
-module.exports = { readReviewEntries };
+const REVIEW_PREFIX = { kiboKorean1: "KIBO Korean 1 ·", kiboKorean2: "KIBO Korean 2 ·", yonsei3: "Foundation · Yonsei 3 ·",
+  yonsei4: "Foundation · Yonsei 4 ·", yonsei5: "Foundation · Yonsei 5 ·", topikSoz: "TOPIK II so‘zlari ·" };
+// Shu kurslarning bugun va undan oldin takrorlanishi kerak bo'lgan so'zlari.
+// due - o'quvchining o'z vaqtidagi kun boshlanishi, shuning uchun due <= hozir "bugun yoki oldinroq" degani.
+function dueNow(entries, courses) {
+  const now = Date.now(), prefixes = courses.map((c) => REVIEW_PREFIX[c]).filter(Boolean);
+  return entries.filter((w) => w.ko && Number(w.due) > 0 && Number(w.due) <= now && prefixes.some((p) => String(w.sectionTitle || "").startsWith(p)));
+}
+
+module.exports = { readReviewEntries, REVIEW_PREFIX, dueNow };

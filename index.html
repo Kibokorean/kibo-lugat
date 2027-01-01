@@ -2080,6 +2080,7 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#y5TopicCatalog,#
 <div class="kt-tabs" role="tablist" aria-label="Kabinet bo‘limlari">
   <button type="button" role="tab" id="ktTabStudents" aria-controls="ktStudents" aria-selected="true">O‘quvchilar</button>
   <button type="button" role="tab" id="ktTabGroups" aria-controls="ktGroups" aria-selected="false" tabindex="-1">Guruhlar</button>
+  <button type="button" role="tab" id="ktTabReview" aria-controls="ktReview" aria-selected="false" tabindex="-1">Takrorlash</button>
   <button type="button" role="tab" id="ktTabLive" aria-controls="ktLive" aria-selected="false" tabindex="-1">Jonli dars</button>
   <button type="button" role="tab" id="ktTabDictation" aria-controls="ktDictation" aria-selected="false" tabindex="-1">Diktant</button>
   <button type="button" role="tab" id="ktTabExam" aria-controls="ktExam" aria-selected="false" tabindex="-1">Imtihon</button>
@@ -2119,6 +2120,12 @@ body.night :is(#k1TopicCatalog,#kcTopicCatalog,#y4TopicCatalog,#y5TopicCatalog,#
   </form>
   <p id="kgStatus" class="kibo-teacher-muted" role="status" aria-live="polite"></p>
   <div id="kgList" class="kt-list"></div>
+</div>
+
+<div role="tabpanel" id="ktReview" aria-labelledby="ktTabReview" hidden>
+  <div class="kt-title"><div><h2>Takrorlash</h2><p class="kibo-teacher-muted">Bugun va bugundan oldin takrorlanishi kerak bo‘lgan so‘zlar soni, guruhning hamma kurslari bo‘yicha birga.</p></div><button type="button" class="kt-ghost" id="krRefresh">Yangilash ↻</button></div>
+  <p id="krStatus" class="kibo-teacher-muted" role="status" aria-live="polite"></p>
+  <div id="krList" class="kt-list"></div>
 </div>
 
 <div role="tabpanel" id="ktLive" aria-labelledby="ktTabLive" hidden>
@@ -11156,7 +11163,10 @@ body.night .kg-status.is-green{background:#0f3d29;color:#7be5b0}body.night .kg-s
 #kiboStatsView #kgBoard .kibo-my-rank{display:block}
 .kg-parts{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.55}
 .kg-rules{margin-top:18px;color:var(--text);font-size:14px;line-height:1.6}.kg-rules summary{padding:10px 0;font-weight:700;cursor:pointer}.kg-rules ul{margin:0;padding-left:20px}
-@media(min-width:761px){#kiboTeacherView .kt-tabs{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:761px){#kiboTeacherView .kt-tabs{grid-template-columns:repeat(7,auto)}}
+@media(min-width:761px) and (max-width:1100px){#kiboTeacherView .kt-tabs{display:flex;overflow-x:auto;scrollbar-width:none}.kt-tabs button{flex:1 0 auto;padding-inline:12px!important}}
+.kr-list{list-style:none;margin:10px 0 0;padding:0}.kr-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kr-list li:last-child{border:0}.kr-list span{min-width:0;overflow-wrap:anywhere}.kr-list b{flex:none;font-size:18px;font-variant-numeric:tabular-nums}.kr-list .is-zero{color:var(--muted);font-weight:600}
 @media(max-width:760px){.kg-table{font-size:13px}.kg-table :is(th,td){padding:9px 5px}}
 body.night #ktGroups#ktGroups .kt-main{color:#10204a!important}
 body.night #kgStart{color-scheme:dark}
@@ -11180,21 +11190,18 @@ body.night #kgStart{color-scheme:dark}
   if(v)tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===tab));else tab.classList.remove('active');
   if(title)title.textContent=v?'Guruh reytingi':plainTitle;if(lead)lead.textContent=v?(teacher?'O‘quvchi bu yerda faqat o‘z guruhini ko‘radi':'Faqat sizning guruhingizdagi o‘quvchilar'):plainLead;
  }
- const reviewSum=r=>r.onTime*points.onTime+r.late*points.late+r.overdue*points.overdue;
  function drawBoard(){
   board.innerHTML='';const g=mine.find(x=>x.id===chosen)||mine[0];if(!g)return;chosen=g.id;
   if(mine.length>1){const box=el('div','kg-names');box.setAttribute('role','group');box.setAttribute('aria-label','Guruh');mine.forEach(x=>{const b=el('button','',x.name);b.type='button';b.setAttribute('aria-pressed',String(x===g));b.addEventListener('click',()=>{chosen=x.id;drawBoard();});box.append(b);});board.append(box);}
   const me=g.rows.find(r=>r.me),card=el('div','kibo-my-rank');
-  if(me){card.append(g.name+': '+me.place+'-o‘rin · '+num(me.total)+' ball');
-   card.append(el('span','kg-parts','Tugatilgan darslar: '+me.lessons+' ta, '+signed(me.lessons*points.lesson)+' ball. Birinchilik uchun: '+signed(me.bonus)+' ball.'));
-   card.append(el('span','kg-parts','Takrorlangan mavzular: o‘z vaqtida '+me.onTime+' ta, kechikib '+me.late+' ta. Kuni o‘tib ketgan: '+me.overdue+' ta. Jami '+signed(reviewSum(me))+' ball.'),el('span','kg-parts','Jonli darslar: '+me.live+' ta, '+signed(me.live*points.live)+' ball.'));if(points.test)card.append(el('span','kg-parts','Mashq testlari: '+me.tests+' ta, '+signed(me.testPoints)+' ball.'));}
+  if(me)card.append(g.name+': '+me.place+'-o‘rin · '+num(me.total)+' ball');
   if(!me)card.append(g.name+': '+g.rows.length+' ta o‘quvchi');
   board.append(card);
   const list=el('div','kibo-leaderboard');
   g.rows.forEach(r=>{
    const row=el('div','kibo-leader-row'+(r.me?' is-me':'')),photo=/^(data:image\/|https:)/.test(r.photoURL),ava=el(photo?'img':'div','kibo-leader-avatar');
    if(photo){ava.src=r.photoURL;ava.alt='';}else ava.textContent=[...r.name.trim()][0]?.toUpperCase()||'K';
-   const name=el('div');name.append(el('div','kibo-leader-name',r.name),el('div','kibo-leader-sub',r.lessons+' ta dars: '+signed(r.lessons*points.lesson+r.bonus)+' · takrorlash: '+signed(reviewSum(r))+(r.live?' · jonli dars: '+signed(r.live*points.live):'')+(r.testPoints?' · mashq testi: '+signed(r.testPoints):'')));
+   const name=el('div');name.append(el('div','kibo-leader-name',r.name));
    row.append(el('div','kibo-leader-place',['🥇','🥈','🥉'][r.place-1]||String(r.place)),ava,name,el('div','kibo-leader-count',num(r.total)+' ball'));list.append(row);
   });
   board.append(list);
@@ -11364,6 +11371,37 @@ body.night #kgStart{color-scheme:dark}
   try{const r=(await callable('saveTeacherGroup')({groupId:editing||null,name,members:[...picked],emails:waiting,startAt:v?new Date(v+'T00:00:00').getTime():null})).data;opened=r.id;if(!editing)wide=r.id;closeForm();await load();say('Saqlandi: “'+name+'”, '+r.members+' ta o‘quvchi'+(r.pending?', yana '+r.pending+' tasi saytga kirishi bilan qo‘shiladi':'')+'.');}
   catch(x){say('Saqlanmadi: '+why(x),true);}finally{b.disabled=false;}
  });
+ /* ---------- O'qituvchi: takrorlash, guruh bo'yicha ---------- */
+ let krTurn=0,krOpen='',krFor='';
+ const krSay=(t,bad)=>{const s=$('krStatus');s.textContent=t;s.style.color=bad?'var(--kt-bad)':'';};
+ const krClear=()=>{krTurn++;krOpen=krFor='';$('krList').replaceChildren();krSay('');};
+ async function krFill(g,body){
+  const n=krTurn,wait=el('p','kibo-teacher-muted','Hisoblanmoqda…');body.replaceChildren(wait);
+  try{
+   const d=(await callable('getGroupReviewDue')({groupId:g.id})).data;if(n!==krTurn)return;
+   if(!g.members.length){wait.textContent='Guruhdagi o‘quvchilar hali saytga kirmagan.';return;}
+   if(!d.courses.length){wait.textContent='Bu guruhga so‘zlari takrorlanadigan kurs ochilmagan. Guruhlar bo‘limida guruhni bosib, kerakli kursni oching.';return;}
+   wait.textContent='Hisobga kirgan kurslar: '+d.courses.map(c=>LABELS[c]||c).join(', ')+'.';
+   const ul=el('ul','kr-list');d.rows.forEach(r=>{const li=el('li');li.append(el('span','',r.name),el('b',r.due?'':'is-zero',r.due===null?'noma’lum':String(r.due)));ul.append(li);});body.append(ul);
+  }catch(e){if(n===krTurn){console.warn('Guruh takrorlashi',e);wait.textContent='Yuklanmadi: '+why(e);}}
+ }
+ async function krLoad(){
+  const n=++krTurn,id=uid();if(!id)return;krFor=id;krSay('Guruhlar yuklanmoqda…');
+  try{
+   const list=(await callable('getTeacherGroups')({})).data.groups;if(n!==krTurn||uid()!==id)return;
+   const box=$('krList');box.replaceChildren();
+   list.forEach(g=>{
+    const row=el('button','kt-row kg-row'),t=el('span'),body=el('div','kg-body'),arrow=el('span','kt-arrow');row.type='button';body.hidden=true;row.setAttribute('aria-expanded','false');arrow.setAttribute('aria-hidden','true');
+    t.append(el('b','',g.name));row.append(t,el('small','',g.members.length+' ta o‘quvchi'),arrow);
+    const toggle=()=>{const open=body.hidden;body.hidden=!open;row.setAttribute('aria-expanded',String(open));if(open){krOpen=g.id;krFill(g,body);}else if(krOpen===g.id)krOpen='';};
+    row.addEventListener('click',toggle);box.append(row,body);if(krOpen===g.id)toggle();
+   });
+   krSay(list.length?'O‘quvchilarni ko‘rish uchun guruhni bosing.':'Hali guruh yo‘q. Guruhlar bo‘limida guruh oching.');
+  }catch(e){if(n===krTurn){krFor='';console.error('Takrorlash guruhlari',e);krSay('Guruhlar yuklanmadi: '+why(e),true);}}
+ }
+ /* bo'lim har ochilganda son yangilanadi */
+ $('krRefresh').addEventListener('click',krLoad);$('ktTabReview').addEventListener('click',krLoad);
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&uid()&&krFor!==uid())krLoad();}).observe($('ktReview'));
  let loaded='';new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&uid()&&loaded!==uid()){loaded=uid();load();}}).observe(panel);
  watch();
  /* Emaili guruhga oldindan yozilgan o'quvchi birinchi kirganda guruhga qo'shiladi; qurilmada har bir hisob uchun bir marta so'raladi */
@@ -11372,7 +11410,7 @@ body.night #kgStart{color-scheme:dark}
   try{const d=(await callable('joinInvitedGroups')({})).data;try{localStorage.setItem(key,'1');}catch(e){}if(d.joined&&uid()===u.uid){window.kiboReloadCourseAccess?.();if($('kiboStatsView')?.style.display==='block')refresh();}}catch(e){console.warn('Taklif tekshirilmadi',e);}
  }
  /* hisob almashsa, oldingi o'quvchining guruhi ko'rinib qolmasin */
- function watch(){try{let last=null;firebase.auth().onAuthStateChanged(u=>{const id=u?u.uid:'';if(last!==null&&last!==id){ask++;turn++;mine=[];teacher='';groups=[];students=[];loaded=opened=wide='';if(tab)tab.hidden=true;if(on)back();if(panel){closeForm();$('kgList').innerHTML='';say('');}}last=id;if(u)invited(u);if(id&&$('kiboStatsView')?.style.display==='block')refresh();});}catch(e){}}
+ function watch(){try{let last=null;firebase.auth().onAuthStateChanged(u=>{const id=u?u.uid:'';if(last!==null&&last!==id){ask++;turn++;mine=[];teacher='';groups=[];students=[];loaded=opened=wide='';if(tab)tab.hidden=true;if(on)back();if(panel){krClear();closeForm();$('kgList').innerHTML='';say('');}}last=id;if(u)invited(u);if(id&&$('kiboStatsView')?.style.display==='block')refresh();});}catch(e){}}
 })();
 </script>
 <!-- KIBO GURUHLAR: oxiri -->

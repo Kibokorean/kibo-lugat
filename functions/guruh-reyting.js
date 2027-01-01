@@ -5,7 +5,7 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
-const { readReviewEntries } = require("./review-store");
+const { readReviewEntries, REVIEW_PREFIX, dueNow } = require("./review-store");
 const { readStudentNames } = require("./student-name");
 const { COMPLETED_STATUSES } = require("./diktant");
 const { testPoints, MAX_POINTS } = require("./mashq-test");
@@ -117,7 +117,11 @@ async function readStudent(db, uid, user, saved) {
   const reviewChanged = old.v !== 1 || old.stamp !== stamp;
   if (!changed.length && !reviewChanged) return data;
   await Promise.all(changed.map(async (c) => { data.lessons[c] = await readLessons(db, uid, c); }));
-  if (reviewChanged) data.reviews = user.exists ? summarizeReviews(await readReviewEntries(await user.ref.get())) : {};
+  if (reviewChanged) {
+    try { data.reviews = user.exists ? summarizeReviews(await readReviewEntries(await user.ref.get())) : {}; }
+    // Bitta o'quvchining yozuvi o'qilmasa, butun guruh reytingi to'xtamaydi: oldingi hisob qoladi, keyingi safar qayta o'qiladi.
+    catch (e) { console.error("Takrorlash yozuvi o'qilmadi", uid, e); return data; }
+  }
   await saved.ref.set({ v: 1, stamp, counts: Object.fromEntries(COURSES.map((c, i) => [c, counts[i]])), data: JSON.stringify(data), updatedAt: Date.now() });
   return data;
 }
@@ -269,6 +273,33 @@ exports.getGroupRanking = onCall(options, async (request) => {
   })));
   groups.sort((a, b) => a.name.localeCompare(b.name, "uz"));
   return { points: POINTS, groups, ...(teacher ? { statusRules: STATUS_RULES } : {}) };
+});
+
+// O'qituvchi: guruhdagi har bir o'quvchining bugun va undan oldin takrorlanishi kerak bo'lgan so'zlari soni,
+// guruhning hamma kurslari bo'yicha birga. Guruh kursi - guruhga ochilgan yoki hamma a'zosida ochiq kurs.
+exports.getGroupReviewDue = onCall(options, async (request) => {
+  await needTeacher(request);
+  const db = getFirestore(), doc = await groupsRef(db).doc(idOf(request.data?.groupId)).get();
+  if (!doc.exists) throw new HttpsError("not-found", "Guruh topilmadi.");
+  const g = doc.data(), uids = g.members || [];
+  if (!uids.length) return { courses: [], rows: [] };
+  const access = (await db.getAll(...uids.map((u) => accessRef(db, u)))).map((d) => d.data() || {});
+  const courses = ACCESS_KEYS.filter((c) => REVIEW_PREFIX[c] && ((g.courses || []).includes(c) || access.every((a) => a[c] === true)));
+  if (!courses.length) return { courses, rows: [] };
+  const names = await readStudentNames(db, uids), rows = [];
+  // Takrorlash yozuvi katta bo'lishi mumkin, shuning uchun beshtadan o'qiladi.
+  for (let i = 0; i < uids.length; i += 5) {
+    rows.push(...await Promise.all(uids.slice(i, i + 5).map(async (uid) => {
+      const row = { uid, name: names.get(uid) || "KIBO o‘quvchisi", due: null };
+      try {
+        const user = await db.collection("users").doc(uid).get();
+        row.due = user.exists ? dueNow(await readReviewEntries(user), courses).length : 0;
+      } catch (e) { console.error("Takrorlash yozuvi o'qilmadi", uid, e); }
+      return row;
+    })));
+  }
+  rows.sort((a, b) => (b.due ?? -1) - (a.due ?? -1) || a.name.localeCompare(b.name, "uz"));
+  return { courses, rows };
 });
 
 // ---------- Guruh a'zolari va guruh orqali beriladigan ruxsatlar ----------
