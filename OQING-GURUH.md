@@ -50,14 +50,15 @@ O'qituvchi panelida guruhni ochsangiz, har bir o'quvchining yonida rangi va saba
 ## Ballar
 | Nima uchun | Ball |
 |---|---|
-| Yonsei 3, 4, 5 da to'liq tugatilgan har bir dars | +30 |
+| Yonsei 3 va 4 da to'liq tugatilgan har bir dars | +30 |
 | Shu darsni guruhda birinchi tugatgan | yana +30, keyingisi +29, ... 30-o'quvchi +1 |
 | Mavzuni takrorlash kunida to'liq takrorlash | +10 |
 | Kechikib takrorlash | +5 |
 | Kuni o'tib ketgan, hali takrorlanmagan mavzu | -10 |
 | Jonli darsda 30 daqiqadan ko'p qatnashish, har bir dars uchun | +10 |
 
-- Takrorlash bali Yonsei 3, 4, 5 va "TOPIK II so'zlari" mavzulari uchun.
+- Takrorlash bali Yonsei 3, 4 va "TOPIK II so'zlari" mavzulari uchun.
+- Yonsei 5 uchun hech qanday ball berilmaydi ham, ayrilmaydi ham (dars, takrorlash, mashq testi).
 - -10 har kuni emas, mavzu uchun bir marta. O'quvchi mavzuni takrorlasa, -10 yo'qoladi va o'rniga +5 bo'ladi.
 - Mavzuning hamma so'zi takrorlanganda ball beriladi. Bitta so'zi kechiksa ham, mavzu kechikkan hisoblanadi.
 - Guruhga qo'shilgan o'quvchida eskidan qolib ketgan mavzular bo'lsa, minus bir kundan keyin qo'yiladi.

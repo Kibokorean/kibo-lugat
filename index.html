@@ -11206,13 +11206,13 @@ body.night #kgStart{color-scheme:dark}
   });
   board.append(list);
   const rules=el('details','kg-rules'),ul=el('ul');rules.append(el('summary','','Ballar qanday hisoblanadi?'),ul);
-  ['Yonsei 3, 4 va 5 da to‘liq tugatilgan har bir dars: '+signed(points.lesson)+' ball.',
+  ['Yonsei 3 va 4 da to‘liq tugatilgan har bir dars: '+signed(points.lesson)+' ball.',
    'Darsni guruhda birinchi tugatgan yana '+signed(points.firstBonus)+' ball oladi, ikkinchisi '+signed(points.firstBonus-1)+', keyingilari ham 1 balldan kamayib boradi.',
-   'Yonsei 3, 4, 5 va TOPIK II so‘zlaridagi mavzuni o‘z kunida to‘liq takrorlash: '+signed(points.onTime)+' ball.',
-   'Kuni o‘tib ketgan, hali takrorlanmagan har bir mavzu: '+signed(points.overdue)+' ball. Uni takrorlasangiz, minus o‘rniga '+signed(points.late)+' ball bo‘ladi.',
+   'Yonsei 3, 4 va TOPIK II so‘zlaridagi mavzuni o‘z kunida to‘liq takrorlash: '+signed(points.onTime)+' ball.',
+   'Shu kurslarda kuni o‘tib ketgan, hali takrorlanmagan har bir mavzu: '+signed(points.overdue)+' ball. Uni takrorlasangiz, minus o‘rniga '+signed(points.late)+' ball bo‘ladi.',
    'Jonli darsda '+points.liveMinutes+' daqiqadan ko‘p qatnashish: har bir dars uchun '+signed(points.live)+' ball. Darsga saytdan kiring.',
-   ...(points.test?['Mavzuning ixtiyoriy mashq testi: 100% uchun '+signed(points.test)+' ball, qolgani foizga qarab (80% uchun '+signed(Math.round(points.test*.8))+'). Birinchi urinish hisobga olinadi.']:[]),
-   'O‘qituvchi ochib bergan darslarga ball berilmaydi.'+(g.startAt?' Hisob '+day(g.startAt)+' dan boshlangan.':'')].forEach(t=>ul.append(el('li','',t)));
+   ...(points.test?['Yonsei 3 va 4 dagi ixtiyoriy mashq testi: 100% uchun '+signed(points.test)+' ball, qolgani foizga qarab (80% uchun '+signed(Math.round(points.test*.8))+'). Birinchi urinish hisobga olinadi.']:[]),
+   'Yonsei 5 uchun ball berilmaydi ham, ayrilmaydi ham. O‘qituvchi ochib bergan darslarga ham ball berilmaydi.'+(g.startAt?' Hisob '+day(g.startAt)+' dan boshlangan.':'')].forEach(t=>ul.append(el('li','',t)));
   board.append(rules);
  }
  async function refresh(){
@@ -11462,6 +11462,7 @@ body.night #mtBox{background:#0b1628}
  const uid=()=>{try{return firebase.auth().currentUser?.uid||'';}catch(e){return '';}};
  const why=e=>navigator.onLine===false?'Internet aloqasi yo‘q. Ulangach qayta urinib ko‘ring.':/not-found|internal|unavailable|deadline/.test(String(e.code||''))?'Server javob bermadi. Birozdan keyin qayta urinib ko‘ring.':(e.message||'Server javob bermadi.');
  let results={},owner='',asking='',now=null,turn=0,back=null;
+ const scored=key=>!key.startsWith('yonsei5'),worth=(key,r)=>scored(key)?r.points+' ball':'';   // Yonsei 5 testlari ballsiz
  const drafts=new Map();   // yopib qo'yilgan testda belgilangan javoblar, sahifa yangilanguncha
  const topicOf=p=>Number(($(p+'LessonEyebrow')?.textContent.match(/(\d+)-(?:MAVZU|DARS)\s*$/)||[])[1])||0;
 
@@ -11469,15 +11470,15 @@ body.night #mtBox{background:#0b1628}
  function drawStrip(key,p){
   const s=strips[key],n=topicOf(p),r=results[key+'_'+n],modal=$(p+'LessonModal');
   s.hidden=modal.hidden||!n||!$(p+'StageMemorize').hidden||!$(p+'StageTest').hidden;if(s.hidden)return;
-  s.querySelector('b').textContent=r?'Mashq testi: '+r.first+'%, '+r.points+' ball':'Mashq testi (ixtiyoriy)';
-  s.querySelector('span').textContent=r?'Ball birinchi urinishdan olingan. Mashq uchun istalgancha qayta ishlashingiz mumkin.':'Matn va grammatikadan 10 savol. 100% uchun guruh reytingida 10 ball.';
+  s.querySelector('b').textContent=r?'Mashq testi: '+[r.first+'%',worth(key,r)].filter(Boolean).join(', '):'Mashq testi (ixtiyoriy)';
+  s.querySelector('span').textContent=!scored(key)?(r?'Istalgancha qayta ishlashingiz mumkin.':'Matn va grammatikadan 10 savol. Bu testga ball berilmaydi, faqat mashq.'):r?'Ball birinchi urinishdan olingan. Mashq uchun istalgancha qayta ishlashingiz mumkin.':'Matn va grammatikadan 10 savol. 100% uchun guruh reytingida 10 ball.';
   s.querySelector('button').textContent=r?'Qayta ishlash':'Boshlash';
  }
  const drawStrips=()=>COURSES.forEach(([key,p])=>strips[key]&&drawStrip(key,p));
  /* ---------- Mavzular ro'yxatidagi natija ---------- */
  function drawBadges(){
   COURSES.forEach(([key,p])=>$(p+'TopicGrid')?.querySelectorAll('.kc-topic').forEach(card=>{
-   const r=results[key+'_'+Number(card.querySelector('.kc-topic-num')?.textContent)],copy=card.querySelector('.kc-topic-copy'),old=copy?.querySelector('.mt-badge'),t=r?'Mashq testi: '+r.first+'% · '+r.points+' ball':'';
+   const r=results[key+'_'+Number(card.querySelector('.kc-topic-num')?.textContent)],copy=card.querySelector('.kc-topic-copy'),old=copy?.querySelector('.mt-badge'),t=r?'Mashq testi: '+[r.first+'%',worth(key,r)].filter(Boolean).join(' · '):'';
    if(!copy||(old?.textContent||'')===t)return;old?.remove();if(t)copy.append(el('small','mt-badge',t));
   }));
  }
@@ -11506,7 +11507,7 @@ body.night #mtBox{background:#0b1628}
  }
  function quiz(qs,result){
   const t=now,form=el('form'),text=el('details','mt-text'),inner=el('div'),fields=[],saved=drafts.get(t.id)||[];form.noValidate=true;
-  form.append(el('p','mt-note',result?'Bu mavzudan '+result.first+'% va '+result.points+' ball olgansiz. Qayta ishlash ballni o‘zgartirmaydi, faqat mashq.':'Ball birinchi urinishdagi foizga qarab beriladi: 100% uchun 10 ball, 80% uchun 8 ball. Bu test ixtiyoriy, keyingi mavzu usiz ham ochiladi.'));
+  form.append(el('p','mt-note',!scored(t.key)?(result?'Birinchi urinishdagi natijangiz: '+result.first+'%. ':'')+'Bu testga ball berilmaydi, faqat mashq. Keyingi dars usiz ham ochiladi.':result?'Bu mavzudan '+result.first+'% va '+result.points+' ball olgansiz. Qayta ishlash ballni o‘zgartirmaydi, faqat mashq.':'Ball birinchi urinishdagi foizga qarab beriladi: 100% uchun 10 ball, 80% uchun 8 ball. Bu test ixtiyoriy, keyingi mavzu usiz ham ochiladi.'));
   inner.lang='ko';$(t.p+'ReadingText').querySelectorAll('p').forEach(x=>inner.append(x.cloneNode(true)));text.append(el('summary','','Matnni ko‘rish'),inner);form.append(text);
   qs.forEach((q,i)=>{
    if(!i||qs[i-1].type!==q.type)form.append(el('h3','',q.type==='T'?'Matn bo‘yicha savollar':'Grammatika: bo‘sh joyga mosini tanlang'));
@@ -11530,7 +11531,7 @@ body.night #mtBox{background:#0b1628}
    f.querySelectorAll('.mt-o').forEach((l,k)=>{l.querySelector('input').disabled=true;if(k===x.correct){l.classList.add('is-right');l.append(el('i','',k===a[i]?'To‘g‘ri':'To‘g‘ri javob'));}else if(k===a[i]){l.classList.add('is-wrong');l.append(el('i','','Xato'));}});
    f.append(el('p','mt-why',x.why));
   });
-  form.querySelector('.mt-note').replaceWith(el('p','mt-score',d.percent+'%, '+d.correct+' / '+d.total+' to‘g‘ri'),say(d.counted?'Siz '+d.result.points+' ball oldingiz. Guruhda bo‘lsangiz, u guruh reytingiga qo‘shiladi. Pastda har bir javobning izohi bor.':'Bu mashq uchun edi. Ballingiz birinchi urinishdan: '+d.result.first+'%, '+d.result.points+' ball.'));
+  form.querySelector('.mt-note').replaceWith(el('p','mt-score',d.percent+'%, '+d.correct+' / '+d.total+' to‘g‘ri'),say(!scored(now.key)?'Bu testga ball berilmaydi. Pastda har bir javobning izohi bor.':d.counted?'Siz '+d.result.points+' ball oldingiz. Guruhda bo‘lsangiz, u guruh reytingiga qo‘shiladi. Pastda har bir javobning izohi bor.':'Bu mashq uchun edi. Ballingiz birinchi urinishdan: '+d.result.first+'%, '+d.result.points+' ball.'));
   form.querySelectorAll('.mt-note[role=status]:last-of-type').forEach(x=>{if(/Tekshirilmoqda/.test(x.textContent))x.remove();});
   const foot=form.querySelector('.mt-foot'),again=el('button','mt-btn is-plain','Qayta ishlash'),out=el('button','mt-btn','Darsga qaytish');again.type=out.type='button';again.addEventListener('click',start);out.addEventListener('click',close);foot.replaceChildren(out,again);
   box.scrollTop=0;$('mtTitle').focus({preventScroll:true});

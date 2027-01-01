@@ -13,7 +13,9 @@ const MAX_POINTS = 10;   // 100% uchun; qolgani foizga qarab: 80% = 8 ball
 const testPoints = (result) => Math.round((Number(result?.first) || 0) * MAX_POINTS / 100);
 
 const resultsRef = (db, uid) => db.collection("kiboMashqTests").doc(uid);
-const publicResult = (r) => ({ first: r.first, best: r.best, points: testPoints(r) });
+// Ball beriladigan kurslar. Yonsei 5 dagi testlar faqat mashq.
+const isScored = (key) => !key.startsWith("yonsei5_");
+const publicResult = (r, key) => ({ first: r.first, best: r.best, points: isScored(key) ? testPoints(r) : 0 });
 
 function needUser(request) {
   if (!request.auth) throw new HttpsError("unauthenticated", "Avval hisobingizga kiring.");
@@ -41,13 +43,13 @@ async function readTopic(request) {
 // Hamma saqlangan natija: { yonsei3_1: { first, best, points } }.
 exports.getMashqResults = onCall(async (request) => {
   const uid = needUser(request), saved = (await resultsRef(getFirestore(), uid).get()).data()?.topics || {};
-  return { results: Object.fromEntries(Object.entries(saved).map(([k, r]) => [k, publicResult(r)])) };
+  return { results: Object.fromEntries(Object.entries(saved).map(([k, r]) => [k, publicResult(r, k)])) };
 });
 
 exports.getMashqTest = onCall(async (request) => {
   const { uid, db, key, questions } = await readTopic(request);
   const saved = (await resultsRef(db, uid).get()).data()?.topics?.[key];
-  return { questions: questions.map((x) => ({ type: x.t, text: x.q, options: x.o })), result: saved ? publicResult(saved) : null };
+  return { questions: questions.map((x) => ({ type: x.t, text: x.q, options: x.o })), result: saved ? publicResult(saved, key) : null };
 });
 
 exports.submitMashqTest = onCall(async (request) => {
@@ -64,11 +66,12 @@ exports.submitMashqTest = onCall(async (request) => {
     const next = old ? { ...old, best: Math.max(old.best, percent), tries: old.tries + 1, lastAt: now }
       : { first: percent, best: percent, tries: 1, firstAt: now, lastAt: now };
     tx.set(ref, { uid, topics: { [key]: next }, updatedAt: now }, { merge: true });
-    return { result: publicResult(next), counted: !old };
+    return { result: publicResult(next, key), counted: !old };
   });
   return { percent, correct, total: questions.length, counted, result,
     answers: questions.map((x) => ({ correct: x.a, why: x.e })) };
 });
 
 exports.testPoints = testPoints;
+exports.isScored = isScored;
 exports.MAX_POINTS = MAX_POINTS;

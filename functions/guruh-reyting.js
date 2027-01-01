@@ -8,7 +8,7 @@ const { getAuth } = require("firebase-admin/auth");
 const { readReviewEntries, REVIEW_PREFIX, dueNow } = require("./review-store");
 const { readStudentNames } = require("./student-name");
 const { COMPLETED_STATUSES } = require("./diktant");
-const { testPoints, MAX_POINTS } = require("./mashq-test");
+const { testPoints, isScored, MAX_POINTS } = require("./mashq-test");
 
 // Ballar. O'zgartirish uchun shu raqamlarni almashtirib, serverni qayta chiqarish kifoya.
 const POINTS = {
@@ -41,7 +41,8 @@ const LIVE_FREEZE = 5 * 60 * 1000;    // dars tugagandan shuncha keyin davomati 
 // Guruhga birdaniga ochib-yopiladigan ruxsatlar. Nomlari index.html dagi COURSE_KEYS va firestore.rules bilan bir xil.
 const ACCESS_KEYS = ["liveLesson", "yonsei3", "yonsei4", "yonsei5", "topik34", "topikSoz", "kiboKorean1", "kiboKorean2", "kiboKorean1FinalExam"];
 const COURSE_TOPICS = { yonsei3: 30, yonsei4: 30, yonsei5: 52 };
-const COURSES = ["yonsei3", "yonsei4", "yonsei5"];
+const COURSES = ["yonsei3", "yonsei4", "yonsei5"];   // faollik va holat shu kurslardan
+const SCORED = ["yonsei3", "yonsei4"];               // dars uchun ball shu kurslardan; Yonsei 5 ga hech qanday ball (minus ham) yo'q
 // index.html dagi takrorlash bo'limi nomlari.
 const REVIEW_TITLES = [["yonsei3", /^Foundation · Yonsei 3 · (\d+)-mavzu$/], ["yonsei4", /^Foundation · Yonsei 4 · (\d+)-mavzu$/],
   ["yonsei5", /^Foundation · Yonsei 5 · (\d+)-dars$/], ["topikSoz", /^TOPIK II so‘zlari · (\d+)-mavzu$/]];
@@ -155,23 +156,26 @@ async function readLiveLessons(db, now) {
 
 // Hisob: students = [{ uid, lessons, reviews, tests, joinedAt }]. startAt bo'lsa, undan oldingi darslar va takrorlashlar kirmaydi.
 function scoreGroup(students, live, startAt, now) {
-  const start = Number(startAt) || 0, rows = new Map(students.map((s) => [s.uid, { uid: s.uid, lessons: 0, bonus: 0, onTime: 0, late: 0, overdue: 0, live: 0, tests: 0, testPoints: 0 }]));
+  const start = Number(startAt) || 0, rows = new Map(students.map((s) => [s.uid, { uid: s.uid, lessons: 0, bonus: 0, onTime: 0, late: 0, overdue: 0, missed: 0, live: 0, tests: 0, testPoints: 0 }]));
   const finishes = new Map();
   for (const x of live) if (x.from >= start) for (const [uid, n] of Object.entries(x.seconds)) if (n > POINTS.liveMinutes * 60 && rows.has(uid)) rows.get(uid).live++;
   for (const s of students) {
-    for (const course of COURSES) for (const [n, at] of Object.entries(s.lessons?.[course] || {})) {
+    for (const course of SCORED) for (const [n, at] of Object.entries(s.lessons?.[course] || {})) {
       if (at < start) continue;
       const key = `${course}:${n}`;
       if (!finishes.has(key)) finishes.set(key, []);
       finishes.get(key).push({ uid: s.uid, at });
     }
     const row = rows.get(s.uid);
-    for (const x of Object.values(s.tests || {})) if (x.firstAt >= start) { row.tests++; row.testPoints += testPoints(x); }
+    for (const [key, x] of Object.entries(s.tests || {})) if (isScored(key) && x.firstAt >= start) { row.tests++; row.testPoints += testPoints(x); }
     // Guruhga qo'shilgan kuni eskidan kechikib turgan mavzular uchun darrov minus berilmaydi: bir kun muhlat bor.
     const from = Math.max(start, Number(s.joinedAt) || 0);
-    for (const t of Object.values(s.reviews || {})) {
+    for (const [key, t] of Object.entries(s.reviews || {})) {
+      const missed = t.due && Math.max(t.due, from) + DAY <= now;
+      if (missed) row.missed++;   // holat uchun: hamma kurs
+      if (key.startsWith("yonsei5:")) continue;
       for (const [day, late] of t.done) if (day * DAY + DAY / 2 > start) row[late ? "late" : "onTime"]++;
-      if (t.due && Math.max(t.due, from) + DAY <= now) row.overdue++;
+      if (missed) row.overdue++;
     }
   }
   for (const list of finishes.values()) {
@@ -239,10 +243,10 @@ async function rankGroup(db, doc) {
     const names = await readStudentNames(db, uids), profiles = new Map(users.map((s) => [s.id, s.data() || {}]));
     // Jonli dars hamma guruhga umumiy: shu guruhdan hech kim qatnashmagan dars davomatga kirmaydi.
     const ours = live.filter((l) => !l.open && uids.some((u) => l.seconds[u] > POINTS.liveMinutes * 60)), byId = new Map(students.map((x) => [x.uid, x]));
-    return scoreGroup(students, live, g.startAt, now).map((r) => {
+    return scoreGroup(students, live, g.startAt, now).map(({ missed, ...r }) => {
       const p = profiles.get(r.uid), own = text(p.profileName, 80);
       // Guruhdoshlarga profilda yozilgan ism ko'rinadi, o'qituvchiga ism-familiya. Email hech kimga yuborilmaydi.
-      return { ...r, ...statusOf(byId.get(r.uid), r.overdue, ours, now), publicName: (own.includes("@") ? "" : own) || names.get(r.uid) || "", realName: names.get(r.uid) || "", photoURL: String(p.profileImage || "") };
+      return { ...r, ...statusOf(byId.get(r.uid), missed, ours, now), publicName: (own.includes("@") ? "" : own) || names.get(r.uid) || "", realName: names.get(r.uid) || "", photoURL: String(p.profileImage || "") };
     });
   })();
   cache.set(key, { at: Date.now(), promise });
