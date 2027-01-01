@@ -21,11 +21,26 @@ const POINTS = {
   test: MAX_POINTS, // mashq testida 100% uchun, qolgani foizga qarab (mashq-test.js)
   overdue: -10      // takrorlash kuni o'tib ketgan va hali takrorlanmagan mavzu (takrorlangach yo'qoladi)
 };
+// O'quvchining guruhdagi holati (faqat o'qituvchi ko'radi). Shu raqamlarni o'zgartirib, serverni qayta chiqarish kifoya.
+const STATUS = {
+  redMissed: 2,     // qizil: ketma-ket shuncha oxirgi jonli darsda qatnashmagan (1 tasi sariq)
+  redIdleDays: 7,   // qizil: shuncha kun saytda hech narsa qilmagan
+  redDrop: 15,      // qizil: oxirgi 3 mashq testining o'rtachasi oldingi 3 tanikidan shuncha foiz past
+  overdue: 2,       // sariq: shuncha mavzuning takrorlash kuni o'tib ketgan
+  lessonDays: 7,    // sariq: Yonsei 3, 4, 5 da shuncha kundan beri yangi dars tugatmagan
+  lowTest: 70       // sariq: oxirgi 3 mashq testining o'rtachasi shundan past
+};
+const STATUS_RULES = {
+  red: `Oxirgi ${STATUS.redMissed} ta jonli darsda ketma-ket ${POINTS.liveMinutes} daqiqadan ko‘p qatnashmagan, yoki ${STATUS.redIdleDays} kundan beri saytda hech narsa qilmagan, yoki oxirgi 3 ta mashq testining o‘rtachasi oldingi 3 tanikidan ${STATUS.redDrop}% va undan ko‘p tushgan.`,
+  yellow: `Oxirgi jonli darsni qoldirgan, yoki ${STATUS.overdue} va undan ko‘p mavzuni takrorlash kuni o‘tib ketgan, yoki ${STATUS.lessonDays} kundan beri Yonsei 3, 4, 5 da yangi dars tugatmagan, yoki oxirgi 3 ta mashq testining o‘rtachasi ${STATUS.lowTest}% dan past.`,
+  green: "Yuqoridagilarning hech biri yo‘q."
+};
 const DAY = 24 * 60 * 60 * 1000, LAST_STEP = 6, MAX_MEMBERS = 100, CACHE_MS = 15000;
 const LIVE_GAP = 15 * 60 * 1000;      // Zoom uzilib, shu vaqt ichida qayta ochilgan dars bitta dars hisoblanadi
 const LIVE_FREEZE = 5 * 60 * 1000;    // dars tugagandan shuncha keyin davomati o'zgarmaydi deb olinadi
 // Guruhga birdaniga ochib-yopiladigan ruxsatlar. Nomlari index.html dagi COURSE_KEYS va firestore.rules bilan bir xil.
 const ACCESS_KEYS = ["liveLesson", "yonsei3", "yonsei4", "yonsei5", "topik34", "topikSoz", "kiboKorean1", "kiboKorean2", "kiboKorean1FinalExam"];
+const COURSE_TOPICS = { yonsei3: 30, yonsei4: 30, yonsei5: 52 };
 const COURSES = ["yonsei3", "yonsei4", "yonsei5"];
 // index.html dagi takrorlash bo'limi nomlari.
 const REVIEW_TITLES = [["yonsei3", /^Foundation · Yonsei 3 · (\d+)-mavzu$/], ["yonsei4", /^Foundation · Yonsei 4 · (\d+)-mavzu$/],
@@ -113,20 +128,21 @@ async function readLiveLessons(db, now) {
   const snap = await db.collection("kiboLiveLessons").orderBy("startedAt").get();
   const lessons = await Promise.all(snap.docs.map(async (doc) => {
     const d = doc.data(), ended = Number(d.endedAt) || 0;
-    if (typeof d.attendance === "string") return { from: d.startedAt, to: ended, seconds: JSON.parse(d.attendance) };
+    if (typeof d.attendance === "string") return { from: d.startedAt, to: ended, open: false, seconds: JSON.parse(d.attendance) };
     const students = await doc.ref.collection("students").where("firstJoinAt", ">", 0).get(), seconds = {};
     students.forEach((s) => {
       const x = s.data(), open = x.state === "in" ? Math.max(0, Number(x.seenAt || 0) - Number(x.segStart || 0)) / 1000 : 0;
       seconds[s.id] = Math.round((Number(x.seconds) || 0) + open);
     });
     if (ended && now - ended > LIVE_FREEZE) await doc.ref.update({ attendance: JSON.stringify(seconds) });
-    return { from: d.startedAt, to: ended || now, seconds };
+    return { from: d.startedAt, to: ended || now, open: !ended, seconds };
   }));
   const out = [];
   for (const x of lessons) {
     const last = out[out.length - 1];
     if (!last || x.from - last.to > LIVE_GAP) { out.push(x); continue; }
     last.to = Math.max(last.to, x.to);
+    last.open = last.open || x.open;
     last.seconds = { ...last.seconds };
     for (const [uid, n] of Object.entries(x.seconds)) last.seconds[uid] = (last.seconds[uid] || 0) + n;
   }
@@ -165,6 +181,35 @@ function scoreGroup(students, live, startAt, now) {
   return out;
 }
 
+// Yashil, sariq yoki qizil va sabablari. x = { uid, lessons, tests, joinedAt, access, seenAt, done }, lessons - guruh qatnashgan tugagan jonli darslar.
+function statusOf(x, overdue, lessons, now) {
+  const red = [], yellow = [], days = (at) => Math.floor((now - at) / DAY);
+  if (x.access.liveLesson === true) {
+    let missed = 0;
+    for (const l of lessons.filter((l) => l.from >= x.joinedAt).reverse()) { if ((l.seconds[x.uid] || 0) > POINTS.liveMinutes * 60) break; missed++; }
+    if (missed >= STATUS.redMissed) red.push(`oxirgi ${missed} ta jonli darsda qatnashmagan`);
+    else if (missed) yellow.push("oxirgi jonli darsda qatnashmagan");
+  }
+  const tests = Object.values(x.tests || {}).sort((a, b) => a.firstAt - b.firstAt), mean = (l) => l.reduce((n, t) => n + (Number(t.first) || 0), 0) / l.length;
+  const finished = COURSES.flatMap((c) => Object.values(x.lessons?.[c] || {})), attended = lessons.filter((l) => l.seconds[x.uid] > 0).map((l) => l.to);
+  const active = Math.max(0, x.seenAt, ...finished, ...attended, ...tests.map((t) => t.lastAt || t.firstAt)) || x.joinedAt;
+  const idle = active ? days(active) : 0;
+  if (idle >= STATUS.redIdleDays) red.push(`${idle} kundan beri saytda hech narsa qilmagan`);
+  const recent = tests.slice(-3), before = tests.slice(-6, -3);
+  if (recent.length === 3) {
+    const now3 = Math.round(mean(recent)), old3 = before.length === 3 ? Math.round(mean(before)) : 0;
+    if (old3 - now3 >= STATUS.redDrop) red.push(`mashq testlari natijasi ${old3}% dan ${now3}% ga tushgan`);
+    else if (now3 < STATUS.lowTest) yellow.push(`mashq testlari o‘rtachasi ${now3}%`);
+  }
+  if (overdue >= STATUS.overdue) yellow.push(`${overdue} ta mavzuni takrorlash kuni o‘tib ketgan`);
+  // Kursi ochiq va hali tugatmagan bo'lsagina yangi dars kutiladi.
+  if (COURSES.some((c) => x.access[c] === true && Math.max(x.done[c] || 0, Object.keys(x.lessons?.[c] || {}).length) < COURSE_TOPICS[c])) {
+    const last = Math.max(0, ...finished) || x.joinedAt, wait = last ? days(last) : 0;
+    if (wait >= STATUS.lessonDays && idle < STATUS.redIdleDays) yellow.push(`${wait} kundan beri yangi dars tugatmagan`);
+  }
+  return { status: red.length ? "red" : yellow.length ? "yellow" : "green", reasons: [...red, ...yellow] };
+}
+
 const cache = new Map();
 async function rankGroup(db, doc) {
   const g = doc.data(), key = `${doc.id}:${doc.updateTime.seconds}.${doc.updateTime.nanoseconds}`, hit = cache.get(key);
@@ -173,21 +218,27 @@ async function rankGroup(db, doc) {
   const promise = (async () => {
     const uids = g.members || [];
     if (!uids.length) return [];
-    const [users, saved, tests] = await Promise.all([
-      db.getAll(...uids.map((u) => db.collection("users").doc(u)), { fieldMask: ["profileName", "accountDisplayName", "profileImage"] }),
+    const [users, saved, tests, access, progress] = await Promise.all([
+      db.getAll(...uids.map((u) => db.collection("users").doc(u)), { fieldMask: ["profileName", "accountDisplayName", "profileImage", "updatedAt"] }),
       db.getAll(...uids.map((u) => db.collection("kiboGroupScores").doc(u))),
-      db.getAll(...uids.map((u) => db.collection("kiboMashqTests").doc(u)))]);
-    const live = await readLiveLessons(db, Date.now()), students = [];
+      db.getAll(...uids.map((u) => db.collection("kiboMashqTests").doc(u))),
+      db.getAll(...uids.map((u) => accessRef(db, u))),
+      db.getAll(...uids.map((u) => db.collection("kiboStudentCourseProgress").doc(u)), { fieldMask: ["updatedAt", ...COURSES.map((c) => `courses.${c}.completedTopics`)] })]);
+    const now = Date.now(), live = await readLiveLessons(db, now), students = [];
     // Takrorlash yozuvi katta bo'lishi mumkin, shuning uchun beshtadan o'qiladi.
     for (let i = 0; i < uids.length; i += 5) {
       students.push(...await Promise.all(uids.slice(i, i + 5).map(async (uid, j) =>
-        ({ uid, joinedAt: g.joined?.[uid] || 0, tests: tests[i + j].data()?.topics, ...await readStudent(db, uid, users[i + j], saved[i + j]) }))));
+        ({ uid, joinedAt: g.joined?.[uid] || 0, tests: tests[i + j].data()?.topics, access: access[i + j].data() || {},
+          seenAt: Math.max(millis(users[i + j].data()?.updatedAt), millis(progress[i + j].data()?.updatedAt)),
+          done: Object.fromEntries(COURSES.map((c) => [c, progress[i + j].data()?.courses?.[c]?.completedTopics?.length || 0])), ...await readStudent(db, uid, users[i + j], saved[i + j]) }))));
     }
     const names = await readStudentNames(db, uids), profiles = new Map(users.map((s) => [s.id, s.data() || {}]));
-    return scoreGroup(students, live, g.startAt, Date.now()).map((r) => {
+    // Jonli dars hamma guruhga umumiy: shu guruhdan hech kim qatnashmagan dars davomatga kirmaydi.
+    const ours = live.filter((l) => !l.open && uids.some((u) => l.seconds[u] > POINTS.liveMinutes * 60)), byId = new Map(students.map((x) => [x.uid, x]));
+    return scoreGroup(students, live, g.startAt, now).map((r) => {
       const p = profiles.get(r.uid), own = text(p.profileName, 80);
       // Guruhdoshlarga profilda yozilgan ism ko'rinadi, o'qituvchiga ism-familiya. Email hech kimga yuborilmaydi.
-      return { ...r, publicName: (own.includes("@") ? "" : own) || names.get(r.uid) || "", realName: names.get(r.uid) || "", photoURL: String(p.profileImage || "") };
+      return { ...r, ...statusOf(byId.get(r.uid), r.overdue, ours, now), publicName: (own.includes("@") ? "" : own) || names.get(r.uid) || "", realName: names.get(r.uid) || "", photoURL: String(p.profileImage || "") };
     });
   })();
   cache.set(key, { at: Date.now(), promise });
@@ -212,11 +263,12 @@ exports.getGroupRanking = onCall(options, async (request) => {
   }
   const groups = await Promise.all(docs.map(async (doc) => ({
     id: doc.id, name: doc.data().name, startAt: doc.data().startAt || null,
-    rows: (await rankGroup(db, doc)).map(({ uid: id, realName, publicName, ...r }) =>
-      ({ ...r, name: (teacher ? realName : publicName) || "KIBO o‘quvchisi", me: id === uid, ...(teacher ? { uid: id } : {}) }))
+    // Holat va sabablari faqat o'qituvchiga yuboriladi.
+    rows: (await rankGroup(db, doc)).map(({ uid: id, realName, publicName, status, reasons, ...r }) =>
+      ({ ...r, name: (teacher ? realName : publicName) || "KIBO o‘quvchisi", me: id === uid, ...(teacher ? { uid: id, status, reasons } : {}) }))
   })));
   groups.sort((a, b) => a.name.localeCompare(b.name, "uz"));
-  return { points: POINTS, groups };
+  return { points: POINTS, groups, ...(teacher ? { statusRules: STATUS_RULES } : {}) };
 });
 
 // ---------- Guruh a'zolari va guruh orqali beriladigan ruxsatlar ----------

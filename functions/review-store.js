@@ -22,7 +22,14 @@ async function readReviewEntries(doc) {
     for (const s of parts) if (s.exists) unpack(s.data().data, out);
   }
   const old = plain(p.kibo_spaced_review_v1) ? p.kibo_spaced_review_v1 : {};
-  for (const [k, x] of Object.entries(old)) if (!(k in out) || (Number(out[k].last) || 0) <= (Number(x?.last) || 0)) out[k] = x;
-  return Object.values(out).filter(plain);
+  // Bir so'z eski va yangi kalit bilan ikki marta yozilgan bo'lsa, bittasi qoladi (index.html dagi merge bilan bir xil qoida).
+  const started = (x) => Number(x.step) > 0, best = new Map();
+  const newer = (a, b) => (started(a) !== started(b) ? (started(a) ? a : b) : (Number(b.last) || 0) > (Number(a.last) || 0) ? b : a);
+  for (const [k, x] of [...Object.entries(old), ...Object.entries(out)]) {
+    if (!plain(x)) continue;
+    const key = x.sectionTitle && x.ko && x.uz ? JSON.stringify([x.sectionTitle, x.ko, x.uz]) : k;
+    best.set(key, best.has(key) ? newer(best.get(key), x) : x);
+  }
+  return [...best.values()];
 }
 module.exports = { readReviewEntries };

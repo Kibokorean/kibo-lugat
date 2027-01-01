@@ -2,12 +2,16 @@
 
 ## Saytga chiqarish (avval server, keyin sayt)
 1. `kibo-lugat` papkangizdan nusxa oling.
-2. Zipdagi hamma narsani shu papka ustiga ko'chiring: `index.html` va `functions` ichidagi 4 ta fayl.
+2. Zipdagi hamma narsani shu papka ustiga ko'chiring: `index.html` va `functions` ichidagi 6 ta fayl.
 3. `kibo-lugat` papkasida shu buyruqni bering (biror funksiyani o'chirishni so'rasa, `N`):
 
    `npx firebase-tools deploy --only functions --project kibo-lug-at`
 
 4. `Deploy complete!` chiqqach, papkani odatdagidek Vercel'ga chiqaring.
+
+**Bir marta beriladigan ruxsat.** Server o'quvchini email bo'yicha topishi uchun [Google Cloud Shell](https://shell.cloud.google.com/?project=kibo-lug-at) da shu buyruqni bering. Busiz email bilan qo'shish va guruhni saqlash ishlamaydi:
+
+`gcloud projects add-iam-policy-binding kibo-lug-at --member="serviceAccount:277692504817-compute@developer.gserviceaccount.com" --role="roles/firebaseauth.viewer" --condition=None`
 
 Firestore qoidalarini o'zgartirish shart emas. Mashq testlari ham shu fayllarda saqlangan.
 
@@ -30,6 +34,18 @@ Guruhni bosing, "Kurslar va jonli darslar"ni oching va kerakli qatorda "Guruhga 
 | O'quvchi guruhdan chiqarilsa yoki guruh o'chirilsa | Guruh ochib bergan kurslar yopiladi, natijalari saqlanadi |
 
 O'quvchi reytingni Statistika bo'limidagi "Guruh reytingi" yorlig'ida ko'radi. Guruhga qo'shilmagan o'quvchida bu yorliq yo'q. Bitta o'quvchini bir nechta guruhga qo'shsa ham bo'ladi.
+
+## Yashil, sariq, qizil
+O'qituvchi panelida guruhni ochsangiz, har bir o'quvchining yonida rangi va sababi turadi. Tepadagi tugmalar bilan faqat bitta rangdagilarni ko'rasiz. O'quvchilar ranglarni ko'rmaydi.
+
+| Rang | Qachon qo'yiladi (bittasi yetarli) |
+|---|---|
+| Qizil | Oxirgi 2 ta jonli darsda ketma-ket 30 daqiqadan ko'p qatnashmagan; 7 kundan beri saytda hech narsa qilmagan; oxirgi 3 ta mashq testining o'rtachasi oldingi 3 tanikidan 15% va undan ko'p tushgan |
+| Sariq | Oxirgi jonli darsni qoldirgan; 2 va undan ko'p mavzuni takrorlash kuni o'tib ketgan; 7 kundan beri Yonsei 3, 4, 5 da yangi dars tugatmagan; oxirgi 3 ta mashq testining o'rtachasi 70% dan past |
+| Yashil | Yuqoridagilarning hech biri yo'q |
+
+- Jonli dars davomati faqat jonli darsga ruxsati bor o'quvchida va guruhga qo'shilganidan keyingi darslar bo'yicha qaraladi. Guruhdan hech kim qatnashmagan dars hisobga kirmaydi.
+- Raqamlarni o'zgartirish: `functions/guruh-reyting.js` boshidagi `STATUS`.
 
 ## Ballar
 | Nima uchun | Ball |
